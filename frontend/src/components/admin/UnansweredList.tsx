@@ -1,4 +1,4 @@
-import { SearchX, ThumbsDown } from 'lucide-react'
+import { SearchX, ShieldAlert, ThumbsDown } from 'lucide-react'
 import type { UnansweredData } from '../../api/types'
 import { formatDateTime, relativeTime } from '../../lib/format'
 
@@ -89,6 +89,36 @@ export function UnansweredList({ data }: { data: UnansweredData | null }) {
             ))}
           </ul>
         )}
+      </section>
+
+      <section>
+        <div className="mb-2 flex items-center gap-2">
+          <ShieldAlert size={16} className="text-gold-600 dark:text-gold-400" />
+          <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">Engellenen saldırı denemeleri</h3>
+        </div>
+        {!data.blocked?.length ? (
+          <p className="text-sm text-slate-500">Bu dönemde engellenen istem enjeksiyonu denemesi yok.</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {data.blocked.map((item) => (
+              <li key={`${item.created_at}-${item.question}`} className="rounded-xl border border-slate-200 p-3 text-sm dark:border-arel-800">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                    {item.category_label}
+                  </span>
+                  <span className="text-[11px] text-slate-400" title={formatDateTime(item.created_at)}>
+                    {relativeTime(item.created_at)}
+                  </span>
+                </div>
+                <p className="mt-1 break-words font-mono text-[12.5px] text-slate-700 dark:text-slate-200">{item.question}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-2 text-[11.5px] text-slate-400">
+          Bu istekler yapay zekâya iletilmeden reddedildi; "Talimat sızıntısı" olanlarda modelin cevabı öğrenciye
+          ulaşmadan güvenli bir metinle değiştirildi.
+        </p>
       </section>
     </div>
   )

@@ -16,10 +16,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.models import ChatMessage, Feedback
+from app.security import detect_injection
 from app.utils.text import ascii_fold
 
 LOCAL_TZ = ZoneInfo("Europe/Istanbul")
 NOT_ANSWERED_PROVIDERS = {"esik"}  # eşik kapısı: "bilgi bulamadım"
+BLOCKED_PROVIDER = "koruma"  # güvenlik filtresinin engellediği istem enjeksiyonu denemeleri
 NOT_FOUND_MARKERS = ("bilgi bulamadim", "couldn't find information")
 
 # (konu, ASCII'ye katlanmış soruda aranan desen) — ilk eşleşen konu sayılır
@@ -94,10 +96,14 @@ def usage_insights(db: Session, days: int = 14, now: datetime | None = None) -> 
     latencies: list[int] = []
     providers: Counter[str] = Counter()
     sessions: set[str] = set()
+    blocked = 0
     for question, answer in pairs:
+        provider = answer.llm_provider if answer else None
+        if provider == BLOCKED_PROVIDER:  # güvenlik filtresi: soru sayılmaz, ayrıca raporlanır
+            blocked += 1
+            continue
         bucket = daily.get(_local_day(question.created_at))
         sessions.add(question.session_id)
-        provider = answer.llm_provider if answer else None
         if bucket is not None:
             bucket["questions"] += 1
             if provider == "sohbet":
@@ -112,14 +118,15 @@ def usage_insights(db: Session, days: int = 14, now: datetime | None = None) -> 
             if answer and answer.latency_ms:
                 latencies.append(answer.latency_ms)
 
-    real = [(q, a) for q, a in pairs if not (a and a.llm_provider == "sohbet")]
+    real = [(q, a) for q, a in pairs if not (a and a.llm_provider in ("sohbet", BLOCKED_PROVIDER))]
     not_answered = sum(1 for _, a in real if _not_answered(a))
     up = sum(1 for f in feedback if f.rating == 1)
     down = sum(1 for f in feedback if f.rating == -1)
     return {
         "days": days,
         "totals": {
-            "questions": len(pairs), "university_questions": len(real), "sessions": len(sessions),
+            "questions": len(pairs) - blocked, "university_questions": len(real), "sessions": len(sessions),
+            "blocked": blocked,
             "not_answered": not_answered,
             "not_answered_rate": round(not_answered / len(real), 4) if real else None,
             "feedback_up": up, "feedback_down": down,
@@ -152,6 +159,14 @@ def unanswered_questions(db: Session, days: int = 30, now: datetime | None = Non
 
     negative = db.scalars(select(Feedback).where(Feedback.created_at >= since, Feedback.rating == -1)
                           .order_by(Feedback.id.desc()).limit(limit)).all()
+    blocked = []
+    for question, answer in _pairs(db, since):
+        if answer is not None and answer.llm_provider == BLOCKED_PROVIDER:
+            check = detect_injection(question.content)
+            blocked.append({"question": question.content[:300], "created_at": question.created_at.isoformat() + "Z",
+                            "category": check.category if check else "sizinti",
+                            "category_label": check.label if check else "Talimat sızıntısı (cevapta)"})
+    blocked.sort(key=lambda b: b["created_at"], reverse=True)
     by_topic: defaultdict[str, int] = defaultdict(int)
     for item in not_found:
         by_topic[item["topic"]] += item["count"]
@@ -161,4 +176,5 @@ def unanswered_questions(db: Session, days: int = 30, now: datetime | None = Non
         "negative_feedback": [{"id": f.id, "question": f.question, "answer": (f.answer or "")[:400],
                                "comment": f.comment, "created_at": f.created_at.isoformat() + "Z"} for f in negative],
         "not_found_by_topic": dict(sorted(by_topic.items(), key=lambda kv: -kv[1])),
+        "blocked": blocked[:limit],
     }

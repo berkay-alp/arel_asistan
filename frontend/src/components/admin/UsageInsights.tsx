@@ -220,7 +220,7 @@ export function UsageInsights({ data, days, onDaysChange }: Props) {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
         <Tile label="Soru" value={formatNumber(t?.questions)} hint={t ? `${formatNumber(t.university_questions)} üniversite sorusu` : undefined} />
         <Tile label="Oturum" value={formatNumber(t?.sessions)} />
         <Tile label="Bulunamayan" value={pct(t?.not_answered_rate ?? null)} hint={t ? `${t.not_answered} soru` : undefined} />
@@ -229,6 +229,7 @@ export function UsageInsights({ data, days, onDaysChange }: Props) {
           label="Ortanca cevap süresi"
           value={t?.median_latency_ms ? `${(t.median_latency_ms / 1000).toFixed(1)} sn` : '—'}
         />
+        <Tile label="Engellenen deneme" value={formatNumber(t?.blocked ?? 0)} hint="güvenlik filtresi" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-5">

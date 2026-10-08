@@ -56,6 +56,8 @@ export interface ChatHandlers {
   onSession?: (sessionId: string) => void
   onMeta?: (meta: ChatMeta) => void
   onToken?: (text: string) => void
+  /** Güvenlik: o ana kadar gelen cevap bu metinle değiştirilir (talimat sızıntısı yakalandığında). */
+  onReplace?: (text: string) => void
   onSources?: (sources: Source[]) => void
   onSuggestions?: (suggestions: string[]) => void
   onDone?: (done: ChatDone) => void
@@ -117,6 +119,9 @@ export async function streamChat(
         break
       case 'token':
         handlers.onToken?.((data as { text: string }).text)
+        break
+      case 'replace':
+        handlers.onReplace?.((data as { text: string }).text)
         break
       case 'sources':
         handlers.onSources?.(data as Source[])

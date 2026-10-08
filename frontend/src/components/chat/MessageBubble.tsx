@@ -7,6 +7,7 @@ import {
   CornerDownRight,
   Printer,
   Search,
+  ShieldCheck,
   Sparkles,
   UserRound,
   Volume2,
@@ -40,6 +41,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   extractive: 'alıntı modu',
   esik: 'belgelerde yok',
   sohbet: 'sohbet',
+  koruma: 'güvenlik filtresi',
 }
 
 function providerLabel(provider: string): string {
@@ -138,6 +140,12 @@ export function MessageBubble({ message, question, sessionId, isLast, busy, onOp
             <div ref={answerRef} className={clsx(streaming && 'typing-cursor')}>
               <Markdown text={numbered.markdown} onCite={openByIndex} />
             </div>
+          )}
+          {provider === 'koruma' && (
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 dark:bg-arel-800 dark:text-slate-300">
+              <ShieldCheck size={13} className="text-emerald-600 dark:text-emerald-400" />
+              Güvenlik filtresi bu isteği yapay zekâya iletmeden engelledi.
+            </p>
           )}
           {message.status === 'error' && (
             <div className="mt-2 flex items-center gap-2 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-900/30 dark:text-rose-200">

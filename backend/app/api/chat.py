@@ -35,11 +35,18 @@ router = APIRouter(tags=["sohbet"])
 
 
 def load_history(session_id: str, limit: int) -> list[ChatMessage]:
-    """Oturumun son `limit` mesajı (eskiden yeniye)."""
+    """Oturumun son `limit` mesajı (eskiden yeniye).
+
+    Güvenlik filtresinin engellediği soru-cevap çiftleri geçmişe alınmaz: engellenen bir istem sonraki bir takip
+    sorusuyla LLM'e taşınamaz.
+    """
     with session_scope() as db:
-        rows = db.scalars(select(ChatRow).where(ChatRow.session_id == session_id)
-                          .order_by(ChatRow.id.desc()).limit(limit)).all()
-        return [ChatMessage(r.role, r.content) for r in reversed(rows)]
+        rows = list(reversed(db.scalars(select(ChatRow).where(ChatRow.session_id == session_id)
+                                        .order_by(ChatRow.id.desc()).limit(limit + 4)).all()))
+        blocked = {i for i, r in enumerate(rows) if r.role == "assistant" and r.llm_provider == "koruma"}
+        blocked |= {i - 1 for i in blocked if i > 0 and rows[i - 1].role == "user"}
+        kept = [ChatMessage(r.role, r.content) for i, r in enumerate(rows) if i not in blocked]
+        return kept[-limit:]
 
 
 def save_message(session_id: str, role: str, content: str, **fields) -> int:
@@ -90,6 +97,8 @@ async def chat(req: ChatRequest, container: ServiceContainer = Depends(get_conta
                 kind, data = event["event"], event["data"]
                 if kind == "token":
                     answer.append(data["text"])
+                elif kind == "replace":  # güvenlik: o ana kadar gönderilen cevap güvenli metinle değişir
+                    answer = [data["text"]]
                 elif kind == "sources":
                     sources = data
                 elif kind == "meta":

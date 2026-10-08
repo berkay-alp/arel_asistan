@@ -142,6 +142,7 @@ export function useChat(program: Program | null) {
             onSession: (sid) => patchConversation(cid, (c) => ({ ...c, sessionId: sid })),
             onMeta: (meta) => update((m) => ({ ...m, meta })),
             onToken: (chunk) => update((m) => ({ ...m, content: m.content + chunk })),
+            onReplace: (text) => update((m) => ({ ...m, content: text, sources: [], suggestions: [] })),
             onSources: (sources) => update((m) => ({ ...m, sources })),
             onSuggestions: (suggestions) => update((m) => ({ ...m, suggestions })),
             onDone: (done) => update((m) => ({ ...m, done, status: 'done' })),

@@ -49,6 +49,7 @@ from app.retrieval.intent import analyze_request
 from app.retrieval.query_rewriter import QueryRewriter, RewriteResult, expand_abbreviations
 from app.retrieval.reranker import Reranker
 from app.retrieval.smalltalk import detect_smalltalk
+from app.security import REFUSAL_EN, REFUSAL_TR, LeakGuard, detect_injection
 from app.utils.text import ascii_fold, truncate
 
 logger = logging.getLogger(__name__)
@@ -238,6 +239,20 @@ class RAGPipeline:
                             program: str | None = None) -> AsyncIterator[dict]:
         """Olay akışı üretir: meta → token* → sources → suggestions → done."""
         started = time.perf_counter()
+        injection = detect_injection(question)
+        if injection is not None:  # istem enjeksiyonu denemesi: LLM'e gitmeden kibarca reddedilir
+            logger.warning("istem enjeksiyonu denemesi engellendi", extra={"category": injection.category})
+            yield {"event": "meta", "data": {"standalone_query": question, "search_query": "", "semantic_query": "",
+                                             "rewrite_method": "koruma", "date_question": False, "top_score": None,
+                                             "answerable": True, "intent": injection.category,
+                                             "language": injection.language, "timings_ms": {}}}
+            yield {"event": "token", "data": {"text": injection.refusal}}
+            yield {"event": "sources", "data": []}
+            yield {"event": "suggestions", "data": injection.suggestions}
+            yield {"event": "done", "data": {"provider": "koruma", "answer": injection.refusal,
+                                             "latency_ms": int((time.perf_counter() - started) * 1000),
+                                             "top_score": None, "security": injection.category}}
+            return
         smalltalk = detect_smalltalk(question)
         if smalltalk is not None:  # selamlaşma, teşekkür, konu dışı istek: belge aramadan anında cevap
             yield {"event": "meta", "data": {"standalone_query": question, "search_query": "", "semantic_query": "",
@@ -267,7 +282,8 @@ class RAGPipeline:
             recorded.append(event)
             yield event
         done = recorded[-1]["data"] if recorded and recorded[-1]["event"] == "done" else {}
-        if cache_key and not done.get("fallback_reason") and done.get("provider") != "extractive":
+        if (cache_key and not done.get("fallback_reason")
+                and done.get("provider") not in ("extractive", "koruma")):
             text = "".join(e["data"]["text"] for e in recorded if e["event"] == "token")
             compact = [e for e in recorded if e["event"] not in ("token", "done")]
             after = next((i + 1 for i, e in enumerate(compact) if e["event"] == "sources"), 1)
@@ -350,13 +366,26 @@ class RAGPipeline:
                                                  answer_history, style=request.style, language=request.language,
                                                  program=program)
                 splitter = SuggestionSplitter()
+                guard = LeakGuard()  # sistem talimatı sızarsa akış kesilir
                 try:
                     async for part in self.llm.astream(messages):
-                        text = splitter.feed(part)
+                        text = guard.feed(splitter.feed(part))
+                        if guard.leaked:
+                            break
                         if text:
                             answer_parts.append(text)
                             yield {"event": "token", "data": {"text": text}}
+                    if guard.leaked:
+                        logger.warning("cevapta sistem talimatı sızıntısı engellendi")
+                        refusal = REFUSAL_EN if request.language == "en" else REFUSAL_TR
+                        answer_parts = [refusal]
+                        yield {"event": "replace", "data": {"text": refusal}}  # gösterilen kısmı da değiştirir
+                        yield {"event": "done", "data": {
+                            "provider": "koruma", "answer": refusal, "security": "sizinti",
+                            "latency_ms": int((time.perf_counter() - started) * 1000), "top_score": result.top_score}}
+                        return
                     rest, suggestions = splitter.finish()
+                    rest = guard.feed(rest) + guard.finish()
                     if rest.strip():
                         answer_parts.append(rest)
                         yield {"event": "token", "data": {"text": rest}}
@@ -397,6 +426,8 @@ class RAGPipeline:
         async for event in self.answer_stream(question, history, program=program):
             if event["event"] == "token":
                 answer.append(event["data"]["text"])
+            elif event["event"] == "replace":  # güvenlik: o ana kadarki cevap atılır
+                answer = [event["data"]["text"]]
             elif event["event"] == "sources":
                 sources = event["data"]
             elif event["event"] == "meta":

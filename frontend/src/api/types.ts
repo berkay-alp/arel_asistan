@@ -194,6 +194,7 @@ export interface Insights {
     questions: number
     university_questions: number
     sessions: number
+    blocked?: number
     not_answered: number
     not_answered_rate: number | null
     feedback_up: number
@@ -211,6 +212,8 @@ export interface UnansweredData {
   not_found: { question: string; count: number; last_asked: string; topic: string; top_score: number | null }[]
   negative_feedback: { id: number; question: string | null; answer: string; comment: string | null; created_at: string }[]
   not_found_by_topic: Record<string, number>
+  /** Güvenlik filtresinin engellediği istem enjeksiyonu denemeleri */
+  blocked?: { question: string; created_at: string; category: string; category_label: string }[]
 }
 
 export interface LanInfo {
