@@ -161,6 +161,9 @@ class Settings(BaseSettings):
     enable_test_endpoints: bool = True  # değişiklik simülasyonu uç noktası
     # Derlenmiş arayüz (frontend/dist) varsa API ile aynı adresten sunulur: Docker'sız tek adres (localhost:8000)
     serve_frontend: bool = True
+    # Telefondan erişim: true ise başlatma betiği uygulamayı yerel ağa açar (0.0.0.0) ve panel QR kodu gösterir
+    lan_access: bool = False
+    public_port: int = 8000
     frontend_dist: Path = PROJECT_ROOT / "frontend" / "dist"
 
     # ------------------------------------------------------------------ Doğrulayıcılar

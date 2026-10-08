@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   AREL Asistan görev betiği (Windows PowerShell) — Makefile'daki komutların karşılığı.
 

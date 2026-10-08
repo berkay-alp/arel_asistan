@@ -4,6 +4,9 @@
     POST /api/admin/crawl             elle tarama başlatır (katman parametresi)
     GET  /api/admin/crawl/status      çalışan taramanın ilerlemesi + son çalıştırmalar
     GET  /api/admin/feedback          geri bildirimler (özellikle 👎)
+    GET  /api/admin/insights          kullanım istatistikleri (günlük soru sayısı, konular, memnuniyet, süre)
+    GET  /api/admin/unanswered        "bilgi bulamadım" denen sorular ve 👎 alan cevaplar
+    GET  /api/admin/lan               telefondan erişim adresi ve QR kodu
     GET  /api/admin/scheduler         zamanlanmış işler
     POST /api/admin/simulate-change   bir belgede içerik değişikliği simüle eder (artımlı güncelleme demosu)
     POST /api/admin/reindex           vektör ve BM25 indekslerini SQLite'tan yeniden kurar
@@ -17,6 +20,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.analytics import unanswered_questions, usage_insights
 from app.api.deps import AdminDep, get_container
 from app.api.schemas import CrawlRequest, SimulateRequest
 from app.api.sources import run_dict
@@ -24,6 +28,7 @@ from app.crawler.pipeline import groups_for_tier
 from app.db.models import CrawlRun, Document, Feedback, SimulatedChange
 from app.db.session import get_db, session_scope
 from app.scheduler.jobs import jobs_info
+from app.lan import local_ipv4_addresses, qr_svg
 from app.services import ServiceContainer
 from app.utils.dates import iso_z, utcnow
 
@@ -51,6 +56,24 @@ def start_crawl(req: CrawlRequest, container: ServiceContainer = Depends(get_con
 def crawl_status(db: Session = Depends(get_db), container: ServiceContainer = Depends(get_container)):
     runs = db.scalars(select(CrawlRun).order_by(CrawlRun.id.desc()).limit(15)).all()
     return {"progress": container.crawl_manager.progress.to_dict(), "runs": [run_dict(r) for r in runs]}
+
+
+@router.get("/insights")
+def insights(db: Session = Depends(get_db), days: int = Query(default=14, ge=1, le=90)):
+    return usage_insights(db, days)
+
+
+@router.get("/unanswered")
+def unanswered(db: Session = Depends(get_db), days: int = Query(default=30, ge=1, le=365)):
+    return unanswered_questions(db, days)
+
+
+@router.get("/lan")
+def lan_access(container: ServiceContainer = Depends(get_container)):
+    settings = container.settings
+    urls = [f"http://{ip}:{settings.public_port}" for ip in local_ipv4_addresses()]
+    return {"enabled": settings.lan_access, "port": settings.public_port, "urls": urls,
+            "qr_svg": qr_svg(urls[0]) if settings.lan_access and urls else None}
 
 
 @router.get("/feedback")
