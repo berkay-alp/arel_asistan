@@ -1,7 +1,7 @@
 # Sürüm geçmişi
 
 AREL Asistan'daki her önemli geliştirme ayrı bir sürüm olarak etiketlenir (git etiketleri `v1`, `v2`, …; GitHub'da
-**Tags** altında). Uygulamada başlıktaki sürüm rozetine (ör. **v4**) tıklayınca bu notların kısa hâli açılır.
+**Tags** altında). Uygulamada başlıktaki sürüm rozetine (ör. **v5**) tıklayınca bu notların kısa hâli açılır.
 
 **Eski bir sürümü açmak:** masaüstündeki **AREL Asistan - Sürümler** kısayolu veya
 `.\scripts\windows\surumler.ps1`. Seçilen sürüm güncel sürümün yanında kendi adresinde açılır (v1 →
@@ -10,10 +10,36 @@ Eski sürümler güncel verilerin bir kopyasıyla çalışır, tarama yapmaz ve 
 
 | Sürüm | Tarih | Başlık |
 |---|---|---|
+| [v5](#v5--yönetmelik-kütüphanesi) | 8 Ekim 2026 | Yönetmelik kütüphanesi |
 | [v4](#v4--hesaplayıcılar) | 8 Ekim 2026 | Hesaplayıcılar |
 | [v3](#v3--arayüz-ve-öğrenci-özellikleri) | 8 Ekim 2026 | Arayüz ve öğrenci özellikleri |
 | [v2](#v2--hız-günlük-sohbet-ve-dockersız-kullanım) | 8 Ekim 2026 | Hız, günlük sohbet ve Docker'sız kullanım |
 | [v1](#v1--temel-rag-sistemi) | 8 Ekim 2026 | Temel RAG sistemi |
+
+## v5 — Yönetmelik kütüphanesi
+
+*8 Ekim 2026*
+
+- **Kütüphane** (başlıkta "Kütüphane"): asistanın cevaplarında kullandığı yönetmelik, yönerge, prosedür, ilke, el
+  kitabı ve akademik takvimler türüne göre gruplu; cevaplarda en çok kaynak gösterilen belgeler "Sık başvurulanlar"da.
+- **Madde madde okuma:** arama için parçalara bölünmüş maddeler yeniden birleştirilir; içindekiler (okunan madde
+  işaretli), bölüm başlıkları, giriş (Resmî Gazete bilgisi) ve ekler. Her maddenin kendi bağlantısı var
+  (ör. `/kutuphane/8#madde-25`).
+- **Arama:** tüm belgelerin metninde Türkçe karakterden bağımsız arama (ör. "kayit dondurma" = "kayıt dondurma");
+  madde başlığında geçen sonuçlar öne çıkar, her sonuçta ilgili madde ve alıntı. Belge içinde arama, vurgulama ve
+  eşleşmeler arasında gezinme (Enter / Shift+Enter).
+- **Sohbetle bağlantı:** cevaptaki bir kaynağın panelinde "Kütüphanede tamamını oku"; kütüphanedeki her maddede
+  "Asistana sor" (soru yeni bir sohbette sorulur).
+- Akademik takvimler etkinlik tablosu olarak; PDF'ten çıkarılan el kitaplarında düzen uyarısı.
+
+**Teknik:** `backend/app/library.py` (bölüm birleştirme, Türkçe karakterden bağımsız arama ve sıralama, kaynak
+gösterim sayıları), `GET /api/library`, `/api/library/search`, `/api/library/{id}`; arama bölümleri belge değişene
+kadar bellekte tutulur (ilk aramadan sonra ~10 ms). Arayüzde `LibraryPage.tsx`, `DocumentPage.tsx`, `lib/fold.ts`.
+Yeni testler: `tests/test_library.py`.
+
+**Gösterim:** Kütüphane → arama kutusuna "kayıt dondurma" → ilk sonuçta Madde 43 "Kayıt dondurma" → tıklayınca
+belge o maddede açılır ve vurgulanır → "Asistana sor" → soru sohbette cevaplanır. Sohbette bir cevabın kaynağını açıp
+"Kütüphanede tamamını oku" ile ters yönü gösterin.
 
 ## v4 — Hesaplayıcılar
 

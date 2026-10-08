@@ -9,7 +9,7 @@ siteden kendisi toplayan ve **düzenli aralıklarla kendini güncelleyen** bir R
 > Bu asistan resmi belgelere dayanarak bilgi verir ancak resmi bir onay niteliği taşımaz. Kesin bilgi için
 > Öğrenci İşleri Ofisi'ne başvurunuz.
 
-**Güncel sürüm: v4.** Her geliştirme ayrı bir sürüm olarak etiketlenir; sürüm sürüm neler eklendiği
+**Güncel sürüm: v5.** Her geliştirme ayrı bir sürüm olarak etiketlenir; sürüm sürüm neler eklendiği
 [SURUMLER.md](SURUMLER.md)'de, eski sürümleri açma yolu [Sürümler](#sürümler) bölümündedir.
 
 ---
@@ -77,6 +77,10 @@ cevaplar. Belgelerde cevap yoksa tahmin yürütmez; "bilgi bulamadım" der ve il
 - **Öğrenci araçları:** not ortalaması (dönem ve genel ortalama, tekrar edilen dersler, hedef ortalama, onur ve mezuniyet
   eşikleri) ve devamsızlık hakkı hesaplayıcıları. Katsayılar ve sınırlar seçilen programın yönetmeliğinden (ör. Madde 28
   harf notu tablosu, Madde 25 devam şartı) her istekte okunur; her sonucun yanında dayandığı madde açılabilir.
+- **Yönetmelik kütüphanesi:** asistanın kullandığı yönetmelik, yönerge, prosedür, ilke, el kitabı ve akademik takvimler
+  türüne göre gezilir ve madde madde okunur (bölünmüş maddeler birleştirilir, içindekiler, maddeye doğrudan bağlantı).
+  Tüm belgelerde ve tek belge içinde Türkçe karakterden bağımsız arama, vurgulama; cevaptaki kaynaktan "Kütüphanede
+  tamamını oku", kütüphanedeki maddeden "Asistana sor".
 - **Doğal sohbet:** selamlaşma, teşekkür, "sen kimsin" gibi mesajlara anında kısa cevap; hava durumu, döviz gibi konu dışı
   isteklere kibar kapsam hatırlatması; "kısa cevap ver", "özetle", "madde madde", "detaylı anlat" gibi biçim
   talimatlarına uyum ("daha kısa anlat" önceki cevabı kısaltır); konu değişince önceki konuya bağlanmama; İngilizce
@@ -93,6 +97,7 @@ Her önemli geliştirme ayrı bir sürüm olarak git etiketiyle (`v1`, `v2`, …
 
 | Sürüm | Öne çıkanlar |
 |---|---|
+| v5 | Yönetmelik kütüphanesi: belgeleri madde madde okuma, metin içinde arama, sohbetle iki yönlü bağlantı |
 | v4 | Not ortalaması ve devamsızlık hesaplayıcıları (kurallar yönetmelikten okunur), sürüm notları |
 | v3 | Arel logosu, numaralı kaynakça, program seçimi, takip soruları, ses, sohbet geçmişi, yaklaşan tarihler, yönetim istatistikleri |
 | v2 | Hızlı Gemini cevapları, günlük sohbet, cevap önbelleği, sık tarama, Docker'sız kullanım |
@@ -304,6 +309,9 @@ taramaya kalmıştır (bkz. [Nazik tarama](#nazik-tarama-etik-ve-kişisel-veri))
 |---|---|
 | `POST /api/chat` | `{"soru": "...", "oturum_id": "...", "program": "onlisans_lisans"}` → Server-Sent Events: `session`, `meta`, `sources`, `token`…, `suggestions`, `done`. `"stream": false` ile tek JSON (`oneriler` alanıyla). `program`: `onlisans_lisans` · `lisansustu` · `hazirlik` · `tip` (isteğe bağlı). |
 | `GET /api/home` | Açılış ekranı: son duyurular ve akademik takvimden yaklaşan tarihler (`?program=...` ile programın takvimi) |
+| `GET /api/library` | Kütüphanedeki belgeler (tür, program etiketi, madde sayısı) ve cevaplarda en çok kaynak gösterilenler |
+| `GET /api/library/search` | Belgelerin metninde arama (`?q=kayıt dondurma`): madde başlığında geçenler önce, madde ve alıntıyla |
+| `GET /api/library/{id}` | Belgenin maddeleri (bölünmüş maddeler birleşik), takvimlerde etkinlik tablosu, değişiklik geçmişi |
 | `GET /api/tools/rules` | Hesaplayıcı kuralları (`?program=...`): harf notu katsayıları, devam şartı, yarıyıl süresi, onur ve mezuniyet eşikleri; her biri kaynak maddesiyle |
 | `GET /api/sources` | İndeksteki belgeler (`?type=yonerge&status=aktif&tier=1&q=...`) |
 | `GET /api/sources/{id}` | Belge ayrıntısı + chunk'ları + değişiklik geçmişi |
@@ -354,6 +362,9 @@ Komut satırı araçları (`backend/` içinde `python -m app.cli ...`): `crawl`,
    "Harf notları ve katsayılar" altındaki **Madde 28** rozeti katsayıların yönetmelikteki hâlini açar; program
    "Lisansüstü" yapılınca DC/DD/FD seçenekleri kalkar (o yönetmelikte yok). Devamsızlık sekmesinde haftalık saat ve
    gelinmeyen saat girilince hak ve kalan saat görünür.
+7. **Kütüphane:** Kütüphane → "kayıt dondurma" → ilk sonuç Önlisans ve Lisans Yönetmeliği Madde 43 → tıklayınca belge o
+   maddede açılır, ifade vurgulanır (sayaç ve ↑/↓ ile eşleşmeler arasında gezinme) → "Asistana sor" → soru yeni bir
+   sohbette cevaplanır. Ters yön: bir cevabın kaynağını açıp "Kütüphanede tamamını oku".
 
 > Canlı demodan önce: modelleri ısıtmak için bir soru sorun. Ücretsiz Gemini anahtarında her modelin günlük istek kotası
 > düşüktür (ör. gemini-3.5-flash için günde 20); kota dolarsa sistem otomatik olarak yedek modellere geçer, yine de sunum
@@ -507,8 +518,8 @@ kişisel veri filtresi, artımlı güncelleme (aynı içerik → işlem yok, de�
 zamanlayıcı (tetiklenme, çakışma, saat dilimi, kaçırılan taramalar), hibrit arama, API uç noktaları (SSE, kaynaklar, geri
 bildirim, yönetim, hız sınırı, arayüz sunumu), sohbet algılama, biçim talimatları, konu değişimi, program kapsamı, İngilizce,
 Gemini model zinciri (kota/yoğunluk), takip sorusu önerileri, cevap önbelleği, akademik takvim ayrıştırma, kullanım
-istatistikleri, hesaplayıcı kurallarının yönetmelikten ayrıştırılması (üç farklı tablo biçimi) ve sürüm tutarlılığı.
-Toplam 161 test.
+istatistikleri, hesaplayıcı kurallarının yönetmelikten ayrıştırılması (üç farklı tablo biçimi), kütüphane (madde
+birleştirme, Türkçe karakterden bağımsız ve sıralı arama, uç noktalar) ve sürüm tutarlılığı. Toplam 165 test.
 
 ## Proje yapısı
 
@@ -516,8 +527,8 @@ Toplam 161 test.
 arel-asistan/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py, config.py, services.py, cli.py
-│   │   ├── api/          chat.py, sources.py, home.py, tools.py, admin.py, feedback.py, deps.py, schemas.py
+│   │   ├── main.py, config.py, services.py, cli.py, analytics.py, library.py, lan.py
+│   │   ├── api/          chat.py, sources.py, home.py, tools.py, library.py, admin.py, feedback.py, deps.py, schemas.py
 │   │   ├── crawler/      discovery.py, fetcher.py, robots.py, wordpress.py, mevzuat.py, pipeline.py
 │   │   ├── processing/   html_extract.py, pdf_extract.py, ocr.py, legal_chunker.py, cleaner.py, privacy.py,
 │   │   │                 calendar_events.py, academic_rules.py

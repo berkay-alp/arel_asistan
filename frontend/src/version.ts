@@ -1,7 +1,7 @@
 // Uygulama sürümü ve sürüm notları (başlıktaki sürüm rozeti açar). Backend'deki app.__version__ ve depodaki
 // SURUMLER.md ile aynı tutulur; testler tutarlılığı denetler.
 
-export const APP_VERSION = 'v4'
+export const APP_VERSION = 'v5'
 
 export interface Release {
   version: string
@@ -10,6 +10,17 @@ export interface Release {
 }
 
 export const RELEASES: Release[] = [
+  {
+    version: 'v5',
+    title: 'Yönetmelik kütüphanesi',
+    items: [
+      'Asistanın kullandığı yönetmelik, yönerge, el kitabı ve takvimleri türüne göre gezme',
+      'Belgeleri madde madde okuma, içindekiler ve maddeye doğrudan bağlantı',
+      'Tüm belgelerin metninde ve tek bir belgenin içinde arama, vurgulama ve eşleşmeler arasında gezinme',
+      'Sohbetteki kaynaktan "Kütüphanede tamamını oku", kütüphaneden "Asistana sor"',
+      'Akademik takvimler etkinlik tablosu olarak',
+    ],
+  },
   {
     version: 'v4',
     title: 'Hesaplayıcılar',
