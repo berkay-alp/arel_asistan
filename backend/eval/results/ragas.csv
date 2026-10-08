@@ -1,0 +1,43 @@
+﻿id,provider,user_input,faithfulness,answer_relevancy,context_precision,context_recall
+q01,ollama:qwen3.5:4b,Devamsızlık sınırı nedir?,1.0,0.7481171486332885,0.8874999999778125,1.0
+q02,ollama:qwen3.5:4b,Bütünleme sınavına kimler girebilir?,0.8,0.8365613198510352,0.7555555555303703,1.0
+q03,ollama:qwen3.5:4b,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,0.23076923076923078,0.8130000512150063,0.5888888888692593,1.0
+q04,ollama:qwen3.5:4b,Yaz okulunda kaç ders alabilirim?,0.75,0.8646954532557247,0.99999999998,0.5
+q05,ollama:qwen3.5:4b,Bir yarıyılda normal ders yükü kaç AKTS'dir?,0.8125,0.8494880398453771,0.8041666666465626,1.0
+q06,ollama:qwen3.5:4b,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,0.5,0.8368112520022214,0.99999999995,1.0
+q07,ollama:qwen3.5:4b,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,0.9,0.8592092528658254,0.9999999999,1.0
+q08,ollama:qwen3.5:4b,Tek ders sınavına kimler girebilir?,0.6666666666666666,0.8490340192110898,0.999999999975,1.0
+q09,ollama:qwen3.5:4b,Sınav notuma itiraz etmek için ne kadar sürem var?,0.6666666666666666,0.8303223821977953,0.699999999965,1.0
+q10,ollama:qwen3.5:4b,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,0.4,0.8111547033345076,0.0,0.0
+q11,ollama:qwen3.5:4b,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,0.9,0.8658845036291721,0.99999999998,1.0
+q12,ollama:qwen3.5:4b,Kaydımı en fazla ne kadar süre dondurabilirim?,0.8,0.7916727158961833,0.99999999995,1.0
+q13,ollama:qwen3.5:4b,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,0.9166666666666666,0.8505168924981273,0.99999999998,1.0
+q14,ollama:qwen3.5:4b,"DC notu ne anlama gelir, katsayısı kaçtır?",0.45454545454545453,0.8241306419463964,0.99999999995,1.0
+q15,ollama:qwen3.5:4b,AA harf notu almak için kaç puan gerekir?,0.75,0.8268465329027929,0.99999999998,1.0
+q16,ollama:qwen3.5:4b,Mezuniyet not yükseltme sınavına kimler girebilir?,0.8571428571428571,0.8185455026917111,0.999999999975,1.0
+q17,ollama:qwen3.5:4b,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,0.8888888888888888,0.8642568343974384,0.9999999999,1.0
+q18,ollama:qwen3.5:4b,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,0.875,0.8588501134111691,0.499999999975,1.0
+q19,ollama:qwen3.5:4b,I (eksik) notu tamamlanmazsa ne olur?,0.6666666666666666,0.8688398065488151,0.99999999995,1.0
+q20,ollama:qwen3.5:4b,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,1.0,0.8461303676673709,0.9166666666361111,1.0
+q21,ollama:qwen3.5:4b,Genel not ortalaması (GNO) nasıl hesaplanır?,0.7272727272727273,0.8803626971363115,0.999999999975,1.0
+q22,ollama:qwen3.5:4b,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,0.75,0.8724376981581923,0.999999999975,1.0
+q23,ollama:qwen3.5:4b,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",0.7333333333333333,0.8137256878941992,0.99999999995,1.0
+q24,ollama:qwen3.5:4b,Yaz öğretimi kaç hafta sürer?,0.8,0.8473141121067683,0.9999999999666667,1.0
+q25,ollama:qwen3.5:4b,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,0.875,0.8645622730618888,0.8666666666377778,1.0
+q26,ollama:qwen3.5:4b,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,0.75,0.8668522236999457,0.99999999995,1.0
+q27,ollama:qwen3.5:4b,Çift anadal için not ortalaması şartı nedir?,0.8125,0.8207328174223303,0.5333333333155555,1.0
+q28,ollama:qwen3.5:4b,Çift anadal programına ne zaman başvurabilirim?,0.9444444444444444,0.839810101705945,0.32499999998375,1.0
+q29,ollama:qwen3.5:4b,Yandal programına başvurmak için GNO kaç olmalı?,1.0,0.8610930862140842,0.5888888888692593,1.0
+q30,ollama:qwen3.5:4b,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,0.8,0.8748679064614283,0.999999999975,1.0
+q31,ollama:qwen3.5:4b,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,0.8947368421052632,0.8342936463176339,0.9999999999,1.0
+q32,ollama:qwen3.5:4b,Azami süre ek sınavları için mazeret sınavı yapılır mı?,0.5833333333333334,0.8034887711282725,0.99999999998,1.0
+q33,ollama:qwen3.5:4b,Erasmus başvurusu için not ortalaması kaç olmalı?,0.7,0.8526318163977504,0.9999999999,1.0
+q34,ollama:qwen3.5:4b,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,0.875,0.8800658665788506,0.49999999995,1.0
+q35,ollama:qwen3.5:4b,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,0.8333333333333334,0.8546786976452294,0.9999999999,1.0
+q36,ollama:qwen3.5:4b,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,0.5454545454545454,0.7990434912301936,0.9999999999666667,1.0
+q37,ollama:qwen3.5:4b,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,0.9,0.8005901268411616,0.9999999999,1.0
+q38,ollama:qwen3.5:4b,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,0.8666666666666667,0.8591734633876887,0.3333333333,1.0
+q39,ollama:qwen3.5:4b,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,0.75,0.8653709461511404,0.9999999999666667,1.0
+q40,ollama:qwen3.5:4b,2026-2027 güz döneminde dersler ne zaman başlıyor?,1.0,0.8595651187002709,0.699999999965,1.0
+q41,ollama:qwen3.5:4b,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,0.75,0.811619809367944,0.9999999999,1.0
+q42,ollama:qwen3.5:4b,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,1.0,0.8378786201981828,0.3333333333,1.0

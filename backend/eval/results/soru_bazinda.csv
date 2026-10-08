@@ -1,0 +1,379 @@
+﻿config,id,soru,rank
+ana_sistem,q01,Devamsızlık sınırı nedir?,1
+ana_sistem,q02,Bütünleme sınavına kimler girebilir?,1
+ana_sistem,q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,3
+ana_sistem,q04,Yaz okulunda kaç ders alabilirim?,1
+ana_sistem,q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,1
+ana_sistem,q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,1
+ana_sistem,q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,1
+ana_sistem,q08,Tek ders sınavına kimler girebilir?,1
+ana_sistem,q09,Sınav notuma itiraz etmek için ne kadar sürem var?,1
+ana_sistem,q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,
+ana_sistem,q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,1
+ana_sistem,q12,Kaydımı en fazla ne kadar süre dondurabilirim?,1
+ana_sistem,q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,1
+ana_sistem,q14,"DC notu ne anlama gelir, katsayısı kaçtır?",1
+ana_sistem,q15,AA harf notu almak için kaç puan gerekir?,2
+ana_sistem,q16,Mezuniyet not yükseltme sınavına kimler girebilir?,1
+ana_sistem,q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,1
+ana_sistem,q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,2
+ana_sistem,q19,I (eksik) notu tamamlanmazsa ne olur?,1
+ana_sistem,q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,1
+ana_sistem,q21,Genel not ortalaması (GNO) nasıl hesaplanır?,1
+ana_sistem,q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,1
+ana_sistem,q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",1
+ana_sistem,q24,Yaz öğretimi kaç hafta sürer?,2
+ana_sistem,q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,2
+ana_sistem,q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,1
+ana_sistem,q27,Çift anadal için not ortalaması şartı nedir?,4
+ana_sistem,q28,Çift anadal programına ne zaman başvurabilirim?,4
+ana_sistem,q29,Yandal programına başvurmak için GNO kaç olmalı?,2
+ana_sistem,q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,1
+ana_sistem,q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,1
+ana_sistem,q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,1
+ana_sistem,q33,Erasmus başvurusu için not ortalaması kaç olmalı?,1
+ana_sistem,q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,2
+ana_sistem,q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,1
+ana_sistem,q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,1
+ana_sistem,q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,1
+ana_sistem,q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,3
+ana_sistem,q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,1
+ana_sistem,q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,1
+ana_sistem,q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,1
+ana_sistem,q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,3
+fixed+hybrid_rerank,q01,Devamsızlık sınırı nedir?,3
+fixed+hybrid_rerank,q02,Bütünleme sınavına kimler girebilir?,
+fixed+hybrid_rerank,q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,3
+fixed+hybrid_rerank,q04,Yaz okulunda kaç ders alabilirim?,2
+fixed+hybrid_rerank,q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,
+fixed+hybrid_rerank,q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,1
+fixed+hybrid_rerank,q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,
+fixed+hybrid_rerank,q08,Tek ders sınavına kimler girebilir?,3
+fixed+hybrid_rerank,q09,Sınav notuma itiraz etmek için ne kadar sürem var?,1
+fixed+hybrid_rerank,q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,
+fixed+hybrid_rerank,q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,1
+fixed+hybrid_rerank,q12,Kaydımı en fazla ne kadar süre dondurabilirim?,1
+fixed+hybrid_rerank,q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,1
+fixed+hybrid_rerank,q14,"DC notu ne anlama gelir, katsayısı kaçtır?",2
+fixed+hybrid_rerank,q15,AA harf notu almak için kaç puan gerekir?,4
+fixed+hybrid_rerank,q16,Mezuniyet not yükseltme sınavına kimler girebilir?,1
+fixed+hybrid_rerank,q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,
+fixed+hybrid_rerank,q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,
+fixed+hybrid_rerank,q19,I (eksik) notu tamamlanmazsa ne olur?,1
+fixed+hybrid_rerank,q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,3
+fixed+hybrid_rerank,q21,Genel not ortalaması (GNO) nasıl hesaplanır?,1
+fixed+hybrid_rerank,q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,1
+fixed+hybrid_rerank,q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",1
+fixed+hybrid_rerank,q24,Yaz öğretimi kaç hafta sürer?,10
+fixed+hybrid_rerank,q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,2
+fixed+hybrid_rerank,q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,2
+fixed+hybrid_rerank,q27,Çift anadal için not ortalaması şartı nedir?,3
+fixed+hybrid_rerank,q28,Çift anadal programına ne zaman başvurabilirim?,9
+fixed+hybrid_rerank,q29,Yandal programına başvurmak için GNO kaç olmalı?,5
+fixed+hybrid_rerank,q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,1
+fixed+hybrid_rerank,q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,1
+fixed+hybrid_rerank,q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,1
+fixed+hybrid_rerank,q33,Erasmus başvurusu için not ortalaması kaç olmalı?,1
+fixed+hybrid_rerank,q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,2
+fixed+hybrid_rerank,q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,1
+fixed+hybrid_rerank,q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,1
+fixed+hybrid_rerank,q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,1
+fixed+hybrid_rerank,q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,1
+fixed+hybrid_rerank,q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,1
+fixed+hybrid_rerank,q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,1
+fixed+hybrid_rerank,q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,
+fixed+hybrid_rerank,q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,1
+legal+hybrid_rerank,q01,Devamsızlık sınırı nedir?,1
+legal+hybrid_rerank,q02,Bütünleme sınavına kimler girebilir?,1
+legal+hybrid_rerank,q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,3
+legal+hybrid_rerank,q04,Yaz okulunda kaç ders alabilirim?,1
+legal+hybrid_rerank,q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,1
+legal+hybrid_rerank,q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,1
+legal+hybrid_rerank,q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,1
+legal+hybrid_rerank,q08,Tek ders sınavına kimler girebilir?,1
+legal+hybrid_rerank,q09,Sınav notuma itiraz etmek için ne kadar sürem var?,1
+legal+hybrid_rerank,q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,
+legal+hybrid_rerank,q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,1
+legal+hybrid_rerank,q12,Kaydımı en fazla ne kadar süre dondurabilirim?,1
+legal+hybrid_rerank,q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,1
+legal+hybrid_rerank,q14,"DC notu ne anlama gelir, katsayısı kaçtır?",1
+legal+hybrid_rerank,q15,AA harf notu almak için kaç puan gerekir?,2
+legal+hybrid_rerank,q16,Mezuniyet not yükseltme sınavına kimler girebilir?,1
+legal+hybrid_rerank,q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,1
+legal+hybrid_rerank,q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,2
+legal+hybrid_rerank,q19,I (eksik) notu tamamlanmazsa ne olur?,1
+legal+hybrid_rerank,q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,1
+legal+hybrid_rerank,q21,Genel not ortalaması (GNO) nasıl hesaplanır?,1
+legal+hybrid_rerank,q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,1
+legal+hybrid_rerank,q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",1
+legal+hybrid_rerank,q24,Yaz öğretimi kaç hafta sürer?,2
+legal+hybrid_rerank,q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,2
+legal+hybrid_rerank,q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,1
+legal+hybrid_rerank,q27,Çift anadal için not ortalaması şartı nedir?,4
+legal+hybrid_rerank,q28,Çift anadal programına ne zaman başvurabilirim?,1
+legal+hybrid_rerank,q29,Yandal programına başvurmak için GNO kaç olmalı?,2
+legal+hybrid_rerank,q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,1
+legal+hybrid_rerank,q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,1
+legal+hybrid_rerank,q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,1
+legal+hybrid_rerank,q33,Erasmus başvurusu için not ortalaması kaç olmalı?,1
+legal+hybrid_rerank,q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,2
+legal+hybrid_rerank,q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,1
+legal+hybrid_rerank,q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,1
+legal+hybrid_rerank,q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,1
+legal+hybrid_rerank,q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,3
+legal+hybrid_rerank,q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,1
+legal+hybrid_rerank,q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,1
+legal+hybrid_rerank,q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,
+legal+hybrid_rerank,q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,3
+legal+vector,q01,Devamsızlık sınırı nedir?,1
+legal+vector,q02,Bütünleme sınavına kimler girebilir?,1
+legal+vector,q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,5
+legal+vector,q04,Yaz okulunda kaç ders alabilirim?,2
+legal+vector,q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,3
+legal+vector,q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,1
+legal+vector,q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,10
+legal+vector,q08,Tek ders sınavına kimler girebilir?,1
+legal+vector,q09,Sınav notuma itiraz etmek için ne kadar sürem var?,2
+legal+vector,q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,
+legal+vector,q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,1
+legal+vector,q12,Kaydımı en fazla ne kadar süre dondurabilirim?,4
+legal+vector,q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,2
+legal+vector,q14,"DC notu ne anlama gelir, katsayısı kaçtır?",8
+legal+vector,q15,AA harf notu almak için kaç puan gerekir?,7
+legal+vector,q16,Mezuniyet not yükseltme sınavına kimler girebilir?,1
+legal+vector,q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,1
+legal+vector,q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,2
+legal+vector,q19,I (eksik) notu tamamlanmazsa ne olur?,7
+legal+vector,q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,3
+legal+vector,q21,Genel not ortalaması (GNO) nasıl hesaplanır?,3
+legal+vector,q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,1
+legal+vector,q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",4
+legal+vector,q24,Yaz öğretimi kaç hafta sürer?,2
+legal+vector,q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,1
+legal+vector,q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,3
+legal+vector,q27,Çift anadal için not ortalaması şartı nedir?,6
+legal+vector,q28,Çift anadal programına ne zaman başvurabilirim?,4
+legal+vector,q29,Yandal programına başvurmak için GNO kaç olmalı?,3
+legal+vector,q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,1
+legal+vector,q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,6
+legal+vector,q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,1
+legal+vector,q33,Erasmus başvurusu için not ortalaması kaç olmalı?,1
+legal+vector,q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,2
+legal+vector,q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,1
+legal+vector,q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,1
+legal+vector,q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,1
+legal+vector,q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,1
+legal+vector,q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,1
+legal+vector,q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,1
+legal+vector,q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,
+legal+vector,q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,
+legal+bm25,q01,Devamsızlık sınırı nedir?,2
+legal+bm25,q02,Bütünleme sınavına kimler girebilir?,5
+legal+bm25,q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,
+legal+bm25,q04,Yaz okulunda kaç ders alabilirim?,4
+legal+bm25,q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,1
+legal+bm25,q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,10
+legal+bm25,q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,
+legal+bm25,q08,Tek ders sınavına kimler girebilir?,1
+legal+bm25,q09,Sınav notuma itiraz etmek için ne kadar sürem var?,4
+legal+bm25,q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,
+legal+bm25,q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,2
+legal+bm25,q12,Kaydımı en fazla ne kadar süre dondurabilirim?,8
+legal+bm25,q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,3
+legal+bm25,q14,"DC notu ne anlama gelir, katsayısı kaçtır?",1
+legal+bm25,q15,AA harf notu almak için kaç puan gerekir?,5
+legal+bm25,q16,Mezuniyet not yükseltme sınavına kimler girebilir?,2
+legal+bm25,q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,1
+legal+bm25,q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,2
+legal+bm25,q19,I (eksik) notu tamamlanmazsa ne olur?,1
+legal+bm25,q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,1
+legal+bm25,q21,Genel not ortalaması (GNO) nasıl hesaplanır?,1
+legal+bm25,q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,2
+legal+bm25,q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",2
+legal+bm25,q24,Yaz öğretimi kaç hafta sürer?,2
+legal+bm25,q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,1
+legal+bm25,q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,2
+legal+bm25,q27,Çift anadal için not ortalaması şartı nedir?,6
+legal+bm25,q28,Çift anadal programına ne zaman başvurabilirim?,1
+legal+bm25,q29,Yandal programına başvurmak için GNO kaç olmalı?,
+legal+bm25,q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,1
+legal+bm25,q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,1
+legal+bm25,q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,3
+legal+bm25,q33,Erasmus başvurusu için not ortalaması kaç olmalı?,2
+legal+bm25,q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,1
+legal+bm25,q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,1
+legal+bm25,q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,1
+legal+bm25,q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,1
+legal+bm25,q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,
+legal+bm25,q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,5
+legal+bm25,q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,
+legal+bm25,q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,
+legal+bm25,q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,6
+legal+hybrid,q01,Devamsızlık sınırı nedir?,1
+legal+hybrid,q02,Bütünleme sınavına kimler girebilir?,1
+legal+hybrid,q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,9
+legal+hybrid,q04,Yaz okulunda kaç ders alabilirim?,2
+legal+hybrid,q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,2
+legal+hybrid,q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,5
+legal+hybrid,q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,
+legal+hybrid,q08,Tek ders sınavına kimler girebilir?,1
+legal+hybrid,q09,Sınav notuma itiraz etmek için ne kadar sürem var?,4
+legal+hybrid,q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,
+legal+hybrid,q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,1
+legal+hybrid,q12,Kaydımı en fazla ne kadar süre dondurabilirim?,5
+legal+hybrid,q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,2
+legal+hybrid,q14,"DC notu ne anlama gelir, katsayısı kaçtır?",2
+legal+hybrid,q15,AA harf notu almak için kaç puan gerekir?,6
+legal+hybrid,q16,Mezuniyet not yükseltme sınavına kimler girebilir?,1
+legal+hybrid,q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,1
+legal+hybrid,q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,2
+legal+hybrid,q19,I (eksik) notu tamamlanmazsa ne olur?,2
+legal+hybrid,q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,2
+legal+hybrid,q21,Genel not ortalaması (GNO) nasıl hesaplanır?,2
+legal+hybrid,q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,1
+legal+hybrid,q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",3
+legal+hybrid,q24,Yaz öğretimi kaç hafta sürer?,2
+legal+hybrid,q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,1
+legal+hybrid,q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,2
+legal+hybrid,q27,Çift anadal için not ortalaması şartı nedir?,5
+legal+hybrid,q28,Çift anadal programına ne zaman başvurabilirim?,2
+legal+hybrid,q29,Yandal programına başvurmak için GNO kaç olmalı?,6
+legal+hybrid,q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,1
+legal+hybrid,q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,2
+legal+hybrid,q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,1
+legal+hybrid,q33,Erasmus başvurusu için not ortalaması kaç olmalı?,1
+legal+hybrid,q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,2
+legal+hybrid,q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,1
+legal+hybrid,q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,1
+legal+hybrid,q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,1
+legal+hybrid,q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,6
+legal+hybrid,q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,2
+legal+hybrid,q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,7
+legal+hybrid,q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,
+legal+hybrid,q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,6
+legal+hybrid_rerank,q01,Devamsızlık sınırı nedir?,1
+legal+hybrid_rerank,q02,Bütünleme sınavına kimler girebilir?,1
+legal+hybrid_rerank,q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,3
+legal+hybrid_rerank,q04,Yaz okulunda kaç ders alabilirim?,1
+legal+hybrid_rerank,q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,1
+legal+hybrid_rerank,q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,1
+legal+hybrid_rerank,q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,1
+legal+hybrid_rerank,q08,Tek ders sınavına kimler girebilir?,1
+legal+hybrid_rerank,q09,Sınav notuma itiraz etmek için ne kadar sürem var?,1
+legal+hybrid_rerank,q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,
+legal+hybrid_rerank,q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,1
+legal+hybrid_rerank,q12,Kaydımı en fazla ne kadar süre dondurabilirim?,1
+legal+hybrid_rerank,q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,1
+legal+hybrid_rerank,q14,"DC notu ne anlama gelir, katsayısı kaçtır?",1
+legal+hybrid_rerank,q15,AA harf notu almak için kaç puan gerekir?,2
+legal+hybrid_rerank,q16,Mezuniyet not yükseltme sınavına kimler girebilir?,1
+legal+hybrid_rerank,q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,1
+legal+hybrid_rerank,q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,2
+legal+hybrid_rerank,q19,I (eksik) notu tamamlanmazsa ne olur?,1
+legal+hybrid_rerank,q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,1
+legal+hybrid_rerank,q21,Genel not ortalaması (GNO) nasıl hesaplanır?,1
+legal+hybrid_rerank,q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,1
+legal+hybrid_rerank,q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",1
+legal+hybrid_rerank,q24,Yaz öğretimi kaç hafta sürer?,2
+legal+hybrid_rerank,q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,2
+legal+hybrid_rerank,q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,1
+legal+hybrid_rerank,q27,Çift anadal için not ortalaması şartı nedir?,4
+legal+hybrid_rerank,q28,Çift anadal programına ne zaman başvurabilirim?,1
+legal+hybrid_rerank,q29,Yandal programına başvurmak için GNO kaç olmalı?,2
+legal+hybrid_rerank,q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,1
+legal+hybrid_rerank,q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,1
+legal+hybrid_rerank,q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,1
+legal+hybrid_rerank,q33,Erasmus başvurusu için not ortalaması kaç olmalı?,1
+legal+hybrid_rerank,q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,2
+legal+hybrid_rerank,q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,1
+legal+hybrid_rerank,q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,1
+legal+hybrid_rerank,q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,1
+legal+hybrid_rerank,q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,3
+legal+hybrid_rerank,q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,1
+legal+hybrid_rerank,q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,1
+legal+hybrid_rerank,q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,
+legal+hybrid_rerank,q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,3
+bge-m3+vector,q01,Devamsızlık sınırı nedir?,1
+bge-m3+vector,q02,Bütünleme sınavına kimler girebilir?,4
+bge-m3+vector,q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,
+bge-m3+vector,q04,Yaz okulunda kaç ders alabilirim?,2
+bge-m3+vector,q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,1
+bge-m3+vector,q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,6
+bge-m3+vector,q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,5
+bge-m3+vector,q08,Tek ders sınavına kimler girebilir?,1
+bge-m3+vector,q09,Sınav notuma itiraz etmek için ne kadar sürem var?,2
+bge-m3+vector,q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,
+bge-m3+vector,q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,1
+bge-m3+vector,q12,Kaydımı en fazla ne kadar süre dondurabilirim?,3
+bge-m3+vector,q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,2
+bge-m3+vector,q14,"DC notu ne anlama gelir, katsayısı kaçtır?",
+bge-m3+vector,q15,AA harf notu almak için kaç puan gerekir?,6
+bge-m3+vector,q16,Mezuniyet not yükseltme sınavına kimler girebilir?,1
+bge-m3+vector,q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,1
+bge-m3+vector,q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,1
+bge-m3+vector,q19,I (eksik) notu tamamlanmazsa ne olur?,2
+bge-m3+vector,q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,2
+bge-m3+vector,q21,Genel not ortalaması (GNO) nasıl hesaplanır?,2
+bge-m3+vector,q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,3
+bge-m3+vector,q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",3
+bge-m3+vector,q24,Yaz öğretimi kaç hafta sürer?,2
+bge-m3+vector,q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,1
+bge-m3+vector,q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,4
+bge-m3+vector,q27,Çift anadal için not ortalaması şartı nedir?,7
+bge-m3+vector,q28,Çift anadal programına ne zaman başvurabilirim?,2
+bge-m3+vector,q29,Yandal programına başvurmak için GNO kaç olmalı?,3
+bge-m3+vector,q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,2
+bge-m3+vector,q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,5
+bge-m3+vector,q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,4
+bge-m3+vector,q33,Erasmus başvurusu için not ortalaması kaç olmalı?,1
+bge-m3+vector,q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,2
+bge-m3+vector,q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,1
+bge-m3+vector,q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,1
+bge-m3+vector,q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,1
+bge-m3+vector,q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,1
+bge-m3+vector,q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,1
+bge-m3+vector,q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,1
+bge-m3+vector,q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,
+bge-m3+vector,q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,8
+bge-m3+hybrid_rerank,q01,Devamsızlık sınırı nedir?,1
+bge-m3+hybrid_rerank,q02,Bütünleme sınavına kimler girebilir?,1
+bge-m3+hybrid_rerank,q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,
+bge-m3+hybrid_rerank,q04,Yaz okulunda kaç ders alabilirim?,1
+bge-m3+hybrid_rerank,q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,1
+bge-m3+hybrid_rerank,q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,1
+bge-m3+hybrid_rerank,q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,1
+bge-m3+hybrid_rerank,q08,Tek ders sınavına kimler girebilir?,1
+bge-m3+hybrid_rerank,q09,Sınav notuma itiraz etmek için ne kadar sürem var?,1
+bge-m3+hybrid_rerank,q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,
+bge-m3+hybrid_rerank,q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,1
+bge-m3+hybrid_rerank,q12,Kaydımı en fazla ne kadar süre dondurabilirim?,1
+bge-m3+hybrid_rerank,q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,1
+bge-m3+hybrid_rerank,q14,"DC notu ne anlama gelir, katsayısı kaçtır?",1
+bge-m3+hybrid_rerank,q15,AA harf notu almak için kaç puan gerekir?,2
+bge-m3+hybrid_rerank,q16,Mezuniyet not yükseltme sınavına kimler girebilir?,1
+bge-m3+hybrid_rerank,q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,1
+bge-m3+hybrid_rerank,q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,2
+bge-m3+hybrid_rerank,q19,I (eksik) notu tamamlanmazsa ne olur?,1
+bge-m3+hybrid_rerank,q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,1
+bge-m3+hybrid_rerank,q21,Genel not ortalaması (GNO) nasıl hesaplanır?,1
+bge-m3+hybrid_rerank,q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,1
+bge-m3+hybrid_rerank,q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",1
+bge-m3+hybrid_rerank,q24,Yaz öğretimi kaç hafta sürer?,2
+bge-m3+hybrid_rerank,q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,2
+bge-m3+hybrid_rerank,q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,1
+bge-m3+hybrid_rerank,q27,Çift anadal için not ortalaması şartı nedir?,4
+bge-m3+hybrid_rerank,q28,Çift anadal programına ne zaman başvurabilirim?,1
+bge-m3+hybrid_rerank,q29,Yandal programına başvurmak için GNO kaç olmalı?,2
+bge-m3+hybrid_rerank,q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,1
+bge-m3+hybrid_rerank,q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,1
+bge-m3+hybrid_rerank,q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,1
+bge-m3+hybrid_rerank,q33,Erasmus başvurusu için not ortalaması kaç olmalı?,1
+bge-m3+hybrid_rerank,q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,2
+bge-m3+hybrid_rerank,q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,1
+bge-m3+hybrid_rerank,q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,1
+bge-m3+hybrid_rerank,q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,1
+bge-m3+hybrid_rerank,q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,3
+bge-m3+hybrid_rerank,q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,1
+bge-m3+hybrid_rerank,q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,1
+bge-m3+hybrid_rerank,q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,
+bge-m3+hybrid_rerank,q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,3

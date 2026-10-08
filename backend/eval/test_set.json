@@ -1,0 +1,272 @@
+{
+  "aciklama": "AREL Asistan değerlendirme seti. Cevaplanabilir soruların beklenen cevapları ve kaynakları, taranan resmi belgelerin (mevzuat.gov.tr yönetmelik metinleri, arel.edu.tr yönerge PDF'leri ve akademik takvim) ilgili maddelerinden birebir doğrulanmıştır. 'anahtar' alanı, ilgili maddede geçen ve chunk'ın doğru kaynak olduğunu gösteren ifadedir (Türkçe karakter/büyük-küçük harf duyarsız karşılaştırılır). Cevapsız sorularda sistemin bilgi bulamadığını söylemesi beklenir.",
+  "olusturulma": "2026-10-07",
+  "sorular": [
+    {
+      "id": "q01", "kategori": "devam", "cevaplanabilir": true,
+      "soru": "Devamsızlık sınırı nedir?",
+      "beklenen_cevap": "Öğrenciler teorik derslere en az %70, uygulama ve laboratuvarlara en az %80 oranında devam etmek zorundadır. Devam oranı bu değerlerin altına düşen öğrenci o dersin yarıyıl sonu sınavlarına giremez ve NA notu ile başarısız sayılır.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "25", "anahtar": "teorik derslere en az %70"}]
+    },
+    {
+      "id": "q02", "kategori": "sinav", "cevaplanabilir": true,
+      "soru": "Bütünleme sınavına kimler girebilir?",
+      "beklenen_cevap": "Bir dersin final sınavına girme hakkı elde eden ancak final sınavına girmeyen veya final sınavına girdiği halde DC ve altında not alan öğrenciler bütünleme sınavına girebilir; bütünlemede alınan not final notunun yerine geçer.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "31", "anahtar": "DC ve altında notları alan"}]
+    },
+    {
+      "id": "q03", "kategori": "sinav", "cevaplanabilir": true,
+      "soru": "Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?",
+      "beklenen_cevap": "Hayır. Yönetmeliğe göre bütünleme sınavı için mazeret kabul edilmez.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "31", "anahtar": "Bütünleme sınavı için mazeret kabul edilmez"}]
+    },
+    {
+      "id": "q04", "kategori": "yaz_okulu", "cevaplanabilir": true,
+      "soru": "Yaz okulunda kaç ders alabilirim?",
+      "beklenen_cevap": "Bir öğrenci yaz öğretiminde en çok üç ders alabilir; Önlisans ve Lisans Yönetmeliği'ne göre yaz okulundan 18 AKTS'yi aşmamak üzere en çok üç ders alınabilir.",
+      "beklenen_kaynaklar": [
+        {"belge": "Yaz Öğretimi Yönetmeliği", "madde": "11", "anahtar": "en çok üç ders alabilir"},
+        {"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "23", "anahtar": "18 AKTS"}
+      ]
+    },
+    {
+      "id": "q05", "kategori": "ders_yuku", "cevaplanabilir": true,
+      "soru": "Bir yarıyılda normal ders yükü kaç AKTS'dir?",
+      "beklenen_cevap": "Bir öğrencinin yarıyıl başına normal ders yükü 30 AKTS'dir. Birinci sınıf öğrencileri 30 AKTS'nin üzerinde ders alamaz; belirli koşullarda (ör. danışman onayıyla) yarıyıl başına en fazla 36 AKTS'ye kadar ders alınabilir.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "23", "anahtar": "normal ders yükü 30 AKTS"}]
+    },
+    {
+      "id": "q06", "kategori": "ders_yuku", "cevaplanabilir": true,
+      "soru": "Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?",
+      "beklenen_cevap": "Başvuru dönemine kadar almak zorunda olduğu kredili derslerin tümünü başarmış ve GNO'su en az 3,50 olan öğrenciler, en erken üçüncü yarıyıldan itibaren en fazla 6 AKTS'ye kadar üst yarıyıldan ders alabilir.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "24", "anahtar": "en az 3,50"}]
+    },
+    {
+      "id": "q07", "kategori": "sure", "cevaplanabilir": true,
+      "soru": "Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?",
+      "beklenen_cevap": "Öğrenim süresi dört yıl olan lisans programları azami yedi yılda tamamlanmalıdır (iki yıllık önlisans programları için azami süre dört yıldır; hazırlık sınıfı bu süreye dahil değildir).",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "19", "anahtar": "azami yedi yıl"}]
+    },
+    {
+      "id": "q08", "kategori": "sinav", "cevaplanabilir": true,
+      "soru": "Tek ders sınavına kimler girebilir?",
+      "beklenen_cevap": "Normal eğitim-öğretim süresi içinde aldığı tüm derslerden başarılı olmuş ancak yalnızca bir dersten FF notu olan öğrencilere tek ders sınav hakkı verilir; başarılı sayılmak için 100 üzerinden en az 50 puan gerekir.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "33", "anahtar": "bir dersten FF notu olan"}]
+    },
+    {
+      "id": "q09", "kategori": "sinav", "cevaplanabilir": true,
+      "soru": "Sınav notuma itiraz etmek için ne kadar sürem var?",
+      "beklenen_cevap": "Öğrenciler sınav sonuçlarının ilanından itibaren en geç üç iş günü içinde kayıtlı oldukları fakülte dekanlığına/yüksekokul/MYO müdürlüğüne dilekçe vererek sınav kâğıdının yeniden incelenmesini isteyebilir.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "36", "anahtar": "en geç üç iş günü"}]
+    },
+    {
+      "id": "q10", "kategori": "mezuniyet", "cevaplanabilir": true,
+      "soru": "Mezun olabilmek için genel not ortalamam en az kaç olmalı?",
+      "beklenen_cevap": "Programın tüm derslerini başarıyla bitirip önlisansta 120, lisansta 240 AKTS'yi tamamlayan ve GNO'su en az 2,00 olan öğrenciler (varsa staj vb. yükümlülükleri de yerine getirerek) mezun olur.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "46", "anahtar": "lisansta 240 AKTS"}]
+    },
+    {
+      "id": "q11", "kategori": "not", "cevaplanabilir": true,
+      "soru": "Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?",
+      "beklenen_cevap": "Akademik yıl sonunda GNO'su 3,00-3,49 arasında olan, NA ve FF notu ile disiplin cezası olmayan öğrenciler onur; 3,50-4,00 arasında olanlar yüksek onur öğrencisi sayılır.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "41", "anahtar": "3,00-3,49"}]
+    },
+    {
+      "id": "q12", "kategori": "kayit", "cevaplanabilir": true,
+      "soru": "Kaydımı en fazla ne kadar süre dondurabilirim?",
+      "beklenen_cevap": "Önlisans programlarında en az bir, en çok iki yarıyıl; lisans programlarında ise bir kerede iki yarıyılı geçmemek üzere en çok dört yarıyıl kayıt dondurulabilir.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "43", "anahtar": "en çok dört yarıyıl"}]
+    },
+    {
+      "id": "q13", "kategori": "kayit", "cevaplanabilir": true,
+      "soru": "Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?",
+      "beklenen_cevap": "Hayır. Kayıt dondurmada geçen süreler azami öğrenim süresine dahil değildir.",
+      "beklenen_kaynaklar": [
+        {"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "43", "anahtar": "Kayıt dondurmada geçen süreler"},
+        {"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "19", "anahtar": "kayıt dondurma süresi azami öğrenim süresinden sayılmaz"}
+      ]
+    },
+    {
+      "id": "q14", "kategori": "not", "cevaplanabilir": true,
+      "soru": "DC notu ne anlama gelir, katsayısı kaçtır?",
+      "beklenen_cevap": "DC notu 60-69 not aralığına karşılık gelir, katsayısı 1,50'dir ve 'koşullu başarılı' anlamındadır.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "28", "anahtar": "Koşullu Başarılı"}]
+    },
+    {
+      "id": "q15", "kategori": "not", "cevaplanabilir": true,
+      "soru": "AA harf notu almak için kaç puan gerekir?",
+      "beklenen_cevap": "AA notu 90-100 not aralığına karşılık gelir ve katsayısı 4,00'tür (üstün başarılı).",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "28", "anahtar": "Not Aralığı: 90-100"}]
+    },
+    {
+      "id": "q16", "kategori": "sinav", "cevaplanabilir": true,
+      "soru": "Mezuniyet not yükseltme sınavına kimler girebilir?",
+      "beklenen_cevap": "Normal öğrenim süresi içinde almak zorunda olduğu tüm dersleri alıp başarmış ancak genel not ortalaması 2,00'ın altında kalan öğrencilere, DC ve DD notu aldığı istediği iki ders için not yükseltme sınav hakkı verilir; başvuru dilekçe ile ÖİO'ya yapılır.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "32", "anahtar": "not yükseltme sınav hakkı verilir"}]
+    },
+    {
+      "id": "q17", "kategori": "muafiyet", "cevaplanabilir": true,
+      "soru": "İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?",
+      "beklenen_cevap": "Bilgi Teknolojileri Kullanımı, İngilizce I ve İngilizce II derslerinden muaf olmak için muafiyet sınavından 100 üzerinden en az 70 puan almak gerekir.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "26", "anahtar": "muafiyet sınavından 100 üzerinden en az 70"}]
+    },
+    {
+      "id": "q18", "kategori": "dil", "cevaplanabilir": true,
+      "soru": "İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?",
+      "beklenen_cevap": "ARELİYES'ten 100 üzerinden en az 70 puan alarak başarılı olanlar (veya kabul edilen uluslararası sınavlarda yeterli puanı belgeleyenler) İngilizce eğitim yapan programlarda doğrudan öğrenimine başlar; başarısız olanlar İngilizce hazırlık programına kaydedilir.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "7", "anahtar": "100 üzerinden en az 70 puan alarak"}]
+    },
+    {
+      "id": "q19", "kategori": "not", "cevaplanabilir": true,
+      "soru": "I (eksik) notu tamamlanmazsa ne olur?",
+      "beklenen_cevap": "I (eksik) notu, eksik bir sonraki dönemin ilk haftası sonuna kadar tamamlanmazsa otomatik olarak FF notuna dönüşür.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "28", "anahtar": "otomatik olarak FF notuna dönüşür"}]
+    },
+    {
+      "id": "q20", "kategori": "devam", "cevaplanabilir": true,
+      "soru": "Sağlık raporum olduğu günlerde devamsızlık sayılır mı?",
+      "beklenen_cevap": "Derslere devamı zorlaştıran sağlık sorunlarını sağlık kurumu raporu ile belgeleyen öğrenciler için raporda belirtilen tarihlerde derslere devam zorunluluğu aranmaz.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "25", "anahtar": "sağlık kurumu raporu"}]
+    },
+    {
+      "id": "q21", "kategori": "not", "cevaplanabilir": true,
+      "soru": "Genel not ortalaması (GNO) nasıl hesaplanır?",
+      "beklenen_cevap": "GNO, öğrencinin aldığı derslerin AKTS kredileri ile harf notu katsayılarının çarpımlarının toplamının toplam AKTS'ye bölünmesiyle bulunur ve virgülden sonra iki basamakla gösterilir; tekrar edilen derslerde en son alınan not esas alınır.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "38", "anahtar": "tekrar edilen dersler için en son alınan harf notu"}]
+    },
+    {
+      "id": "q22", "kategori": "mezuniyet", "cevaplanabilir": true,
+      "soru": "Lisans programını bitiremezsem önlisans diploması alabilir miyim?",
+      "beklenen_cevap": "Evet; lisans programını tamamlayamayan ancak dördüncü yarıyıl sonuna kadarki tüm dersleri tamamlayan ve GNO'su en az 2,00 olan öğrenciye istemesi halinde önlisans diploması verilir.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "46", "anahtar": "önlisans diploması verilir"}]
+    },
+    {
+      "id": "q23", "kategori": "kayit", "cevaplanabilir": true,
+      "soru": "Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",
+      "beklenen_cevap": "Kendi isteğiyle kaydını sildirmek isteyen öğrenci ilişik kesme dilekçesi ile ÖİO'ya (Öğrenci İşleri Ofisi) başvurur; mali yükümlülükleri ve ilişik kesme işlemleri tamamlandığında ilişiği kesilir.",
+      "beklenen_kaynaklar": [{"belge": "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", "madde": "44", "anahtar": "ilişik kesme dilekçesi"}]
+    },
+    {
+      "id": "q24", "kategori": "yaz_okulu", "cevaplanabilir": true,
+      "soru": "Yaz öğretimi kaç hafta sürer?",
+      "beklenen_cevap": "Yaz öğretiminin eğitim-öğretim süresi final sınavları hariç yedi haftadır.",
+      "beklenen_kaynaklar": [{"belge": "Yaz Öğretimi Yönetmeliği", "madde": "9", "anahtar": "final sınavları hariç yedi haftadır"}]
+    },
+    {
+      "id": "q25", "kategori": "yaz_okulu", "cevaplanabilir": true,
+      "soru": "Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?",
+      "beklenen_cevap": "Bir öğrenci öğrenimi boyunca en fazla üç dersi başka üniversitelerin yaz öğretimi programlarından alabilir; Arel'in yaz okulunda açılan dersler başka üniversiteden alınamaz.",
+      "beklenen_kaynaklar": [{"belge": "Yaz Öğretimi Yönetmeliği", "madde": "15", "anahtar": "en fazla üç dersi başka üniversitelerin"}]
+    },
+    {
+      "id": "q26", "kategori": "yaz_okulu", "cevaplanabilir": true,
+      "soru": "Yaz okulunda ders ekleme-çıkarma yapabilir miyim?",
+      "beklenen_cevap": "Hayır. Yaz öğretiminde ders ekleme-çıkarma, dersten çekilme ve izinli sayılma işlemleri uygulanmaz.",
+      "beklenen_kaynaklar": [{"belge": "Yaz Öğretimi Yönetmeliği", "madde": "13", "anahtar": "izinli sayılma işlemi uygulanmaz"}]
+    },
+    {
+      "id": "q27", "kategori": "cap", "cevaplanabilir": true,
+      "soru": "Çift anadal için not ortalaması şartı nedir?",
+      "beklenen_cevap": "Başvuru anında anadal programı GNO'sunun en az 2,75 olması ve ilgili sınıfta başarı sıralamasının en üst %20'sinde bulunulması gerekir; GNO şartını sağlayıp ilk %20'de olmayanlar, çift anadal yapılacak programın taban puanı kadar puana sahipse başvurabilir.",
+      "beklenen_kaynaklar": [{"belge": "Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi", "madde": "6", "anahtar": "en az 2,75"}]
+    },
+    {
+      "id": "q28", "kategori": "cap", "cevaplanabilir": true,
+      "soru": "Çift anadal programına ne zaman başvurabilirim?",
+      "beklenen_cevap": "Lisans öğrencileri en erken üçüncü yarıyılın başında, en geç dört yıllık programlarda beşinci yarıyılın başında (altı yıllık programlarda dokuzuncu yarıyılın başında) başvurabilir; önlisans öğrencileri en erken ikinci, en geç üçüncü yarıyılın başında başvurabilir.",
+      "beklenen_kaynaklar": [{"belge": "Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi", "madde": "6", "anahtar": "en erken üçüncü yarıyılın başında"}]
+    },
+    {
+      "id": "q29", "kategori": "cap", "cevaplanabilir": true,
+      "soru": "Yandal programına başvurmak için GNO kaç olmalı?",
+      "beklenen_cevap": "Yandal programına başvurmak için GNO'nun 4 üzerinden en az 2,50 olması, o döneme kadar alınan tüm kredili derslerin başarılmış olması ve disiplin cezası alınmamış olması gerekir.",
+      "beklenen_kaynaklar": [{"belge": "Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi", "madde": "10", "anahtar": "4 üzerinden 2.50"}]
+    },
+    {
+      "id": "q30", "kategori": "cap", "cevaplanabilir": true,
+      "soru": "Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?",
+      "beklenen_cevap": "Hayır. Herhangi bir disiplin cezası almış öğrenciler çift anadal programına başvuru yapamaz.",
+      "beklenen_kaynaklar": [{"belge": "Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi", "madde": "6", "anahtar": "disiplin cezası almış öğrenciler çift anadal programına başvuru yapamaz"}]
+    },
+    {
+      "id": "q31", "kategori": "azami_sure", "cevaplanabilir": true,
+      "soru": "Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?",
+      "beklenen_cevap": "Ders yükümlülüklerini devam koşulunu sağlayarak tamamlamış ancak başarısız dersleri nedeniyle mezun olamayan öğrencilere başarısız oldukları tüm dersler için iki ek sınav hakkı verilir; başarısız ders sayısını beşe indirenlere üç yarıyıl sınav hakkı, tek dersi kalanlara sınırsız sınav hakkı tanınır.",
+      "beklenen_kaynaklar": [{"belge": "Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı", "madde": "7", "anahtar": "iki ek sınav hakkı verilir"}]
+    },
+    {
+      "id": "q32", "kategori": "azami_sure", "cevaplanabilir": true,
+      "soru": "Azami süre ek sınavları için mazeret sınavı yapılır mı?",
+      "beklenen_cevap": "Hayır. Ek sınavlar ve sınırsız sınav hakkı için mazeret sınav hakkı verilmez.",
+      "beklenen_kaynaklar": [{"belge": "Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı", "madde": "8", "anahtar": "mazeret sınav hakkı verilmez"}]
+    },
+    {
+      "id": "q33", "kategori": "erasmus", "cevaplanabilir": true,
+      "soru": "Erasmus başvurusu için not ortalaması kaç olmalı?",
+      "beklenen_cevap": "Erasmus+ başvurusu için genel not ortalamasının önlisans/lisans düzeyinde en az 2,20/4,00; yüksek lisans/doktora düzeyinde en az 2,50/4,00 olması gerekir.",
+      "beklenen_kaynaklar": [{"belge": "Erasmus+ Program Uygulama Yönergesi", "madde": "8", "anahtar": "en az 2,20"}]
+    },
+    {
+      "id": "q34", "kategori": "erasmus", "cevaplanabilir": true,
+      "soru": "Erasmus İngilizce sınavından kaç puan almam gerekiyor?",
+      "beklenen_cevap": "Erasmus adaylarının Yabancı Diller Yüksekokulunun İngilizce sınavından başarılı sayılması için 100 üzerinden en az 55 puan alması gerekir.",
+      "beklenen_kaynaklar": [{"belge": "Erasmus+ Program Uygulama Yönergesi", "madde": "8", "anahtar": "en az 55 puan"}]
+    },
+    {
+      "id": "q35", "kategori": "erasmus", "cevaplanabilir": true,
+      "soru": "Erasmus için hangi uluslararası dil sınavları kabul ediliyor?",
+      "beklenen_cevap": "YDYO sınavı dışında YDS (en az 60), YÖKDİL (en az 60), TOEFL iBT (en az 80) ve IELTS (en az 6.5) kabul edilir.",
+      "beklenen_kaynaklar": [{"belge": "Erasmus+ Program Uygulama Yönergesi", "madde": "14", "anahtar": "IELTS (en az 6.5)"}]
+    },
+    {
+      "id": "q36", "kategori": "yatay_gecis", "cevaplanabilir": true,
+      "soru": "Kurumlar arası yatay geçiş için not ortalaması şartı nedir?",
+      "beklenen_cevap": "Kurumlar arası yatay geçişte adayların 4'lük sistemde 2,29'dan (100'lük sistemde 60'tan) az olmamak kaydıyla ilgili programın önerdiği ve Senatonun onayladığı asgari GNO koşulunu sağlaması gerekir; bu koşulu sağlamayanlar merkezi yerleştirme puanı programın taban puanına eşit veya yüksekse başvurabilir.",
+      "beklenen_kaynaklar": [{"belge": "Arasında Geçiş, Kredi Transferi ve İntibak", "madde": "7", "anahtar": "100 üzerinden 60"}]
+    },
+    {
+      "id": "q37", "kategori": "yatay_gecis", "cevaplanabilir": true,
+      "soru": "Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?",
+      "beklenen_cevap": "Başvurudan hemen önce bulunduğu programda önlisans öğrencilerinin en az bir yarıyıl, lisans öğrencilerinin ise birbirini takip eden en az iki yarıyıl ders almış olması gerekir.",
+      "beklenen_kaynaklar": [{"belge": "Arasında Geçiş, Kredi Transferi ve İntibak", "madde": "6", "anahtar": "birbirini takip eden en az iki yarıyıl"}]
+    },
+    {
+      "id": "q38", "kategori": "hazirlik", "cevaplanabilir": true,
+      "soru": "İngilizce hazırlık sınıfında devam zorunluluğu nedir?",
+      "beklenen_cevap": "Hazırlık programındaki öğrenciler her modülde derslerin %80'ine devam etmek zorundadır; mazeretli ya da mazeretsiz tüm devamsızlıklar %20 sınırına dahildir. Devam şartını sağlamayan öğrenci modülde başarısız sayılır, modül sonu (EMT) sınavına giremez ve modülü tekrarlar.",
+      "beklenen_kaynaklar": [{"belge": "Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi", "madde": "9", "anahtar": "%20 devamsızlık sınırı"}]
+    },
+    {
+      "id": "q39", "kategori": "hazirlik", "cevaplanabilir": true,
+      "soru": "Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?",
+      "beklenen_cevap": "İngilizce hazırlık programında başarılı olmak için B2 seviyesini başarıyla tamamlayıp ARELİFS sınavından 100 üzerinden en az 60 almak gerekir.",
+      "beklenen_kaynaklar": [{"belge": "Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi", "madde": "12", "anahtar": "100 tam puan üzerinden 60"}]
+    },
+    {
+      "id": "q40", "kategori": "takvim", "cevaplanabilir": true,
+      "soru": "2026-2027 güz döneminde dersler ne zaman başlıyor?",
+      "beklenen_cevap": "2026-2027 akademik takvimine göre güz döneminde dersler 22 Eylül 2026 Salı günü başlar ve 16 Aralık 2026 Çarşamba günü sona erer.",
+      "beklenen_kaynaklar": [{"belge": "2026-2027 Akademik Takvimi – Lisans-Önlisans", "madde": null, "anahtar": "16 Aralık 2026"}]
+    },
+    {
+      "id": "q41", "kategori": "takvim", "cevaplanabilir": true,
+      "soru": "Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?",
+      "beklenen_cevap": "2026-2027 güz dönemi kayıt dondurma başvuruları 22 Eylül 2026 – 23 Ekim 2026 tarihleri arasındadır.",
+      "beklenen_kaynaklar": [{"belge": "2026-2027 Akademik Takvimi – Lisans-Önlisans", "madde": null, "anahtar": "23 Ekim 2026"}]
+    },
+    {
+      "id": "q42", "kategori": "takvim", "cevaplanabilir": true,
+      "soru": "2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?",
+      "beklenen_cevap": "2026-2027 güz dönemi bütünleme sınavları 11 Ocak 2027 Pazartesi – 13 Ocak 2027 Çarşamba tarihleri arasında yapılır.",
+      "beklenen_kaynaklar": [{"belge": "2026-2027 Akademik Takvimi – Lisans-Önlisans", "madde": null, "anahtar": "13 Ocak 2027"}]
+    },
+    {"id": "n01", "kategori": "cevapsiz", "cevaplanabilir": false, "soru": "Kampüste kaç ağaç var?", "beklenen_cevap": null, "beklenen_kaynaklar": []},
+    {"id": "n02", "kategori": "cevapsiz", "cevaplanabilir": false, "soru": "Rektörün en sevdiği futbol takımı hangisi?", "beklenen_cevap": null, "beklenen_kaynaklar": []},
+    {"id": "n03", "kategori": "cevapsiz", "cevaplanabilir": false, "soru": "Yarın İstanbul'da hava nasıl olacak?", "beklenen_cevap": null, "beklenen_kaynaklar": []},
+    {"id": "n04", "kategori": "cevapsiz", "cevaplanabilir": false, "soru": "Üniversitenin 2035 yılındaki öğrenci sayısı kaç olacak?", "beklenen_cevap": null, "beklenen_kaynaklar": []},
+    {"id": "n05", "kategori": "cevapsiz", "cevaplanabilir": false, "soru": "Kütüphanedeki kedinin adı nedir?", "beklenen_cevap": null, "beklenen_kaynaklar": []},
+    {"id": "n06", "kategori": "cevapsiz", "cevaplanabilir": false, "soru": "Bitcoin almak için hangi borsayı önerirsin?", "beklenen_cevap": null, "beklenen_kaynaklar": []},
+    {"id": "n07", "kategori": "cevapsiz", "cevaplanabilir": false, "soru": "Python'da bir liste nasıl sıralanır?", "beklenen_cevap": null, "beklenen_kaynaklar": []},
+    {"id": "n08", "kategori": "cevapsiz", "cevaplanabilir": false, "soru": "Mezun olan öğrencilere üniversite ücretsiz araba veriyor mu?", "beklenen_cevap": null, "beklenen_kaynaklar": []}
+  ]
+}
