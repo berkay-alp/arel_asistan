@@ -270,7 +270,8 @@ class RAGPipeline:
         if cache_key and not done.get("fallback_reason") and done.get("provider") != "extractive":
             text = "".join(e["data"]["text"] for e in recorded if e["event"] == "token")
             compact = [e for e in recorded if e["event"] not in ("token", "done")]
-            compact.insert(1, {"event": "token", "data": {"text": text}})
+            after = next((i + 1 for i, e in enumerate(compact) if e["event"] == "sources"), 1)
+            compact.insert(after, {"event": "token", "data": {"text": text}})  # akıştaki sıra: kaynaklar, cevap
             compact.append(recorded[-1])
             self._cache_put(cache_key, compact)
 
@@ -330,6 +331,9 @@ class RAGPipeline:
             return
 
         sources = [source_payload(h, i) for i, h in enumerate(result.hits, start=1)]
+        # Kaynaklar cevaptan önce gönderilir: arayüz metindeki [Belge, Madde X] etiketlerini akış sırasında
+        # numaralı kaynaklara (¹ ²) dönüştürebilir.
+        yield {"event": "sources", "data": sources}
         answer_parts: list[str] = []
         fallback_reason: str | None = None
         suggestions: list[str] = []
@@ -378,7 +382,6 @@ class RAGPipeline:
             answer_parts.append(text)
             yield {"event": "token", "data": {"text": text}}
 
-        yield {"event": "sources", "data": sources}
         if suggestions and provider_label != "extractive":
             yield {"event": "suggestions", "data": suggestions}
         yield {"event": "done", "data": {

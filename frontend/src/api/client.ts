@@ -10,8 +10,13 @@ import type {
   DocumentItem,
   EvalResponse,
   FeedbackItem,
+  HomeData,
+  Insights,
+  LanInfo,
+  Program,
   Source,
   Stats,
+  UnansweredData,
 } from './types'
 
 const BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? ''
@@ -48,6 +53,7 @@ export interface ChatHandlers {
   onMeta?: (meta: ChatMeta) => void
   onToken?: (text: string) => void
   onSources?: (sources: Source[]) => void
+  onSuggestions?: (suggestions: string[]) => void
   onDone?: (done: ChatDone) => void
   onError?: (message: string) => void
 }
@@ -56,13 +62,14 @@ export interface ChatHandlers {
 export async function streamChat(
   question: string,
   sessionId: string | null,
+  program: Program | null,
   handlers: ChatHandlers,
   signal?: AbortSignal,
 ): Promise<void> {
   const response = await fetch(`${BASE}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({ soru: question, oturum_id: sessionId, stream: true }),
+    body: JSON.stringify({ soru: question, oturum_id: sessionId, stream: true, program }),
     signal,
   })
   if (!response.ok || !response.body) {
@@ -110,6 +117,9 @@ export async function streamChat(
       case 'sources':
         handlers.onSources?.(data as Source[])
         break
+      case 'suggestions':
+        handlers.onSuggestions?.(data as string[])
+        break
       case 'done':
         handlers.onDone?.(data as ChatDone)
         break
@@ -141,6 +151,7 @@ export const api = {
       body: JSON.stringify({ message_id: messageId ?? null, oturum_id: sessionId, rating, yorum: comment ?? null }),
     }),
   stats: () => request<Stats>('/api/stats'),
+  home: (program: Program | null) => request<HomeData>(`/api/home${program ? `?program=${program}` : ''}`),
   sources: (params: Record<string, string | number | undefined> = {}) => {
     const query = new URLSearchParams()
     Object.entries(params).forEach(([k, v]) => v !== undefined && v !== '' && query.set(k, String(v)))
@@ -160,6 +171,9 @@ export const api = {
     ),
   crawlStatus: (token: string) =>
     request<{ progress: CrawlProgress; runs: CrawlRun[] }>('/api/admin/crawl/status', {}, token),
+  insights: (token: string, days = 14) => request<Insights>(`/api/admin/insights?days=${days}`, {}, token),
+  unanswered: (token: string, days = 30) => request<UnansweredData>(`/api/admin/unanswered?days=${days}`, {}, token),
+  lan: (token: string) => request<LanInfo>('/api/admin/lan', {}, token),
   adminFeedback: (token: string) =>
     request<{ summary: { up: number; down: number }; items: FeedbackItem[] }>('/api/admin/feedback', {}, token),
   simulate: (token: string, documentId: number, action: 'apply' | 'revert') =>

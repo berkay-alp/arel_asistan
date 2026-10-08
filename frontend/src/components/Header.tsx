@@ -1,7 +1,7 @@
 import { Moon, Sun, MessageSquareText, LayoutDashboard } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import clsx from 'clsx'
-import { Logo } from './Logo'
+import { Logo, WordmarkLogo } from './Logo'
 
 interface Props {
   theme: 'light' | 'dark'
@@ -19,10 +19,16 @@ export function Header({ theme, onToggleTheme }: Props) {
   return (
     <header className="sticky top-0 z-30 border-b border-gold-500/40 bg-arel-700 text-white shadow-sm dark:bg-arel-900">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
-        <NavLink to="/" className="flex items-center gap-2.5">
-          <Logo size={34} />
+        <NavLink to="/" className="flex items-center gap-2.5" aria-label="AREL Asistan ana sayfa">
+          <Logo size={34} className="sm:hidden" />
+          <span className="hidden sm:block">
+            <WordmarkLogo height={34} />
+          </span>
+          <span className="hidden h-7 w-px bg-gold-400/50 sm:block" aria-hidden="true" />
           <div className="leading-tight">
-            <div className="text-[15px] font-bold tracking-tight">AREL Asistan</div>
+            <div className="text-[15px] font-bold tracking-tight">
+              <span className="sm:hidden">AREL </span>Asistan
+            </div>
             <div className="hidden text-[11px] text-gold-300 sm:block">Yönetmelik ve Bilgi Asistanı</div>
           </div>
         </NavLink>

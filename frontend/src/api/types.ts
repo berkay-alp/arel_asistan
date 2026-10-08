@@ -30,6 +30,8 @@ export interface Source {
   score: number
 }
 
+export type Program = 'onlisans_lisans' | 'lisansustu' | 'hazirlik' | 'tip'
+
 export interface ChatMeta {
   standalone_query: string
   search_query: string
@@ -38,6 +40,11 @@ export interface ChatMeta {
   top_score: number | null
   answerable: boolean
   timings_ms: Record<string, number>
+  style?: 'kisa' | 'detayli' | 'madde' | null
+  language?: 'tr' | 'en'
+  program?: Program | null
+  intent?: string
+  reused_previous?: boolean
 }
 
 export interface ChatDone {
@@ -47,6 +54,70 @@ export interface ChatDone {
   latency_ms?: number
   top_score?: number | null
   fallback_reason?: string | null
+  cached?: boolean
+}
+
+export interface HomeAnnouncement {
+  id: number
+  title: string
+  url: string
+  date: string | null
+}
+
+export interface CalendarEvent {
+  title: string
+  semester: string | null
+  start: string
+  end: string
+  label: string
+  ongoing: boolean
+  days_left: number
+  days_to_end: number
+}
+
+export interface HomeData {
+  announcements: HomeAnnouncement[]
+  upcoming: { calendar: string | null; url: string | null; events: CalendarEvent[] }
+}
+
+export interface UsageDay {
+  date: string
+  questions: number
+  answered: number
+  not_answered: number
+  smalltalk: number
+}
+
+export interface Insights {
+  days: number
+  totals: {
+    questions: number
+    university_questions: number
+    sessions: number
+    not_answered: number
+    not_answered_rate: number | null
+    feedback_up: number
+    feedback_down: number
+    satisfaction: number | null
+    median_latency_ms: number | null
+  }
+  daily: UsageDay[]
+  topics: { topic: string; count: number }[]
+  providers: Record<string, number>
+}
+
+export interface UnansweredData {
+  days: number
+  not_found: { question: string; count: number; last_asked: string; topic: string; top_score: number | null }[]
+  negative_feedback: { id: number; question: string | null; answer: string; comment: string | null; created_at: string }[]
+  not_found_by_topic: Record<string, number>
+}
+
+export interface LanInfo {
+  enabled: boolean
+  port: number
+  urls: string[]
+  qr_svg: string | null
 }
 
 export interface DocumentItem {

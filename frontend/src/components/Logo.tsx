@@ -1,10 +1,28 @@
-// Basit, kuruma özgü logo işareti: lacivert daire içinde altın "A".
-export function Logo({ size = 36 }: { size?: number }) {
+// İstanbul Arel Üniversitesi'nin resmi amblemi (yuvarlak mühür) ve üst çubuk için beyaz yazılı tam logo.
+export function Logo({ size = 36, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="23" fill="#00326e" />
-      <circle cx="24" cy="24" r="20" fill="none" stroke="#b59556" strokeWidth="1.5" />
-      <path d="M24 11 L34.5 36 H29.8 L27.6 30.5 H20.4 L18.2 36 H13.5 Z M22 26.5 H26 L24 21.2 Z" fill="#cdb78d" />
-    </svg>
+    <img
+      src="/arel-amblem.png"
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className={className}
+      style={{ width: size, height: size }}
+    />
+  )
+}
+
+/** Koyu zemin (lacivert üst çubuk) için yazılı tam logo. */
+export function WordmarkLogo({ height = 34 }: { height?: number }) {
+  return (
+    <img
+      src="/arel-logo-beyaz.png"
+      height={height}
+      alt="İstanbul Arel Üniversitesi"
+      draggable={false}
+      style={{ height, width: 'auto' }}
+    />
   )
 }

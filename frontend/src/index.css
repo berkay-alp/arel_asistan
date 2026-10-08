@@ -74,3 +74,60 @@ body {
     transform: none;
   }
 }
+
+/* Cevap içindeki numaralı kaynak atfı (¹ ²): küçük, tıklanabilir rozet */
+.cite-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  margin: 0 0.1rem;
+  padding: 0 0.3rem;
+  border-radius: 9999px;
+  vertical-align: 0.35em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-arel-700);
+  background: var(--color-arel-50);
+  border: 1px solid var(--color-arel-200);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.cite-badge:hover,
+.cite-badge:focus-visible {
+  color: #fff;
+  background: var(--color-arel-700);
+  outline: none;
+}
+.dark .cite-badge {
+  color: var(--color-gold-200);
+  background: rgb(1 40 90 / 0.7);
+  border-color: var(--color-arel-700);
+}
+.dark .cite-badge:hover,
+.dark .cite-badge:focus-visible {
+  color: var(--color-arel-950);
+  background: var(--color-gold-400);
+}
+
+/* Grafik renkleri (dataviz referans paleti; kart zeminlerine karşı doğrulandı: açık #ffffff, koyu ~#021737) */
+.viz-root {
+  --viz-surface: #ffffff;
+  --viz-series-1: #2a78d6;
+  --viz-series-2: #eb6834;
+  --viz-series-3: #1baf7a;
+  --viz-grid: #e1e0d9;
+  --viz-baseline: #c3c2b7;
+  --viz-text-muted: #898781;
+}
+.dark .viz-root {
+  --viz-surface: #021737;
+  --viz-series-1: #3987e5;
+  --viz-series-2: #d95926;
+  --viz-series-3: #199e70;
+  --viz-grid: rgb(255 255 255 / 0.08);
+  --viz-baseline: rgb(255 255 255 / 0.18);
+  --viz-text-muted: #8f9bb3;
+}
