@@ -16,6 +16,8 @@ import type {
   LibraryDocument,
   LibraryList,
   LibrarySearchResult,
+  SharedChat,
+  ShareResult,
   Program,
   Source,
   Stats,
@@ -170,6 +172,9 @@ export const api = {
       { signal },
     ),
   libraryDocument: (id: number) => request<LibraryDocument>(`/api/library/${id}`),
+  share: (sessionId: string) =>
+    request<ShareResult>('/api/share', { method: 'POST', body: JSON.stringify({ oturum_id: sessionId }) }),
+  sharedChat: (id: string) => request<SharedChat>(`/api/share/${encodeURIComponent(id)}`),
   sources: (params: Record<string, string | number | undefined> = {}) => {
     const query = new URLSearchParams()
     Object.entries(params).forEach(([k, v]) => v !== undefined && v !== '' && query.set(k, String(v)))

@@ -9,6 +9,7 @@ Tablolar:
     crawl_runs         Her tarama çalıştırmasının özeti
     chat_messages      Sohbet geçmişi (takip sorularını bağımsız hale getirmek için)
     feedback           👍/👎 geri bildirimleri
+    shared_chats       Salt okunur paylaşılan sohbetler (bağlantı ve QR kodu ile)
     simulated_changes  Demo/test için içerik değişikliği simülasyonu
     app_state          Anahtar-değer durum bilgisi (ör. indeks sürümü)
 """
@@ -214,6 +215,21 @@ class Feedback(Base):
     question: Mapped[str | None] = mapped_column(Text)
     answer: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class SharedChat(Base):
+    """Salt okunur paylaşılan sohbet: sunucudaki gerçek sohbet kayıtlarından alınmış bir kopya."""
+
+    __tablename__ = "shared_chats"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)  # bağlantıdaki tahmin edilemez kimlik
+    session_hash: Mapped[str] = mapped_column(String(64), index=True)  # oturum kimliğinin özeti (kimliğin kendisi değil)
+    title: Mapped[str] = mapped_column(String(200), default="")
+    messages: Mapped[list] = mapped_column(JSON, default=list)
+    message_count: Mapped[int] = mapped_column(Integer, default=0)
+    views: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime, index=True)
 
 
 class SimulatedChange(Base):

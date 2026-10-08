@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { History, Info, RotateCcw } from 'lucide-react'
+import { History, Info, RotateCcw, Share2 } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import type { Source } from '../api/types'
 import { useChat } from '../hooks/useChat'
@@ -9,6 +9,7 @@ import { ConversationSidebar } from '../components/chat/ConversationSidebar'
 import { HomeScreen } from '../components/chat/HomeScreen'
 import { MessageBubble } from '../components/chat/MessageBubble'
 import { ProgramSelect } from '../components/chat/ProgramSelect'
+import { ShareDialog } from '../components/chat/ShareDialog'
 import { SourcePanel } from '../components/chat/SourcePanel'
 import { stopSpeaking } from '../lib/speech'
 
@@ -18,6 +19,8 @@ export function ChatPage() {
     useChat(program)
   const [openSource, setOpenSource] = useState<Source | null>(null)
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
+  const closeShare = useCallback(() => setShareOpen(false), [])
   const bottomRef = useRef<HTMLDivElement>(null)
   const [params, setParams] = useSearchParams()
   const pendingQuestion = useRef(params.get('soru'))
@@ -90,14 +93,26 @@ export function ChatPage() {
               </button>
               <ProgramSelect program={program} onChange={setProgram} />
               {messages.length > 0 && (
-                <button
-                  type="button"
-                  onClick={newChat}
-                  className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 shadow-sm transition hover:border-gold-400 hover:text-arel-700 dark:border-arel-700 dark:bg-arel-900 dark:text-slate-300"
-                  title="Yeni sohbet"
-                >
-                  <RotateCcw size={13} /> Yeni sohbet
-                </button>
+                <div className="ml-auto flex items-center gap-2">
+                  {sessionId && !busy && (
+                    <button
+                      type="button"
+                      onClick={() => setShareOpen(true)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 shadow-sm transition hover:border-gold-400 hover:text-arel-700 dark:border-arel-700 dark:bg-arel-900 dark:text-slate-300"
+                      title="Bu sohbeti bağlantı veya QR kodla paylaş"
+                    >
+                      <Share2 size={13} /> Paylaş
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={newChat}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 shadow-sm transition hover:border-gold-400 hover:text-arel-700 dark:border-arel-700 dark:bg-arel-900 dark:text-slate-300"
+                    title="Yeni sohbet"
+                  >
+                    <RotateCcw size={13} /> Yeni sohbet
+                  </button>
+                </div>
               )}
             </div>
             <ChatInput busy={busy} onSend={ask} onStop={stop} />
@@ -111,6 +126,7 @@ export function ChatPage() {
       </div>
 
       <SourcePanel source={openSource} onClose={closePanel} />
+      {shareOpen && sessionId && <ShareDialog sessionId={sessionId} onClose={closeShare} />}
     </div>
   )
 }

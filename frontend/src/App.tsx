@@ -9,6 +9,7 @@ const ToolsPage = lazy(() => import('./pages/ToolsPage').then((m) => ({ default:
 const LibraryPage = lazy(() => import('./pages/LibraryPage').then((m) => ({ default: m.LibraryPage })))
 const DocumentPage = lazy(() => import('./pages/DocumentPage').then((m) => ({ default: m.DocumentPage })))
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })))
+const SharedChatPage = lazy(() => import('./pages/SharedChatPage').then((m) => ({ default: m.SharedChatPage })))
 
 export default function App() {
   const { theme, toggle } = useTheme()
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/kutuphane/:id" element={<DocumentPage />} />
           <Route path="/araclar" element={<ToolsPage />} />
           <Route path="/admin" element={<AdminPage />} />
+          <Route path="/paylasim/:id" element={<SharedChatPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

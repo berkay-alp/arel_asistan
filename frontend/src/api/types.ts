@@ -180,6 +180,32 @@ export interface LibraryDocument extends LibraryItem {
   changed_sections?: Record<string, SectionChange>
 }
 
+/** Paylaşılan sohbet (sunucudaki gerçek kayıtlardan salt okunur kopya). */
+export interface SharedMessage {
+  role: 'user' | 'assistant'
+  content: string
+  provider: string | null
+  sources: Source[]
+}
+
+export interface SharedChat {
+  id: string
+  title: string
+  messages: SharedMessage[]
+  views: number
+  created_at: string | null
+  expires_at: string | null
+}
+
+export interface ShareResult {
+  id: string
+  path: string
+  url: string
+  qr_svg: string | null
+  lan: boolean
+  expires_at: string | null
+}
+
 export interface UsageDay {
   date: string
   questions: number

@@ -35,6 +35,8 @@ interface Props {
   busy: boolean
   onOpenSource: (source: Source) => void
   onAsk: (question: string) => void
+  /** Paylaşılan sohbet: geri bildirim, öneriler ve hesaplayıcı bağlantısı gösterilmez. */
+  readOnly?: boolean
 }
 
 const PROVIDER_LABELS: Record<string, string> = {
@@ -57,7 +59,7 @@ const TOOL_LINKS = [
 const iconButton =
   'inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[11.5px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-arel-700 dark:text-slate-400 dark:hover:bg-arel-800 dark:hover:text-gold-200'
 
-export function MessageBubble({ message, question, sessionId, isLast, busy, onOpenSource, onAsk }: Props) {
+export function MessageBubble({ message, question, sessionId, isLast, busy, onOpenSource, onAsk, readOnly = false }: Props) {
   const answerRef = useRef<HTMLDivElement>(null)
   const [copied, setCopied] = useState(false)
   const [speaking, setSpeaking] = useState(false)
@@ -157,7 +159,7 @@ export function MessageBubble({ message, question, sessionId, isLast, busy, onOp
 
         {message.status === 'done' && message.content && (
           <div className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1">
-            <FeedbackButtons messageId={message.done?.message_id} sessionId={sessionId} />
+            {!readOnly && <FeedbackButtons messageId={message.done?.message_id} sessionId={sessionId} />}
             <div className="ml-auto flex items-center gap-0.5">
               <button type="button" onClick={() => void copy()} className={iconButton} title="Cevabı kaynaklarıyla kopyala">
                 {copied ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
@@ -195,7 +197,7 @@ export function MessageBubble({ message, question, sessionId, isLast, busy, onOp
           </div>
         )}
 
-        {message.status === 'done' && tool && provider !== 'sohbet' && (
+        {!readOnly && message.status === 'done' && tool && provider !== 'sohbet' && (
           <Link
             to={tool.to}
             className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-arel-200 bg-arel-50 px-3 py-1 text-[12.5px] font-semibold text-arel-700 transition hover:border-gold-400 dark:border-arel-700 dark:bg-arel-800/50 dark:text-gold-200"
@@ -204,7 +206,7 @@ export function MessageBubble({ message, question, sessionId, isLast, busy, onOp
           </Link>
         )}
 
-        {isLast && !busy && message.suggestions && message.suggestions.length > 0 && (
+        {!readOnly && isLast && !busy && message.suggestions && message.suggestions.length > 0 && (
           <div className="mt-2.5 flex flex-col gap-1.5 sm:flex-row sm:flex-wrap" aria-label="Önerilen sorular">
             {message.suggestions.map((suggestion) => (
               <button
