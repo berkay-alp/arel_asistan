@@ -9,23 +9,27 @@ siteden kendisi toplayan ve **düzenli aralıklarla kendini güncelleyen** bir R
 > Bu asistan resmi belgelere dayanarak bilgi verir ancak resmi bir onay niteliği taşımaz. Kesin bilgi için
 > Öğrenci İşleri Ofisi'ne başvurunuz.
 
+**Güncel sürüm: v4.** Her geliştirme ayrı bir sürüm olarak etiketlenir; sürüm sürüm neler eklendiği
+[SURUMLER.md](SURUMLER.md)'de, eski sürümleri açma yolu [Sürümler](#sürümler) bölümündedir.
+
 ---
 
 ## İçindekiler
 
 1. [Çözülen problem](#çözülen-problem)
 2. [Özellikler](#özellikler)
-3. [Mimari](#mimari)
-4. [Kurulum](#kurulum) — [Docker ile tek komut](#a-docker-ile-tek-komut) · [Docker'sız yerel kurulum](#b-dockersız-yerel-kurulum) · [Windows'ta Docker'sız günlük kullanım](#c-windowsta-dockersız-günlük-kullanım-önerilen)
-5. [Yapılandırma (.env)](#yapılandırma-env)
-6. [İlk tarama](#ilk-tarama)
-7. [Kullanım ve API](#kullanım-ve-api)
-8. [Teknik ayrıntılar](#teknik-ayrıntılar)
-9. [Değerlendirme sonuçları](#değerlendirme-sonuçları)
-10. [Testler](#testler)
-11. [Proje yapısı](#proje-yapısı)
-12. [Nazik tarama, etik ve kişisel veri](#nazik-tarama-etik-ve-kişisel-veri)
-13. [Bilinen sınırlamalar ve gelecek çalışmalar](#bilinen-sınırlamalar-ve-gelecek-çalışmalar)
+3. [Sürümler](#sürümler)
+4. [Mimari](#mimari)
+5. [Kurulum](#kurulum) — [Docker ile tek komut](#a-docker-ile-tek-komut) · [Docker'sız yerel kurulum](#b-dockersız-yerel-kurulum) · [Windows'ta Docker'sız günlük kullanım](#c-windowsta-dockersız-günlük-kullanım-önerilen)
+6. [Yapılandırma (.env)](#yapılandırma-env)
+7. [İlk tarama](#ilk-tarama)
+8. [Kullanım ve API](#kullanım-ve-api)
+9. [Teknik ayrıntılar](#teknik-ayrıntılar)
+10. [Değerlendirme sonuçları](#değerlendirme-sonuçları)
+11. [Testler](#testler)
+12. [Proje yapısı](#proje-yapısı)
+13. [Nazik tarama, etik ve kişisel veri](#nazik-tarama-etik-ve-kişisel-veri)
+14. [Bilinen sınırlamalar ve gelecek çalışmalar](#bilinen-sınırlamalar-ve-gelecek-çalışmalar)
 
 ---
 
@@ -70,6 +74,9 @@ cevaplar. Belgelerde cevap yoksa tahmin yürütmez; "bilgi bulamadım" der ve il
   yönetmeliğine odaklanır), her cevaptan sonra tıklanabilir takip sorusu önerileri, mikrofonla Türkçe soru sorma ve cevabı
   sesli dinleme (Chrome/Edge), tarayıcıda saklanan sohbet geçmişi, cevabı kaynaklarıyla kopyalama ve yazdırma/PDF,
   açılış ekranında akademik takvimden **yaklaşan tarihler** ve **son duyurular**.
+- **Öğrenci araçları:** not ortalaması (dönem ve genel ortalama, tekrar edilen dersler, hedef ortalama, onur ve mezuniyet
+  eşikleri) ve devamsızlık hakkı hesaplayıcıları. Katsayılar ve sınırlar seçilen programın yönetmeliğinden (ör. Madde 28
+  harf notu tablosu, Madde 25 devam şartı) her istekte okunur; her sonucun yanında dayandığı madde açılabilir.
 - **Doğal sohbet:** selamlaşma, teşekkür, "sen kimsin" gibi mesajlara anında kısa cevap; hava durumu, döviz gibi konu dışı
   isteklere kibar kapsam hatırlatması; "kısa cevap ver", "özetle", "madde madde", "detaylı anlat" gibi biçim
   talimatlarına uyum ("daha kısa anlat" önceki cevabı kısaltır); konu değişince önceki konuya bağlanmama; İngilizce
@@ -78,6 +85,26 @@ cevaplar. Belgelerde cevap yoksa tahmin yürütmez; "bilgi bulamadım" der ve il
   bulunamayan sorular ve olumsuz değerlendirilen cevaplar, telefondan erişim için QR kodu, canlı tarama ilerlemesi,
   değişiklik zaman çizelgesi, belge tablosu, geri bildirimler ve değerlendirme sonuçları.
 - **Değerlendirme:** Hit@k, MRR, reddetme oranı, RAGAS metrikleri ve üç karşılaştırmalı deney.
+
+## Sürümler
+
+Her önemli geliştirme ayrı bir sürüm olarak git etiketiyle (`v1`, `v2`, …) işaretlenir. Sürüm sürüm neler eklendiği
+[SURUMLER.md](SURUMLER.md)'dedir; uygulamada başlıktaki sürüm rozetine (ör. **v4**) tıklayınca da açılır.
+
+| Sürüm | Öne çıkanlar |
+|---|---|
+| v4 | Not ortalaması ve devamsızlık hesaplayıcıları (kurallar yönetmelikten okunur), sürüm notları |
+| v3 | Arel logosu, numaralı kaynakça, program seçimi, takip soruları, ses, sohbet geçmişi, yaklaşan tarihler, yönetim istatistikleri |
+| v2 | Hızlı Gemini cevapları, günlük sohbet, cevap önbelleği, sık tarama, Docker'sız kullanım |
+| v1 | Tarama, madde bazlı parçalama, hibrit arama + reranker, kaynaklı cevap, sohbet arayüzü, yönetim paneli |
+
+**Eski bir sürümü göstermek:** masaüstündeki **AREL Asistan - Sürümler** kısayolu (veya
+`.\scripts\windows\surumler.ps1`) bir menü açar. Seçilen sürüm etiketinden ayrı bir klasöre çıkarılır
+(`.surumler\vN`, git worktree), arayüzü derlenir ve güncel verilerin bir kopyasıyla **http://localhost:800N**
+adresinde açılır (v1 → 8001, v2 → 8002, …). Güncel sürüm http://localhost:8000'de çalışmaya devam ettiğinden ikisi yan
+yana karşılaştırılabilir. Eski sürümler tarama yapmaz ve güncel verilere dokunmaz; menü penceresi kapanınca eski sürüm
+de kapanır. `-Durdur` açık eski sürümleri kapatır, `-Temizle` klasörlerini siler. GPU'da yer yoksa eski sürüm işlemcide
+(daha yavaş) çalışır.
 
 ## Mimari
 
@@ -195,6 +222,7 @@ Kurulum (B) bir kez yapıldıktan sonra Docker'a gerek yoktur: backend, derlenmi
 | Windows açılınca kendiliğinden başlasın | Bir kez: `powershell -ExecutionPolicy Bypass -File .\scripts\windows\otomatik-baslat.ps1` (kaldırmak için `-Kaldir`). Masaüstü kısayollarını da oluşturur. |
 | Günlükleri görmek | `data\logs\arel.log` |
 | Kod güncellemesinden sonra | Durdurup yeniden açın; arayüz kodu değiştiyse başlatma betiği onu otomatik yeniden derler (Node.js gerekir). |
+| Eski bir sürümü göstermek | Masaüstündeki "AREL Asistan - Sürümler" kısayolu veya `.\scripts\windows\surumler.ps1` → menüden sürümü seçin; v1 http://localhost:8001'de, v2 8002'de … açılır. Ayrıntılar: [Sürümler](#sürümler). |
 | Telefondan denemek (aynı Wi-Fi) | Masaüstündeki "AREL Asistan - Telefondan Erişim" kısayolu veya `.\scripts\windows\telefon-erisimi.ps1` (yönetici onayı ister; yalnızca 8000 portuna izin verir). Adres ve QR kodu yönetim panelindeki "Telefondan erişim" kartında görünür. Kapatmak için `-Kapat`. |
 
 **Güncellemeler nasıl çalışır?** Zamanlanmış taramalar uygulama açık olduğu sürece kendiliğinden çalışır (duyurular
@@ -276,6 +304,7 @@ taramaya kalmıştır (bkz. [Nazik tarama](#nazik-tarama-etik-ve-kişisel-veri))
 |---|---|
 | `POST /api/chat` | `{"soru": "...", "oturum_id": "...", "program": "onlisans_lisans"}` → Server-Sent Events: `session`, `meta`, `sources`, `token`…, `suggestions`, `done`. `"stream": false` ile tek JSON (`oneriler` alanıyla). `program`: `onlisans_lisans` · `lisansustu` · `hazirlik` · `tip` (isteğe bağlı). |
 | `GET /api/home` | Açılış ekranı: son duyurular ve akademik takvimden yaklaşan tarihler (`?program=...` ile programın takvimi) |
+| `GET /api/tools/rules` | Hesaplayıcı kuralları (`?program=...`): harf notu katsayıları, devam şartı, yarıyıl süresi, onur ve mezuniyet eşikleri; her biri kaynak maddesiyle |
 | `GET /api/sources` | İndeksteki belgeler (`?type=yonerge&status=aktif&tier=1&q=...`) |
 | `GET /api/sources/{id}` | Belge ayrıntısı + chunk'ları + değişiklik geçmişi |
 | `GET /api/stats` | Belge/chunk sayıları, son tarama, son 24 saatteki değişiklikler, zamanlayıcı, servis durumu |
@@ -320,6 +349,11 @@ Komut satırı araçları (`backend/` içinde `python -m app.cli ...`): `crawl`,
    "Belgeler" sekmesinde mevzuat.gov.tr'deki bir yönetmelik (ör. Dil Uygulama ve Araştırma Merkezi Yönetmeliği) için
    **Değiştir** → "Değişiklik geçmişi"nde yalnızca o belge için tek bir "Güncellendi" kaydı → **Geri al**. Jüriye
    "Telefondan erişim" kartındaki QR kodunu okutup kendi telefonlarından denetebilirsiniz.
+6. **Hesaplayıcılar:** Araçlar → Not ortalaması → dört derse AKTS ve harf notu girin → dönem ortalaması anında
+   hesaplanır; önceki genel ortalama ve AKTS girilince yeni genel ortalama, hedef yazılınca bu dönem gereken ortalama.
+   "Harf notları ve katsayılar" altındaki **Madde 28** rozeti katsayıların yönetmelikteki hâlini açar; program
+   "Lisansüstü" yapılınca DC/DD/FD seçenekleri kalkar (o yönetmelikte yok). Devamsızlık sekmesinde haftalık saat ve
+   gelinmeyen saat girilince hak ve kalan saat görünür.
 
 > Canlı demodan önce: modelleri ısıtmak için bir soru sorun. Ücretsiz Gemini anahtarında her modelin günlük istek kotası
 > düşüktür (ör. gemini-3.5-flash için günde 20); kota dolarsa sistem otomatik olarak yedek modellere geçer, yine de sunum
@@ -472,8 +506,9 @@ kişisel veri filtresi, artımlı güncelleme (aynı içerik → işlem yok, de�
 404, WAF engeli, simülasyon, kilit), nazik fetcher (mola, koşullu GET, WAF devre kesici, erişilemeyen robots.txt),
 zamanlayıcı (tetiklenme, çakışma, saat dilimi, kaçırılan taramalar), hibrit arama, API uç noktaları (SSE, kaynaklar, geri
 bildirim, yönetim, hız sınırı, arayüz sunumu), sohbet algılama, biçim talimatları, konu değişimi, program kapsamı, İngilizce,
-Gemini model zinciri (kota/yoğunluk), takip sorusu önerileri, cevap önbelleği, akademik takvim ayrıştırma ve kullanım
-istatistikleri. Toplam 148 test.
+Gemini model zinciri (kota/yoğunluk), takip sorusu önerileri, cevap önbelleği, akademik takvim ayrıştırma, kullanım
+istatistikleri, hesaplayıcı kurallarının yönetmelikten ayrıştırılması (üç farklı tablo biçimi) ve sürüm tutarlılığı.
+Toplam 161 test.
 
 ## Proje yapısı
 
@@ -482,11 +517,12 @@ arel-asistan/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py, config.py, services.py, cli.py
-│   │   ├── api/          chat.py, sources.py, admin.py, feedback.py, deps.py, schemas.py
+│   │   ├── api/          chat.py, sources.py, home.py, tools.py, admin.py, feedback.py, deps.py, schemas.py
 │   │   ├── crawler/      discovery.py, fetcher.py, robots.py, wordpress.py, mevzuat.py, pipeline.py
-│   │   ├── processing/   html_extract.py, pdf_extract.py, ocr.py, legal_chunker.py, cleaner.py, privacy.py
+│   │   ├── processing/   html_extract.py, pdf_extract.py, ocr.py, legal_chunker.py, cleaner.py, privacy.py,
+│   │   │                 calendar_events.py, academic_rules.py
 │   │   ├── indexing/     embedder.py, vector_store.py, bm25_store.py, indexer.py
-│   │   ├── retrieval/    query_rewriter.py, hybrid_search.py, reranker.py, pipeline.py
+│   │   ├── retrieval/    query_rewriter.py, intent.py, smalltalk.py, hybrid_search.py, reranker.py, pipeline.py
 │   │   ├── llm/          base.py, gemini.py, openai.py, anthropic.py, ollama.py, extractive.py, prompts.py
 │   │   ├── scheduler/    jobs.py
 │   │   ├── db/           models.py, session.py
@@ -496,6 +532,8 @@ arel-asistan/
 │   ├── requirements.txt, Dockerfile
 ├── frontend/             React + Vite + TypeScript + Tailwind (src/api, components, hooks, pages)
 ├── data/                 sqlite/, chroma/, bm25/, raw/, hf_cache/   (.gitignore'da)
+├── scripts/windows/      baslat, durdur, otomatik-baslat, telefon-erisimi, surumler (.ps1), surum_sunucu.py
+├── SURUMLER.md           sürüm notları (v1, v2, …)
 ├── docker-compose.yml, docker-compose.gpu.yml, .env.example, Makefile, scripts/tasks.ps1
 ```
 
@@ -529,7 +567,7 @@ arel-asistan/
   sorusuna "Evet" diye başlayıp ardından Madde 31'deki "mazeret kabul edilmez" hükmünü aktarması). Sunum ve gerçek kullanım
   için varsayılan sağlayıcı Gemini (veya OpenAI/Anthropic) önerilir; yalnızca `.env`'de anahtar girmek yeterlidir.
 - **OBS entegrasyonu yok:** Öğrenciye özel bilgiler (not, devamsızlık durumu, ders programı) ve Bologna/AKTS ders bilgi
-  paketleri bu sürümde kapsam dışı.
+  paketleri bu sürümde kapsam dışı; hesaplayıcılar öğrencinin kendi girdiği notlar ve saatlerle çalışır.
 - **İngilizce kaynak yok:** İngilizce sorular cevaplanır ama kaynaklar Türkçe belgelerdir; sitenin İngilizce sayfaları
   (/en/) taranmıyor.
 - **Ücretsiz Gemini kotası:** Ücretsiz anahtarda her modelin ayrı ve düşük bir günlük kotası vardır (ör. gemini-3.5-flash
