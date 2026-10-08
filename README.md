@@ -200,8 +200,8 @@ Tüm değişkenler `.env.example` içinde açıklamalarıyla birlikte yer alır.
 | Değişken | Varsayılan | Açıklama |
 |---|---|---|
 | `LLM_PROVIDER` | `gemini` | `gemini` · `openai` · `anthropic` · `ollama` · `extractive` (LLM'siz alıntı modu) |
-| `LLM_MODEL` | sağlayıcıya göre | `gemini-3.5-flash-lite` (hızlı, ~1 sn), `gpt-4.1-mini`, `claude-haiku-5-5`, `qwen3.5:4b` |
-| `GEMINI_FALLBACK_MODELS` | `gemini-3.5-flash,gemini-3.8-flash` | Varsayılan model yoğunsa sırayla denenecek yedekler |
+| `LLM_MODEL` | sağlayıcıya göre | `gemini-3.5-flash` (düşünme kapalı, ~1 sn), `gpt-4.1-mini`, `claude-haiku-5-5`, `qwen3.5:4b` |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash` | Varsayılan model yoğunsa veya günlük kotası dolduysa sırayla denenecek yedekler |
 | `GOOGLE_API_KEY` | — | **Sizin sağlamanız gereken anahtar** (Gemini için; Google AI Studio'dan ücretsiz) |
 | `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` | — | Yalnızca o sağlayıcı seçilirse |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Yerel Ollama sunucusu |

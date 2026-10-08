@@ -21,7 +21,7 @@ PROJECT_ROOT = BACKEND_DIR.parent
 
 # Sağlayıcıya göre varsayılan model adları (LLM_MODEL boşsa kullanılır).
 DEFAULT_LLM_MODELS: dict[str, str] = {
-    "gemini": "gemini-3.5-flash-lite",
+    "gemini": "gemini-3.5-flash",
     "openai": "gpt-4.1-mini",
     "anthropic": "claude-haiku-5-5",
     "ollama": "qwen3.5:4b",
@@ -123,7 +123,9 @@ class Settings(BaseSettings):
     llm_timeout: float = 90.0
     llm_fallback_to_extractive: bool = True
     # Varsayılan model yoğunsa/hata verirse sırayla denenecek modeller (virgülle ayrılmış)
-    gemini_fallback_models: str = "gemini-3.5-flash,gemini-3.8-flash"
+    gemini_fallback_models: str = "gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash"
+    # "Düşünme" bütçesi: 0 = kapalı (RAG cevabı için gereksiz ve yavaş); boş bırakılırsa modelin varsayılanı
+    gemini_thinking_budget: int | None = 0
     google_api_key: str | None = Field(
         default=None, validation_alias=AliasChoices("GOOGLE_API_KEY", "GEMINI_API_KEY")
     )
