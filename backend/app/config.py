@@ -157,6 +157,9 @@ class Settings(BaseSettings):
     ]
     rate_limit_per_minute: int = 20
     enable_test_endpoints: bool = True  # değişiklik simülasyonu uç noktası
+    # Derlenmiş arayüz (frontend/dist) varsa API ile aynı adresten sunulur: Docker'sız tek adres (localhost:8000)
+    serve_frontend: bool = True
+    frontend_dist: Path = PROJECT_ROOT / "frontend" / "dist"
 
     # ------------------------------------------------------------------ Doğrulayıcılar
     @field_validator("hf_home", "tesseract_cmd", "llm_model", "embedding_query_prefix",

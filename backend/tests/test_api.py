@@ -149,3 +149,23 @@ def test_hiz_siniri(client):
 def test_gecersiz_istek_reddedilir(client):
     assert client.post("/api/chat", json={"soru": "   "}).status_code == 422
     assert client.post("/api/feedback", json={"rating": 5}).status_code == 422
+
+
+def test_derlenmis_arayuz_ayni_adresten_sunulur(test_settings, container, tmp_path):
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text("<!doctype html><title>AREL Asistan</title>", encoding="utf-8")
+    (dist / "assets" / "app.js").write_text("console.log(1)", encoding="utf-8")
+    settings = test_settings.model_copy(update={"frontend_dist": dist})
+    app = create_app(settings, container, run_startup_tasks=False, enable_scheduler=False)
+    with TestClient(app) as client:
+        assert "AREL Asistan" in client.get("/").text
+        assert "AREL Asistan" in client.get("/admin").text  # tarayıcı tarafı sayfa
+        assert client.get("/assets/app.js").text == "console.log(1)"
+        assert client.get("/api/olmayan-uc").status_code == 404
+        assert client.get("/health").json()["status"] == "ok"
+        assert client.get("/../.env").status_code in (200, 404) and "ADMIN_TOKEN" not in client.get("/../.env").text

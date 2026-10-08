@@ -16,7 +16,7 @@ siteden kendisi toplayan ve **düzenli aralıklarla kendini güncelleyen** bir R
 1. [Çözülen problem](#çözülen-problem)
 2. [Özellikler](#özellikler)
 3. [Mimari](#mimari)
-4. [Kurulum](#kurulum) — [Docker ile tek komut](#a-docker-ile-tek-komut) · [Docker'sız yerel kurulum](#b-dockersız-yerel-kurulum)
+4. [Kurulum](#kurulum) — [Docker ile tek komut](#a-docker-ile-tek-komut) · [Docker'sız yerel kurulum](#b-dockersız-yerel-kurulum) · [Windows'ta Docker'sız günlük kullanım](#c-windowsta-dockersız-günlük-kullanım-önerilen)
 5. [Yapılandırma (.env)](#yapılandırma-env)
 6. [İlk tarama](#ilk-tarama)
 7. [Kullanım ve API](#kullanım-ve-api)
@@ -171,6 +171,24 @@ python -m app.cli crawl --katman all      # ilk tarama (veya API açılınca oto
 uvicorn app.main:app --port 8000          # API
 cd ../frontend && npm run dev             # arayüz: http://localhost:5173
 ```
+
+### C) Windows'ta Docker'sız günlük kullanım (önerilen)
+
+Kurulum (B) bir kez yapıldıktan sonra Docker'a gerek yoktur: backend, derlenmiş arayüzü de kendisi sunar ve her şey
+**http://localhost:8000** adresinden çalışır (yönetim paneli: http://localhost:8000/admin).
+
+| Ne yapmak istiyorsunuz | Nasıl |
+|---|---|
+| Açmak | Proje klasöründeki **`AREL-Asistan.cmd`** dosyasına çift tıklayın (veya masaüstündeki "AREL Asistan" kısayolu). Uygulama arka planda başlar, ~1 dk sonra tarayıcı açılır. |
+| Kapatmak | Masaüstündeki "AREL Asistan'ı Durdur" kısayolu veya `.\scripts\windows\durdur.ps1` |
+| Windows açılınca kendiliğinden başlasın | Bir kez: `powershell -ExecutionPolicy Bypass -File .\scripts\windows\otomatik-baslat.ps1` (kaldırmak için `-Kaldir`). Masaüstü kısayollarını da oluşturur. |
+| Günlükleri görmek | `data\logsrel.log` |
+| Kod güncellemesinden sonra | Durdurup yeniden açın; arayüz kodu değiştiyse başlatma betiği onu otomatik yeniden derler (Node.js gerekir). |
+
+**Güncellemeler nasıl çalışır?** Zamanlanmış taramalar uygulama açık olduğu sürece kendiliğinden çalışır (duyurular
+saatte bir, yönetmelik + takvim 03:00 ve 15:00, diğer sayfalar Çarşamba ve Pazar 04:00). Bilgisayar kapalıyken kaçırılan
+taramalar, uygulama bir sonraki açılışta **kendiliğinden telafi edilir**; otomatik başlatma kuruluysa bunun için yalnızca
+bilgisayarı açmanız yeterlidir. Yönetim panelindeki "Şimdi tara" ile istediğiniz zaman elle de tarayabilirsiniz.
 
 Kısayollar: `make install | dev | crawl | eval | test | docker-up` (Linux/macOS/WSL) veya Windows'ta
 `.\scripts\tasks.ps1 install | dev | crawl | eval | test | docker-up`.

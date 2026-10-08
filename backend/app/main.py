@@ -16,9 +16,12 @@ import asyncio
 import logging
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 
 from app import __version__
@@ -69,6 +72,32 @@ async def _startup_tasks(app: FastAPI) -> None:
         # Bilgisayar kapalıyken kaçırılan zamanlanmış taramalar tek seferde telafi edilir
         logger.info("kaçırılan taramalar telafi ediliyor", extra={"groups": overdue})
         container.crawl_manager.start_background(overdue, trigger="zamanlayici:telafi")
+
+
+def mount_frontend(app: FastAPI, dist: Path) -> bool:
+    """Derlenmiş React arayüzünü sunar (Docker ve nginx olmadan tek adres).
+
+    `/assets/...` statik dosyaları doğrudan, diğer tüm yollar (`/`, `/admin` gibi tarayıcı tarafı sayfalar)
+    `index.html` ile cevaplanır. API, `/health` ve `/docs` yolları önce kaydedildiği için etkilenmez.
+    """
+    dist = Path(dist).resolve()
+    index = dist / "index.html"
+    if not index.is_file():
+        logger.info("arayüz derlemesi bulunamadı; yalnızca API sunuluyor", extra={"path": str(dist)})
+        return False
+    if (dist / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    async def spa(path: str):
+        if path.startswith(("api/", "docs", "redoc", "openapi")):
+            raise HTTPException(status_code=404)
+        candidate = (dist / path).resolve()
+        if path and candidate.is_file() and dist in candidate.parents:
+            return FileResponse(candidate)  # favicon.svg vb.
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
+
+    return True
 
 
 def create_app(settings: Settings | None = None, container: ServiceContainer | None = None,
@@ -138,7 +167,10 @@ def create_app(settings: Settings | None = None, container: ServiceContainer | N
     app.include_router(sources.router)
     app.include_router(feedback.router)
     app.include_router(admin.router)
+    if settings.serve_frontend:
+        mount_frontend(app, settings.frontend_dist)
     return app
 
 
 app = create_app()
+
