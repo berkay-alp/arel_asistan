@@ -6,7 +6,12 @@ AREL Asistan'daki her önemli geliştirme ayrı bir sürüm olarak etiketlenir (
 **Eski bir sürümü açmak:** masaüstündeki **AREL Asistan - Sürümler** kısayolu veya
 `.\scripts\windows\surumler.ps1`. Seçilen sürüm güncel sürümün yanında kendi adresinde açılır (v1 →
 http://localhost:8001, v2 → http://localhost:8002, …); güncel sürüm http://localhost:8000'de çalışmaya devam eder.
-Eski sürümler güncel verilerin bir kopyasıyla çalışır, tarama yapmaz ve güncel verilere dokunmaz.
+Eski sürümler güncel verilerin bir kopyasıyla çalışır, tarama yapmaz ve güncel verilere dokunmaz. İlk sürümlerde yedek
+model zinciri olmadığından `.env`'deki modelin günlük kotası dolmuşsa `-Model gemini-3.5-flash-lite` gibi başka bir model
+verilebilir.
+
+**Ekran görüntüleri:** her sürümün aynı sorulara verdiği cevaplar ve yeni özellikleri
+[docs/surumler](docs/surumler/README.md) sayfasında yan yana.
 
 | Sürüm | Tarih | Başlık |
 |---|---|---|

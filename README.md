@@ -122,7 +122,11 @@ Her önemli geliştirme ayrı bir sürüm olarak git etiketiyle (`v1`, `v2`, …
 adresinde açılır (v1 → 8001, v2 → 8002, …). Güncel sürüm http://localhost:8000'de çalışmaya devam ettiğinden ikisi yan
 yana karşılaştırılabilir. Eski sürümler tarama yapmaz ve güncel verilere dokunmaz; menü penceresi kapanınca eski sürüm
 de kapanır. `-Durdur` açık eski sürümleri kapatır, `-Temizle` klasörlerini siler. GPU'da yer yoksa eski sürüm işlemcide
-(daha yavaş) çalışır.
+(daha yavaş) çalışır. İlk sürümlerde yedek model zinciri olmadığından `.env`'deki modelin günlük kotası dolduysa cevaplar
+"alıntı modu"na düşer; o zaman `-Model gemini-3.5-flash-lite` gibi kotası olan bir model verin.
+
+**Ekran görüntüleri:** aynı sorunun v1, v3 ve v8'deki cevabı, "Merhaba"nın v1 ve v2'deki hâli ve v4-v8'in yeni
+özellikleri [docs/surumler](docs/surumler/README.md) sayfasında yan yana.
 
 ## Mimari
 
