@@ -137,11 +137,14 @@ class Settings(BaseSettings):
     # ------------------------------------------------------------------ Zamanlayıcı
     scheduler_enabled: bool = True
     timezone: str = "Europe/Istanbul"
-    announcements_interval_hours: float = 2.0
-    regulations_cron_hour: int = 3
+    announcements_interval_hours: float = 1.0
+    # Virgülle birden çok saat/gün verilebilir: "3,15" -> her gün 03:00 ve 15:00; "wed,sun" -> çarşamba ve pazar
+    regulations_cron_hour: str = "3,15"
     regulations_cron_minute: int = 0
-    weekly_cron_day: str = "sun"
+    weekly_cron_day: str = "wed,sun"
     weekly_cron_hour: int = 4
+    # Bilgisayar kapalıyken kaçırılan taramalar uygulama açılınca telafi edilir
+    catch_up_missed_crawls: bool = True
     auto_crawl_on_empty: bool = True
 
     # ------------------------------------------------------------------ API
@@ -164,6 +167,12 @@ class Settings(BaseSettings):
         if isinstance(value, str) and not value.strip():
             return None
         return value
+
+    @field_validator("regulations_cron_hour", "weekly_cron_day", mode="before")
+    @classmethod
+    def _cron_list(cls, value):
+        """3 veya "3, 15" gibi değerleri APScheduler'ın beklediği "3,15" biçimine çevirir."""
+        return ",".join(part.strip() for part in str(value).split(",") if part.strip())
 
     @field_validator("google_api_key", "openai_api_key", "anthropic_api_key", mode="before")
     @classmethod

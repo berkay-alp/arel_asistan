@@ -60,7 +60,8 @@ cevaplar. Belgelerde cevap yoksa tahmin yürütmez; "bilgi bulamadım" der ve il
   çoğunu ilgilendiren ön lisans/lisans yönetmeliği öne çıkar.
 - **Sağlayıcıdan bağımsız LLM katmanı:** Gemini (varsayılan), OpenAI, Anthropic, Ollama; anahtar yoksa veya LLM
   hata verirse en ilgili maddeleri kaynaklarıyla alıntılayan **alıntı modu**.
-- **Sürekli güncelleme:** APScheduler (duyurular 2 saatte bir, mevzuat + takvim her gece 03:00, diğerleri haftalık),
+- **Sürekli güncelleme:** APScheduler (duyurular saatte bir, mevzuat + takvim günde 2 kez 03:00/15:00, diğerleri haftada 2 kez;
+  bilgisayar kapalıyken kaçırılan taramalar açılışta telafi edilir),
   artımlı indeksleme ve `change_log`.
 - **Arayüz:** akış halinde (SSE) Markdown cevaplar, tıklanabilir kaynak kartları, 👍/👎 geri bildirim, açık/koyu tema,
   mobil uyum; yönetim panelinde istatistikler, canlı tarama ilerlemesi, değişiklik zaman çizelgesi, belge tablosu,
@@ -105,7 +106,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    S[APScheduler<br/>duyurular: 2 saatte bir · mevzuat+takvim: her gece 03:00 · diğerleri: haftalık] --> K{Kilit boşta mı?}
+    S[APScheduler<br/>duyurular: saatte bir · mevzuat+takvim: 03:00 ve 15:00 · diğerleri: Çar/Paz 04:00<br/>açılışta kaçırılanların telafisi] --> K{Kilit boşta mı?}
     K -- hayır --> X[Atla]
     K -- evet --> D[Keşif: başlangıç sayfaları ve site haritası]
     D --> L{lastmod / WP modified<br/>kayıtlı değerle aynı mı?}
@@ -194,9 +195,10 @@ Tüm değişkenler `.env.example` içinde açıklamalarıyla birlikte yer alır.
 | `ARTICLE_MAX_TOKENS` | `480` | Bundan uzun maddeler fıkra sınırlarından bölünür (e5'in 512 token penceresi) |
 | `REQUESTS_PER_SECOND` | `0.5` | Alan adı başına istek hızı (üst sınır 1) |
 | `ANNOUNCEMENT_MONTHS` | `6` | İndekslenecek duyuruların zaman penceresi |
-| `ANNOUNCEMENTS_INTERVAL_HOURS` | `2` | Duyuru taraması aralığı |
-| `REGULATIONS_CRON_HOUR` | `3` | Mevzuat + akademik takvim taraması (her gece) |
-| `WEEKLY_CRON_DAY` / `WEEKLY_CRON_HOUR` | `sun` / `4` | Katman 2 ve 4 sayfaları (haftalık) |
+| `ANNOUNCEMENTS_INTERVAL_HOURS` | `1` | Duyuru taraması aralığı (saat) |
+| `REGULATIONS_CRON_HOUR` | `3,15` | Mevzuat + akademik takvim taraması saatleri (virgülle birden çok) |
+| `WEEKLY_CRON_DAY` / `WEEKLY_CRON_HOUR` | `wed,sun` / `4` | Katman 2 ve 4 sayfaları (haftada 2 kez) |
+| `CATCH_UP_MISSED_CRAWLS` | `true` | Bilgisayar kapalıyken kaçırılan taramaları açılışta telafi et |
 | `AUTO_CRAWL_ON_EMPTY` | `true` | İndeks boşsa açılışta tam tarama |
 | `ADMIN_TOKEN` | `degistir-beni` | **Mutlaka değiştirin**; yönetim paneli ve `/api/admin` uç noktaları |
 | `RATE_LIMIT_PER_MINUTE` | `20` | IP başına dakikada soru sınırı |
@@ -215,10 +217,10 @@ Tüm değişkenler `.env.example` içinde açıklamalarıyla birlikte yer alır.
 
 | Katman | İçerik | Zamanlama |
 |---|---|---|
-| 1 | Yönetmelikler (mevzuat.gov.tr), yönergeler, prosedürler, ilkeler | her gece 03:00 |
-| 2 | Öğrenci el kitabı ve kılavuzlar, Öğrenci İşleri Ofisi ve alt sayfaları, Öğrenci Dekanlığı, ulaşım, yerleşkeler, kafe-restoran, sağlık; akademik takvim (güncel + önceki yıl) | haftalık (takvim: her gece) |
-| 3 | Son 6 ayın duyuruları (yayın tarihiyle) | 2 saatte bir |
-| 4 | Fakülte, enstitü, yüksekokul sayfaları ve bölüm alt sayfaları | haftalık |
+| 1 | Yönetmelikler (mevzuat.gov.tr), yönergeler, prosedürler, ilkeler | her gün 03:00 ve 15:00 |
+| 2 | Öğrenci el kitabı ve kılavuzlar, Öğrenci İşleri Ofisi ve alt sayfaları, Öğrenci Dekanlığı, ulaşım, yerleşkeler, kafe-restoran, sağlık; akademik takvim (güncel + önceki yıl) | Çar ve Paz 04:00 (takvim: her gün 03:00 ve 15:00) |
+| 3 | Son 6 ayın duyuruları (yayın tarihiyle) | saatte bir |
+| 4 | Fakülte, enstitü, yüksekokul sayfaları ve bölüm alt sayfaları | Çar ve Paz 04:00 |
 
 **Geliştirme ortamındaki indeks (8 Ekim 2026):** 329 aktif belge, 2.429 chunk.
 

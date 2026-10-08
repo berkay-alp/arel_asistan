@@ -27,7 +27,7 @@ from app.config import Settings, get_settings
 from app.crawler.discovery import ALL_GROUPS
 from app.db.models import Chunk, DocStatus, Document
 from app.db.session import configure_engine, init_db, session_scope
-from app.scheduler.jobs import create_scheduler
+from app.scheduler.jobs import create_scheduler, overdue_groups
 from app.services import ServiceContainer
 from app.utils.logging import setup_logging
 from app.utils.ratelimit import SlidingWindowRateLimiter
@@ -59,12 +59,16 @@ async def _startup_tasks(app: FastAPI) -> None:
             logger.info("LLM ısıtıldı", extra={"llm": llm.label})
         except Exception as exc:
             logger.warning("LLM ısıtılamadı", extra={"llm": llm.label, "error": str(exc)[:200]})
-    if settings.auto_crawl_on_empty:
-        with session_scope() as db:
-            active = db.scalar(select(func.count()).where(Document.status == DocStatus.AKTIF.value)) or 0
-        if active == 0:
-            logger.info("indeks boş: ilk tam tarama otomatik başlatılıyor")
-            container.crawl_manager.start_background(list(ALL_GROUPS), trigger="baslangic")
+    with session_scope() as db:
+        active = db.scalar(select(func.count()).where(Document.status == DocStatus.AKTIF.value)) or 0
+        overdue = overdue_groups(settings, db) if active else []
+    if active == 0 and settings.auto_crawl_on_empty:
+        logger.info("indeks boş: ilk tam tarama otomatik başlatılıyor")
+        container.crawl_manager.start_background(list(ALL_GROUPS), trigger="baslangic")
+    elif overdue and settings.catch_up_missed_crawls and container.scheduler is not None:
+        # Bilgisayar kapalıyken kaçırılan zamanlanmış taramalar tek seferde telafi edilir
+        logger.info("kaçırılan taramalar telafi ediliyor", extra={"groups": overdue})
+        container.crawl_manager.start_background(overdue, trigger="zamanlayici:telafi")
 
 
 def create_app(settings: Settings | None = None, container: ServiceContainer | None = None,

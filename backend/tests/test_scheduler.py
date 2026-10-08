@@ -62,3 +62,41 @@ def test_cron_isleri_ayarlardaki_saat_diliminde_calisir(tmp_path):
     trigger = scheduler.get_job("mevzuat").trigger
     fire = trigger.get_next_fire_time(None, datetime.now(tz))
     assert (fire.astimezone(tz).hour, fire.astimezone(tz).minute) == (3, 0)
+
+
+def test_yeni_siklik_ayarlari_ve_etiketler(tmp_path):
+    settings = Settings(_env_file=None, data_dir=tmp_path)
+    scheduler = create_scheduler(settings, FakeManager())
+    names = {job.id: job.name for job in scheduler.get_jobs()}
+    assert "her 1 saatte bir" in names["duyurular"]
+    assert "03:00 ve 15:00" in names["mevzuat"]
+    assert "Çar, Paz 04:00" in names["haftalik"]
+    tz = ZoneInfo("Europe/Istanbul")
+    trigger = scheduler.get_job("mevzuat").trigger
+    first = trigger.get_next_fire_time(None, datetime(2026, 10, 8, 4, 0, tzinfo=tz))
+    assert first.astimezone(tz).hour == 15  # 03:00'ten sonraki çalışma aynı gün 15:00
+
+
+def test_kacirilan_taramalar_telafi_icin_bulunur(test_settings, db_engine):
+    from datetime import timedelta
+
+    from app.db.models import CrawlRun
+    from app.db.session import session_scope
+    from app.scheduler.jobs import overdue_groups
+    from app.utils.dates import utcnow
+
+    now = utcnow()
+    with session_scope() as db:
+        db.add_all([
+            CrawlRun(groups=["duyuru"], trigger="zamanlayici:duyurular", status="completed",
+                     started_at=now - timedelta(minutes=30)),
+            CrawlRun(groups=["mevzuat", "takvim"], trigger="zamanlayici:mevzuat", status="completed",
+                     started_at=now - timedelta(hours=20)),
+            CrawlRun(groups=["ogrenci", "akademik"], trigger="zamanlayici:haftalik", status="completed",
+                     started_at=now - timedelta(days=1)),
+            # ağa çıkmayan yeniden işleme ve başarısız çalıştırma "taranmış" sayılmaz
+            CrawlRun(groups=["mevzuat"], trigger="cli:yeniden-isleme", status="completed", started_at=now),
+            CrawlRun(groups=["takvim"], trigger="manuel", status="failed", started_at=now),
+        ])
+    with session_scope() as db:
+        assert overdue_groups(test_settings, db, now) == ["mevzuat", "takvim"]

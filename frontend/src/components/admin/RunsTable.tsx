@@ -13,6 +13,7 @@ const TRIGGER_LABELS: Record<string, string> = {
   'zamanlayici:duyurular': 'Zamanlayıcı · duyurular',
   'zamanlayici:mevzuat': 'Zamanlayıcı · mevzuat',
   'zamanlayici:haftalik': 'Zamanlayıcı · haftalık',
+  'zamanlayici:telafi': 'Zamanlayıcı · kaçırılanların telafisi',
 }
 
 export function RunsTable({ runs }: { runs: CrawlRun[] }) {
