@@ -1,7 +1,10 @@
-import { Moon, Sun, MessageSquareText, LayoutDashboard } from 'lucide-react'
+import { useState } from 'react'
+import { Calculator, Moon, Sun, MessageSquareText, LayoutDashboard } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import clsx from 'clsx'
+import { APP_VERSION } from '../version'
 import { Logo, WordmarkLogo } from './Logo'
+import { ReleaseNotes } from './ReleaseNotes'
 
 interface Props {
   theme: 'light' | 'dark'
@@ -9,6 +12,7 @@ interface Props {
 }
 
 export function Header({ theme, onToggleTheme }: Props) {
+  const [notesOpen, setNotesOpen] = useState(false)
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     clsx(
       'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition',
@@ -32,10 +36,23 @@ export function Header({ theme, onToggleTheme }: Props) {
             <div className="hidden text-[11px] text-gold-300 sm:block">Yönetmelik ve Bilgi Asistanı</div>
           </div>
         </NavLink>
+        <button
+          type="button"
+          onClick={() => setNotesOpen(true)}
+          className="rounded-full border border-gold-400/50 px-2 py-0.5 text-[11px] font-bold text-gold-200 transition hover:bg-white/10"
+          title="Sürüm notları"
+          aria-label={`Sürüm ${APP_VERSION}: sürüm notlarını aç`}
+        >
+          {APP_VERSION}
+        </button>
         <nav className="ml-auto flex items-center gap-1">
           <NavLink to="/" end className={linkClass}>
             <MessageSquareText size={16} />
             <span className="hidden sm:inline">Sohbet</span>
+          </NavLink>
+          <NavLink to="/araclar" className={linkClass} aria-label="Araçlar">
+            <Calculator size={16} />
+            <span className="hidden sm:inline">Araçlar</span>
           </NavLink>
           <NavLink to="/admin" className={linkClass}>
             <LayoutDashboard size={16} />
@@ -52,6 +69,7 @@ export function Header({ theme, onToggleTheme }: Props) {
           </button>
         </nav>
       </div>
+      <ReleaseNotes open={notesOpen} onClose={() => setNotesOpen(false)} />
     </header>
   )
 }

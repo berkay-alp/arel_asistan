@@ -16,6 +16,7 @@ $Shortcuts = @{
     "AREL Asistan.lnk" = @("-NoProfile -ExecutionPolicy Bypass -File `"$Baslat`"", "AREL Asistan'ı açar")
     "AREL Asistan'ı Durdur.lnk" = @("-NoProfile -ExecutionPolicy Bypass -File `"$Durdur`"", "AREL Asistan'ı durdurur")
     "AREL Asistan - Telefondan Erişim.lnk" = @("-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $PSScriptRoot 'telefon-erisimi.ps1')`"", "Aynı Wi-Fi'deki telefonlardan erişimi açar")
+    "AREL Asistan - Sürümler.lnk" = @("-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $PSScriptRoot 'surumler.ps1')`"", "Eski sürümleri (v1, v2, ...) güncel sürümün yanında açar")
 }
 
 if ($Kaldir) {
@@ -40,5 +41,5 @@ foreach ($name in $Shortcuts.Keys) {
     $lnk.Save()
 }
 Write-Host "Kuruldu: Windows'a her girişte AREL Asistan arka planda başlayacak." -ForegroundColor Green
-Write-Host "Masaüstüne 'AREL Asistan', 'AREL Asistan'ı Durdur' ve 'AREL Asistan - Telefondan Erişim' kısayolları eklendi."
+Write-Host "Masaüstüne 'AREL Asistan', 'AREL Asistan'ı Durdur', 'AREL Asistan - Telefondan Erişim' ve 'AREL Asistan - Sürümler' kısayolları eklendi."
 Write-Host "Kaldırmak için: .\scripts\windows\otomatik-baslat.ps1 -Kaldir"

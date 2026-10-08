@@ -26,3 +26,6 @@ Thumbs.db
 
 # TypeScript derleme önbelleği
 *.tsbuildinfo
+
+# Eski sürümlerin çalıştırma kopyaları (scripts/windows/surumler.ps1)
+.surumler/

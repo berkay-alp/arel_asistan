@@ -1,0 +1,54 @@
+// Uygulama sürümü ve sürüm notları (başlıktaki sürüm rozeti açar). Backend'deki app.__version__ ve depodaki
+// SURUMLER.md ile aynı tutulur; testler tutarlılığı denetler.
+
+export const APP_VERSION = 'v4'
+
+export interface Release {
+  version: string
+  title: string
+  items: string[]
+}
+
+export const RELEASES: Release[] = [
+  {
+    version: 'v4',
+    title: 'Hesaplayıcılar',
+    items: [
+      'Not ortalaması hesaplayıcı: harf notları ve AKTS ile dönem ve genel ortalama, tekrar edilen dersler, hedef ortalama',
+      'Devamsızlık hesaplayıcı: haftalık ders saatine göre kalan devamsızlık hakkı',
+      'Kurallar seçilen programın yönetmeliğinden okunur ve dayandığı maddeyle gösterilir',
+      'Sürüm notları ve eski sürümleri yan yana açma',
+    ],
+  },
+  {
+    version: 'v3',
+    title: 'Arayüz ve öğrenci özellikleri',
+    items: [
+      'İstanbul Arel Üniversitesi logosu ve numaralı, sade kaynakça',
+      'Program seçimi, takip sorusu önerileri ve sohbet geçmişi',
+      'Sesli soru, sesli okuma, kopyalama ve yazdırma',
+      'Yaklaşan tarihler, son duyurular ve İngilizce soru desteği',
+      'Yönetimde kullanım istatistikleri, cevaplanamayan sorular ve telefondan erişim',
+    ],
+  },
+  {
+    version: 'v2',
+    title: "Hız, günlük sohbet ve Docker'sız kullanım",
+    items: [
+      'Gemini ile hızlı cevap ve yedek model zinciri',
+      'Selamlaşma ve teşekkür gibi mesajlara anında cevap, cevap önbelleği',
+      'Daha sık tarama ve kaçırılan taramaların telafisi',
+      "Docker'sız Windows kullanımı ve açılışta otomatik başlatma",
+    ],
+  },
+  {
+    version: 'v1',
+    title: 'Temel RAG sistemi',
+    items: [
+      'arel.edu.tr ve mevzuat.gov.tr taraması, PDF ve OCR ile metin çıkarma',
+      'Madde bazlı parçalama, vektör + BM25 hibrit arama ve yeniden sıralama',
+      'Kaynak gösteren cevaplar, sohbet arayüzü ve yönetim paneli',
+      'Zamanlayıcıyla otomatik güncelleme, değerlendirme (RAGAS) ve Docker kurulumu',
+    ],
+  },
+]

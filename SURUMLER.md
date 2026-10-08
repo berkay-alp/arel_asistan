@@ -1,0 +1,81 @@
+# Sürüm geçmişi
+
+AREL Asistan'daki her önemli geliştirme ayrı bir sürüm olarak etiketlenir (git etiketleri `v1`, `v2`, …; GitHub'da
+**Tags** altında). Uygulamada başlıktaki sürüm rozetine (ör. **v4**) tıklayınca bu notların kısa hâli açılır.
+
+**Eski bir sürümü açmak:** masaüstündeki **AREL Asistan - Sürümler** kısayolu veya
+`.\scripts\windows\surumler.ps1`. Seçilen sürüm güncel sürümün yanında kendi adresinde açılır (v1 →
+http://localhost:8001, v2 → http://localhost:8002, …); güncel sürüm http://localhost:8000'de çalışmaya devam eder.
+Eski sürümler güncel verilerin bir kopyasıyla çalışır, tarama yapmaz ve güncel verilere dokunmaz.
+
+| Sürüm | Tarih | Başlık |
+|---|---|---|
+| [v4](#v4--hesaplayıcılar) | 8 Ekim 2026 | Hesaplayıcılar |
+| [v3](#v3--arayüz-ve-öğrenci-özellikleri) | 8 Ekim 2026 | Arayüz ve öğrenci özellikleri |
+| [v2](#v2--hız-günlük-sohbet-ve-dockersız-kullanım) | 8 Ekim 2026 | Hız, günlük sohbet ve Docker'sız kullanım |
+| [v1](#v1--temel-rag-sistemi) | 8 Ekim 2026 | Temel RAG sistemi |
+
+## v4 — Hesaplayıcılar
+
+*8 Ekim 2026*
+
+- **Not ortalaması hesaplayıcı** (Araçlar → Not ortalaması): derslerin AKTS'si ve harf notlarıyla dönem ortalaması
+  (YNO); önceki genel ortalama ve AKTS girilirse yeni genel ortalama (GNO). Tekrar edilen derste eski not çıkarılır,
+  en son not geçerli olur. Hedef ortalama için bu dönem gereken ortalamayı, onur/yüksek onur aralığını ve mezuniyet
+  için gereken en düşük GNO'yu gösterir.
+- **Devamsızlık hesaplayıcı** (Araçlar → Devamsızlık): dersin haftalık saatine ve yarıyıl süresine göre toplam
+  devamsızlık hakkı, kullanılan ve kalan saat; sınıra yaklaşınca uyarı.
+- **Kurallar yönetmelikten okunur:** harf notu katsayıları (Önlisans ve Lisans Yönetmeliği Madde 28), devam şartı
+  (Madde 25), ortalama hesabı (Madde 38), onur dereceleri (Madde 41), mezuniyet şartı (Madde 46) ve yarıyıl süresi
+  (Madde 19) her istekte seçilen programın yönetmeliğinden ayrıştırılır; lisansüstü, tıp ve hazırlık için kendi
+  yönetmelik/yönergeleri kullanılır. Her sonucun yanındaki madde rozetine tıklayınca maddenin tam metni açılır.
+- Ortalama veya devamsızlıkla ilgili sorulara verilen cevabın altında ilgili hesaplayıcıya bağlantı; açılış
+  ekranında hesaplayıcı kısayolları.
+- **Sürüm notları ve eski sürümler:** başlıkta sürüm rozeti ve sürüm notları penceresi; eski sürümleri yan yana
+  açan `scripts/windows/surumler.ps1`.
+
+**Teknik:** `backend/app/processing/academic_rules.py` aynı üniversitenin üç farklı tablo biçimini (aralık-harf-katsayı,
+harf-katsayı-aralık, aralık-katsayı-harf) ayrıştırır; `GET /api/tools/rules?program=...` kuralları kaynak maddeleriyle
+döndürür; arayüzde `frontend/src/pages/ToolsPage.tsx`. Yeni testler: `tests/test_academic_rules.py`,
+`tests/test_version.py`.
+
+**Gösterim:** Araçlar → "Ön lisans / Lisans" → dört derse AKTS ve not girin → dönem ortalaması anında hesaplanır →
+"Harf notları ve katsayılar" altındaki **Madde 28** rozetine tıklayın → katsayıların yönetmelikteki hâli açılır.
+Programı "Lisansüstü" yapın → not seçeneklerinden DC/DD/FD kalkar (o yönetmelikte yok).
+
+## v3 — Arayüz ve öğrenci özellikleri
+
+*8 Ekim 2026*
+
+- İstanbul Arel Üniversitesi logosu; cevaptaki kaynak etiketleri tıklanabilir numaralara (1, 2) dönüştü, altta
+  belge başına tek satırlık sade kaynakça.
+- Program seçimi (ön lisans/lisans, lisansüstü, hazırlık, tıp): cevaplar o programın yönetmeliğine odaklanır.
+- Her cevaptan sonra takip sorusu önerileri, tarayıcıda saklanan sohbet geçmişi.
+- Mikrofonla soru sorma ve cevabı sesli dinleme; cevabı kaynaklarıyla kopyalama ve yazdırma.
+- Açılış ekranında akademik takvimden yaklaşan tarihler ve son duyurular; İngilizce sorulara İngilizce cevap.
+- Düzeltmeler: konu değişince önceki konuya bağlanma ve "kısa cevap ver" talimatına uymama hataları.
+- Yönetim panelinde kullanım istatistikleri, cevaplanamayan sorular ve telefondan erişim (QR kodu).
+
+## v2 — Hız, günlük sohbet ve Docker'sız kullanım
+
+*8 Ekim 2026*
+
+- Gemini ile hızlı cevap ("düşünme" kapalı), kota/yoğunlukta yedek model zinciri, açılışta modellerin ısıtılması.
+- Selamlaşma, teşekkür, "sen kimsin" gibi mesajlara anında cevap; konu dışı isteklere kibar kapsam hatırlatması;
+  cevap önbelleği.
+- Daha sık tarama (duyurular saatte bir, mevzuat günde iki kez) ve bilgisayar kapalıyken kaçırılan taramaların
+  açılışta telafisi.
+- Docker'sız Windows kullanımı: arayüz ve API tek adreste (http://localhost:8000), başlat/durdur betikleri, Windows
+  açılışında otomatik başlatma.
+
+## v1 — Temel RAG sistemi
+
+*8 Ekim 2026*
+
+- arel.edu.tr ve mevzuat.gov.tr taraması (robots.txt'ye uyan, hız sınırlı), HTML/PDF metin çıkarma ve OCR.
+- Mevzuata duyarlı (madde bazlı) parçalama, `multilingual-e5-large` embedding, ChromaDB + BM25 hibrit arama (RRF) ve
+  `bge-reranker-v2-m3` ile yeniden sıralama.
+- Kaynak gösteren, bilgi yoksa uydurmayan cevaplar; sağlayıcıdan bağımsız LLM katmanı (Gemini, OpenAI, Anthropic,
+  Ollama).
+- React sohbet arayüzü ve yönetim paneli; zamanlayıcıyla artımlı güncelleme ve değişiklik geçmişi.
+- Değerlendirme betiği (RAGAS uyumlu), 62 test, Docker Compose kurulumu.

@@ -12,4 +12,4 @@ Paket yapısı:
     utils/       Ortak yardımcılar (URL, metin, tarih, loglama, hız sınırı)
 """
 
-__version__ = "1.0.0"
+__version__ = "4.0.0"  # arayüzdeki sürüm (frontend/src/version.ts) ve SURUMLER.md ile aynı tutulur
