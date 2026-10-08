@@ -25,7 +25,8 @@ def build_llm(settings: Settings, provider: str | None = None, model: str | None
 
     model = model or DEFAULT_LLM_MODELS.get(provider, "")
     if provider == "gemini":
-        return GeminiProvider(model, settings.google_api_key, **common)
+        fallbacks = [m.strip() for m in settings.gemini_fallback_models.split(",") if m.strip()]
+        return GeminiProvider(model, settings.google_api_key, fallback_models=fallbacks, **common)
     if provider == "openai":
         return OpenAIProvider(model, settings.openai_api_key, settings.openai_base_url, **common)
     if provider == "anthropic":

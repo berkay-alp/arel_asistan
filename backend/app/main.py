@@ -44,6 +44,11 @@ async def _startup_tasks(app: FastAPI) -> None:
     except Exception:
         logger.exception("model/indeks yüklemesi başarısız")
         return
+    # Arama hattını ısıt (ilk embedding/reranker çağrısındaki ~1 sn'lik gecikme ilk öğrenciye yansımasın)
+    try:
+        await container.get_pipeline().retrieve("Devamsızlık sınırı nedir?", rewrite=False)
+    except Exception as exc:  # pragma: no cover
+        logger.warning("arama hattı ısıtılamadı", extra={"error": str(exc)[:200]})
     # LLM'i ısıt: yerel modeller (Ollama) ilk istekte belleğe yüklenir; ilk öğrenci beklemesin.
     llm = container.get_llm()
     if not llm.is_extractive and llm.available()[0]:

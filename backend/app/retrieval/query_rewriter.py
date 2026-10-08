@@ -125,9 +125,11 @@ def looks_like_followup(question: str) -> bool:
 
 
 def needs_expansion(question: str) -> bool:
-    """Çok kısa (en fazla 3 kelime) veya argo kısaltma (büt, vize, final) içeren sorular LLM ile genişletilir."""
+    """Yalnızca belirsiz sorular LLM ile genişletilir: soru kalıbı olmayan 1-2 kelimelik ifadeler ("çap",
+    "yatay geçiş") veya argo kısaltma (büt, vize, final) içerenler. Genişletme ~1 sn sürer ve yeniden sıralamayı
+    iki kez çalıştırır; "Devamsızlık sınırı nedir?" gibi açık sorular sözlük genişletmesiyle zaten iyi bulunur."""
     words = question.split()
-    if len(words) <= 3:
+    if len(words) <= 2:
         return True
     folded = ascii_fold(question)
     return any(p.search(folded) for p, _ in _COMPILED[:3])

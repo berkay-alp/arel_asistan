@@ -43,6 +43,8 @@ class BM25Store:
         self._dirty = True
         self._lock = threading.RLock()
         self.loaded_version: int | None = None
+        # Her değişiklikte artar; cevap önbelleği indeks değişince geçersiz olsun diye anahtarda kullanılır
+        self.generation = 0
 
     def __len__(self) -> int:
         return len(self._items)
@@ -53,12 +55,14 @@ class BM25Store:
             for chunk_id, text, meta in items:
                 self._items[chunk_id] = (self.tokenizer(text), text, dict(meta))
             self._dirty = True
+            self.generation += 1
 
     def delete_ids(self, ids: Iterable[str]) -> None:
         with self._lock:
             for chunk_id in ids:
                 self._items.pop(chunk_id, None)
             self._dirty = True
+            self.generation += 1
 
     def delete_document(self, document_id: int) -> None:
         with self._lock:
@@ -66,11 +70,13 @@ class BM25Store:
             for cid in doomed:
                 self._items.pop(cid, None)
             self._dirty = True
+            self.generation += 1
 
     def clear(self) -> None:
         with self._lock:
             self._items.clear()
             self._dirty = True
+            self.generation += 1
 
     def rebuild_from(self, items: Iterable[tuple[str, str, dict[str, Any]]]) -> None:
         with self._lock:
@@ -137,4 +143,5 @@ class BM25Store:
             self._items = data.get("items", {})
             self.loaded_version = data.get("version")
             self._dirty = True
+            self.generation += 1
         return True
