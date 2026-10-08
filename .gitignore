@@ -1,0 +1,28 @@
+# Ortam ve gizli değerler
+.env
+.venv/
+venv/
+
+# Veri: SQLite, ChromaDB, BM25, ham dosyalar, model önbelleği
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+
+# Editör / işletim sistemi
+.idea/
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# TypeScript derleme önbelleği
+*.tsbuildinfo
