@@ -2,6 +2,7 @@ import { AlertTriangle, Minus, Plus, RefreshCcw } from 'lucide-react'
 import clsx from 'clsx'
 import type { ChangeItem } from '../../api/types'
 import { formatDateTime, relativeTime } from '../../lib/format'
+import { StatusNote, SummaryText } from '../ChangeSummary'
 import { TypeBadge } from '../TypeBadge'
 
 const STYLES = {
@@ -35,6 +36,12 @@ export function ChangeTimeline({ items }: { items: ChangeItem[] }) {
               {item.title || item.url}
             </a>
             {item.detail && <p className="text-xs text-slate-500 dark:text-slate-400">{item.detail}</p>}
+            {item.summary && (
+              <div className="mt-1.5 rounded-lg border border-gold-200 bg-gold-50/60 px-2.5 py-1.5 dark:border-gold-700/40 dark:bg-gold-700/10">
+                <StatusNote item={{ status: item.summary_status ?? 'otomatik', simulated: Boolean(item.simulated) }} />
+                <SummaryText text={item.summary} className="mt-0.5 text-[12.5px] leading-snug text-slate-700 dark:text-slate-200" />
+              </div>
+            )}
           </li>
         )
       })}

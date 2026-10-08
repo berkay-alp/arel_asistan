@@ -24,8 +24,8 @@ from app.analytics import unanswered_questions, usage_insights
 from app.api.deps import AdminDep, get_container
 from app.api.schemas import CrawlRequest, SimulateRequest
 from app.api.sources import run_dict
-from app.crawler.pipeline import groups_for_tier
-from app.db.models import CrawlRun, Document, Feedback, SimulatedChange
+from app.crawler.pipeline import SIMULATION_REPLACE_PREFIX, groups_for_tier, phrase_pattern
+from app.db.models import Chunk, CrawlRun, Document, Feedback, SimulatedChange
 from app.db.session import get_db, session_scope
 from app.scheduler.jobs import jobs_info
 from app.lan import local_ipv4_addresses, qr_svg
@@ -41,7 +41,9 @@ def verify():
 
 
 @router.post("/crawl", status_code=202)
-def start_crawl(req: CrawlRequest, container: ServiceContainer = Depends(get_container)):
+async def start_crawl(req: CrawlRequest, container: ServiceContainer = Depends(get_container)):
+    # async: arka plan taraması uygulamanın olay döngüsünde başlatılır (senkron uç nokta iş parçacığında çalışır,
+    # orada asyncio.create_task "no running event loop" hatası verir)
     try:
         groups = groups_for_tier(req.katman)
     except ValueError as exc:
@@ -96,7 +98,7 @@ def scheduler_jobs(container: ServiceContainer = Depends(get_container)):
 
 
 @router.post("/simulate-change", status_code=202)
-def simulate_change(req: SimulateRequest, container: ServiceContainer = Depends(get_container)):
+async def simulate_change(req: SimulateRequest, container: ServiceContainer = Depends(get_container)):
     """Belgenin metnine (yalnızca bu sistemde) yapay bir paragraf ekler/kaldırır ve o belgeyi yeniden tarar.
 
     Böylece "yalnızca değişen belge yeniden indekslenir ve change_log'a yazılır" davranışı
@@ -113,8 +115,22 @@ def simulate_change(req: SimulateRequest, container: ServiceContainer = Depends(
         url = doc.url
         row = db.scalar(select(SimulatedChange).where(SimulatedChange.url == url))
         if req.action == "apply":
-            patch = (f"[TEST DEĞİŞİKLİĞİ – {utcnow():%d.%m.%Y %H:%M:%S} UTC] Bu paragraf, artımlı güncelleme "
-                     "mekanizmasını göstermek için sisteme yapay olarak eklenmiştir.")
+            stamp = f"[TEST DEĞİŞİKLİĞİ – {utcnow():%d.%m.%Y %H:%M:%S} UTC]"
+            text = (req.metin or "").strip()
+            if "=>" in text:
+                # "eski => yeni": metinde ilk geçen yer değiştirilir (ör. "en az %70 => en az %60")
+                old, new = (part.strip() for part in text.split("=>", 1))
+                if not old or not new:
+                    raise HTTPException(status_code=400, detail="Biçim: eski metin => yeni metin")
+                body = "\n".join(c.text for c in db.scalars(select(Chunk).where(Chunk.document_id == doc.id)))
+                if not phrase_pattern(old).search(body):
+                    raise HTTPException(status_code=400, detail=f"“{old}” bu belgede bulunamadı")
+                patch = f"{SIMULATION_REPLACE_PREFIX}{old}::{new}"
+            else:
+                # Girilen metin (ör. yeni bir madde) sona eklenir; test olduğu metnin içinde de belirtilir
+                patch = (f"{text} {stamp}" if text else
+                         f"{stamp} Bu paragraf, artımlı güncelleme mekanizmasını göstermek için sisteme yapay "
+                         "olarak eklenmiştir.")
             if row is None:
                 db.add(SimulatedChange(url=url, patch_text=patch, active=True))
             else:

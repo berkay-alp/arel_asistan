@@ -2,7 +2,8 @@
 
     GET /api/library                kütüphanedeki belgeler (mevzuat, el kitapları, akademik takvimler) ve sık başvurulanlar
     GET /api/library/search?q=...   belgelerin metninde arama (Türkçe karakterlerden bağımsız), madde ve alıntıyla
-    GET /api/library/{id}           belgenin maddeleri (bölünmüş maddeler birleşik), takvimlerde etkinlik tablosu
+    GET /api/library/{id}           belgenin maddeleri (bölünmüş maddeler birleşik), takvimlerde etkinlik tablosu,
+                                    değişiklik özetleri ve son 30 günde değişen maddeler (önceki hâliyle)
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.changes import changed_sections, recent_summaries
 from app.db.models import SOURCE_TYPE_LABELS, ChangeLog, Chunk, DocStatus, Document
 from app.db.session import get_db
 from app.library import (
@@ -75,7 +77,8 @@ def library(db: Session = Depends(get_db)):
                      None)
         if match:
             cited.append(match)
-    return {"items": items, "featured": cited, "types": {t: SOURCE_TYPE_LABELS[t] for t in LIBRARY_TYPES}}
+    return {"items": items, "featured": cited, "types": {t: SOURCE_TYPE_LABELS[t] for t in LIBRARY_TYPES},
+            "recent_changes": recent_summaries(db, days=60, limit=4)}
 
 
 def _searchables(db: Session, docs: dict[int, Document]) -> dict[int, list[Searchable]]:
@@ -133,4 +136,6 @@ def library_document(document_id: int, db: Session = Depends(get_db)):
         "events": events,
         "changes": [{"change_type": c.change_type, "detail": c.detail, "created_at": iso_z(c.created_at)}
                     for c in changes],
+        "summaries": recent_summaries(db, days=3650, limit=5, document_id=document_id),
+        "changed_sections": changed_sections(db, document_id),
     }

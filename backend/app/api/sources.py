@@ -18,7 +18,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_container
-from app.db.models import SOURCE_TYPE_LABELS, ChangeLog, Chunk, CrawlRun, DocStatus, Document
+from app.db.models import SOURCE_TYPE_LABELS, ChangeLog, ChangeSummary, Chunk, CrawlRun, DocStatus, Document
 from app.db.session import get_db
 from app.scheduler.jobs import jobs_info
 from app.services import ServiceContainer
@@ -158,7 +158,15 @@ def changes(
     if run_id:
         stmt = stmt.where(ChangeLog.crawl_run_id == run_id)
     rows = db.scalars(stmt.order_by(ChangeLog.id.desc()).limit(limit)).all()
-    return {"items": [change_dict(r) for r in rows]}
+    summaries = {s.change_id: s for s in db.scalars(
+        select(ChangeSummary).where(ChangeSummary.change_id.in_([r.id for r in rows])))}
+    items = []
+    for row in rows:
+        summary = summaries.get(row.id)
+        items.append({**change_dict(row), "summary": summary.summary if summary else None,
+                      "summary_status": summary.status if summary else None,
+                      "simulated": summary.simulated if summary else None})
+    return {"items": items}
 
 
 @router.get("/api/eval")

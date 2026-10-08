@@ -1,6 +1,7 @@
 """Açılış ekranı verileri.
 
-    GET /api/home?program=...   son duyurular + akademik takvimden yaklaşan tarihler
+    GET /api/home?program=...   son duyurular, akademik takvimden yaklaşan tarihler ve yönetmeliklerdeki son
+                                değişikliklerin sade dilli özetleri
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.changes import recent_summaries
 from app.db.models import Chunk, DocStatus, Document
 from app.db.session import get_db
 from app.processing.calendar_events import parse_calendar_events, pick_calendar, upcoming_events
@@ -46,4 +48,5 @@ def upcoming_dates(db: Session, program: str | None, limit: int = 5) -> dict:
 
 @router.get("/api/home")
 def home(program: ProgramParam | None = Query(default=None), db: Session = Depends(get_db)):
-    return {"announcements": latest_announcements(db), "upcoming": upcoming_dates(db, program)}
+    return {"announcements": latest_announcements(db), "upcoming": upcoming_dates(db, program),
+            "changes": recent_summaries(db, days=60, limit=3)}

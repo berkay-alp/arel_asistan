@@ -27,8 +27,9 @@ import asyncio
 import hashlib
 import json
 import logging
+import re
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING
@@ -46,9 +47,12 @@ from app.crawler.discovery import (
 )
 from app.crawler.fetcher import WAF_STATUS, Fetcher, FetchResult, OfflineFetcher
 from app.crawler.wordpress import WordPressClient, WordPressIndex
-from app.db.models import ChangeLog, ChangeType, CrawlRun, DocStatus, Document, SimulatedChange
+from app.changes import SUMMARY_TYPES, record_change_summary, snapshot
+from app.db.models import ChangeLog, ChangeType, Chunk, CrawlRun, DocStatus, Document, SimulatedChange
 from app.db.session import session_scope
+from app.processing.cleaner import ARTICLE_START_RE
 from app.processing.html_extract import LinkInfo, extract_legal_html, extract_wordpress_page
+from app.processing.legal_chunker import ANNEX_RE
 from app.processing.pdf_extract import extract_pdf
 from app.processing.privacy import looks_like_personal_data
 from app.utils.dates import iso_z, parse_http_date, utcnow
@@ -133,6 +137,34 @@ def text_hash(text: str) -> str:
     return hashlib.sha256(collapse_ws(text).encode("utf-8")).hexdigest()
 
 
+# Değişiklik simülasyonu: "DEĞİŞTİR::eski::yeni" metindeki ilk eşleşmeyi değiştirir, diğer metinler sona eklenir
+SIMULATION_REPLACE_PREFIX = "DEĞİŞTİR::"
+
+
+def phrase_pattern(phrase: str) -> re.Pattern[str]:
+    """Kelimeler arasındaki boşluk/satır sonu farklarına toleranslı ifade deseni."""
+    return re.compile(r"\s+".join(re.escape(part) for part in phrase.split()))
+
+
+def apply_simulation(pages: list[tuple[int | None, str]], patch: str) -> list[tuple[int | None, str]]:
+    if patch.startswith(SIMULATION_REPLACE_PREFIX):
+        old, _, new = patch[len(SIMULATION_REPLACE_PREFIX):].partition("::")
+        pattern = phrase_pattern(old)
+        for i, (page_no, text) in enumerate(pages):
+            if old.strip() and pattern.search(text):
+                return [*pages[:i], (page_no, pattern.sub(lambda _: new, text, count=1)), *pages[i + 1:]]
+        return pages  # ifade artık yoksa (belge değişmiş) dokunulmaz
+    page_no, page_text = pages[-1]
+    lines = page_text.split("\n")
+    annex = next((i for i, line in enumerate(lines) if ANNEX_RE.match(line)), None)
+    if ARTICLE_START_RE.match(patch.strip()) and annex is not None:
+        # Yeni madde, gerçek yönetmeliklerde olduğu gibi eklerden (EK-1 ...) önceye yazılır
+        text = "\n".join([*lines[:annex], "", patch, "", *lines[annex:]])
+    else:
+        text = f"{page_text}\n\n{patch}"
+    return [*pages[:-1], (page_no, text)]
+
+
 class CrawlManager:
     """Taramaları başlatır, kilitler ve ilerlemeyi raporlar."""
 
@@ -146,6 +178,8 @@ class CrawlManager:
         self._task: asyncio.Task | None = None
         self._indexed_since_save = 0
         self._rechunk = False
+        # Arka plan taraması bitince çağrılır (ör. değişiklik özetlerinin LLM ile yazılması); ServiceContainer bağlar
+        self.after_run: Callable[[], Awaitable[object]] | None = None
 
     # ------------------------------------------------------------------ dış arayüz
     @property
@@ -165,8 +199,14 @@ class CrawlManager:
             await self.run(groups, trigger=trigger, force=force, only_urls=only_urls)
         except CrawlAlreadyRunning as exc:
             logger.warning("tarama başlatılamadı", extra={"reason": str(exc)})
+            return
         except Exception:  # pragma: no cover - beklenmeyen hata loglanır
             logger.exception("tarama beklenmeyen bir hatayla durdu")
+        if self.after_run is not None:
+            try:
+                await self.after_run()
+            except Exception:  # pragma: no cover
+                logger.exception("tarama sonrası işlem başarısız")
 
     async def wait(self) -> None:
         if self._task is not None:
@@ -348,12 +388,14 @@ class CrawlManager:
     @staticmethod
     def _log(db, document: Document, change_type: str, run_id: int | None, detail: str | None = None,
              old_hash: str | None = None, new_hash: str | None = None,
-             before: int | None = None, after: int | None = None) -> None:
-        db.add(ChangeLog(
+             before: int | None = None, after: int | None = None) -> ChangeLog:
+        row = ChangeLog(
             document_id=document.id, url=document.url, title=document.title, source_type=document.source_type,
             change_type=change_type, detail=detail, old_hash=old_hash, new_hash=new_hash,
             chunks_before=before, chunks_after=after, crawl_run_id=run_id,
-        ))
+        )
+        db.add(row)
+        return row
 
     def _existing_children(self, parent_url: str) -> list[DiscoveredDoc]:
         with session_scope() as db:
@@ -535,8 +577,7 @@ class CrawlManager:
                 self.progress.counts["kisisel_veri_eki_atlandi"] += skipped
 
         if simulated and extracted.pages:
-            page_no, page_text = extracted.pages[-1]
-            extracted.pages[-1] = (page_no, f"{page_text}\n\n{patch}")
+            extracted.pages = apply_simulation(extracted.pages, patch)
         full_text = extracted.text
         if len(collapse_ws(full_text)) < 30:
             with session_scope() as db:
@@ -570,6 +611,9 @@ class CrawlManager:
             row = db.get(Document, doc_id)
             was_active = row.status == DocStatus.AKTIF.value and bool(row.content_hash)
             old_hash = row.content_hash
+            # Değişiklik özeti için eski parçalar silinmeden önce okunur (yalnızca kütüphanedeki belge türleri)
+            old_chunks = (snapshot(db.scalars(select(Chunk).where(Chunk.document_id == doc_id)).all())
+                          if was_active and doc.source_type in SUMMARY_TYPES else None)
             before, after = indexer.apply(db, row, prepared)
             row.title = extracted.title or doc.title or row.title
             row.status, row.error = DocStatus.AKTIF.value, None
@@ -586,8 +630,13 @@ class CrawlManager:
             detail = f"{before} → {after} chunk" if was_active else f"{after} chunk eklendi"
             if simulated:
                 detail += " (değişiklik simülasyonu)"
-            self._log(db, row, change, run_id, detail, old_hash=old_hash, new_hash=content_hash,
-                      before=before if was_active else None, after=after)
+            log = self._log(db, row, change, run_id, detail, old_hash=old_hash, new_hash=content_hash,
+                            before=before if was_active else None, after=after)
+            if change == ChangeType.GUNCELLENDI.value and old_chunks is not None:
+                db.flush()  # değişiklik kaydının kimliği ve yeni parçalar
+                new_chunks = db.scalars(select(Chunk).where(Chunk.document_id == doc_id)).all()
+                record_change_summary(db, log, row, old_chunks, new_chunks,
+                                      simulated=simulated or self.progress.trigger.startswith("simulasyon"))
             self._indexed_since_save += 1
             if self._indexed_since_save >= BM25_SAVE_EVERY:
                 indexer.commit(db)

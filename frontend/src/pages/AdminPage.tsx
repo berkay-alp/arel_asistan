@@ -97,11 +97,25 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
   }
 
   const simulate = async (doc: DocumentItem, action: 'apply' | 'revert') => {
+    let text: string | undefined
+    if (action === 'apply') {
+      const answer = window.prompt(
+        `“${doc.title}” belgesinde ne değişsin? (yalnızca bu sistemde, test amaçlı)\n\n` +
+          '• Boş bırakın: belgeye bir test paragrafı eklenir.\n' +
+          '• "eski => yeni" yazın: metinde ilk geçen yer değişir (ör. en az %70 => en az %60).\n' +
+          '• Başka bir metin yazın: belgeye eklenir (yeni madde için son madde numarasının bir fazlası, ' +
+          'ör. "MADDE 54 – (1) ...").\n\n' +
+          'Değişiklik özeti açılış ekranında ve kütüphanede görünür. Gösterimden sonra "Geri al" ile eski hâline döndürün.',
+        '',
+      )
+      if (answer === null) return
+      text = answer.trim() || undefined
+    }
     try {
-      await api.simulate(token, doc.id, action)
+      await api.simulate(token, doc.id, action, text)
       setNotice(
         action === 'apply'
-          ? `“${doc.title}” belgesine test değişikliği eklendi; yalnızca bu belge yeniden taranıyor.`
+          ? `“${doc.title}” belgesine test değişikliği uygulandı; yalnızca bu belge yeniden taranıyor, ardından değişiklik özetlenecek.`
           : `“${doc.title}” belgesindeki test değişikliği geri alınıyor.`,
       )
       setTab('changes')

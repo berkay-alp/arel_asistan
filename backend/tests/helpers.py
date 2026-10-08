@@ -175,6 +175,10 @@ class FakeLLM(LLMProvider):
         if prompt.rstrip().endswith("Sorgu:"):
             yield re.search(r"Soru: (.*)", prompt).group(1)
             return
+        if prompt.rstrip().endswith("Özet:"):  # değişiklik özeti: farktaki ilk maddeyi anar
+            label = re.search(r"^(\S.*?) (?:\(|—)", prompt.split("Değişiklikler:")[1].strip(), re.MULTILINE)
+            yield f"- {label.group(1) if label else 'Belge'}: kural güncellendi."
+            return
         citation = re.search(r"Kaynak gösterimi: (\[.*?\])", prompt)
         parts = ["Yönetmeliğe göre ", "genel kural şudur ", citation.group(1) if citation else "[?]", "."]
         if "<<ONERILER>>" in prompt:  # öneriler cevabın sonunda, parçalara bölünmüş işaretle

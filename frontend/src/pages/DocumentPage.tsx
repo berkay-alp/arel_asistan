@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
+  History,
   Link2,
   ListTree,
   MessageSquareText,
@@ -14,7 +15,8 @@ import {
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import clsx from 'clsx'
 import { api, ApiError } from '../api/client'
-import type { LibraryDocument, LibrarySection } from '../api/types'
+import type { LibraryDocument, LibrarySection, SectionChange } from '../api/types'
+import { StatusNote, SummaryText } from '../components/ChangeSummary'
 import { TypeBadge } from '../components/TypeBadge'
 import { foldTr, highlight, queryTerms, type Segment } from '../lib/fold'
 import { formatDate } from '../lib/format'
@@ -55,6 +57,7 @@ export function DocumentPage() {
   const [current, setCurrent] = useState<number | null>(null)
   const [active, setActive] = useState<string | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
+  const [diffOpen, setDiffOpen] = useState<string | null>(null)
   // İçindekiler geniş ekranda açık, telefonda kapalı başlar (kullanıcı açıp kapatabilir)
   const [tocOpen] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -304,6 +307,7 @@ export function DocumentPage() {
 
           <div className="flex flex-col gap-3">
             {rendered.map(({ section, segments, showPart }) => {
+              const change = doc.changed_sections?.[section.key]
               return (
                 <Fragment key={section.key}>
                   {showPart && (
@@ -321,7 +325,18 @@ export function DocumentPage() {
                           <span className="font-semibold text-slate-600 dark:text-slate-300"> · {section.title}</span>
                         )}
                       </h3>
+                      {change && <ChangeBadge change={change} />}
                       <div className="ml-auto flex items-center gap-0.5 opacity-80 transition group-hover:opacity-100">
+                        {change?.kind === 'modified' && change.changes.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setDiffOpen(diffOpen === section.key ? null : section.key)}
+                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-gold-700 transition hover:bg-gold-50 dark:text-gold-200 dark:hover:bg-arel-800"
+                            aria-expanded={diffOpen === section.key}
+                          >
+                            <History size={13} /> {diffOpen === section.key ? 'Farkı gizle' : 'Önceki hâli'}
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => navigate(`/?soru=${encodeURIComponent(askQuestion(doc, section))}`)}
@@ -340,6 +355,7 @@ export function DocumentPage() {
                         </button>
                       </div>
                     </div>
+                    {change?.kind === 'modified' && diffOpen === section.key && <ChangeDetails change={change} />}
                     <p className="mt-2 whitespace-pre-line break-words text-[14px] leading-relaxed text-slate-700 dark:text-slate-200">
                       <Highlight segments={segments} current={shownIndex} />
                     </p>
@@ -349,22 +365,74 @@ export function DocumentPage() {
             })}
           </div>
 
-          {doc.changes.length > 0 && (
+          {(doc.summaries?.length || doc.changes.length > 0) && (
             <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 text-[13px] dark:border-arel-800 dark:bg-arel-900/60">
               <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100">Değişiklik geçmişi</h2>
-              <ul className="mt-2 flex flex-col gap-1 text-slate-600 dark:text-slate-300">
-                {doc.changes.map((change, i) => (
-                  <li key={i}>
-                    <span className="font-semibold">{formatDate(change.created_at)}</span> · {change.change_type}
-                    {change.detail && <span className="text-slate-500"> — {change.detail}</span>}
-                  </li>
-                ))}
-              </ul>
+              {doc.summaries?.length ? (
+                <ul className="mt-2 flex flex-col gap-3">
+                  {doc.summaries.map((item) => (
+                    <li key={item.id}>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-semibold text-slate-700 dark:text-slate-200">{formatDate(item.created_at)}</span>
+                        <StatusNote item={item} />
+                      </div>
+                      <SummaryText text={item.summary} className="mt-0.5 text-slate-600 dark:text-slate-300" />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="mt-2 flex flex-col gap-1 text-slate-600 dark:text-slate-300">
+                  {doc.changes.map((change, i) => (
+                    <li key={i}>
+                      <span className="font-semibold">{formatDate(change.created_at)}</span> · {change.change_type}
+                      {change.detail && <span className="text-slate-500"> — {change.detail}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           )}
         </div>
       </div>
     </main>
+  )
+}
+
+/** Son 30 günde değişen veya eklenen maddenin rozeti. */
+function ChangeBadge({ change }: { change: SectionChange }) {
+  return (
+    <span
+      className={clsx(
+        'rounded-full px-2 py-0.5 text-[10.5px] font-bold',
+        change.kind === 'added'
+          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200'
+          : 'bg-gold-100 text-gold-700 dark:bg-gold-700/30 dark:text-gold-200',
+      )}
+      title={change.simulated ? 'Değişiklik simülasyonu (test)' : undefined}
+    >
+      {change.kind === 'added' ? 'Yeni madde' : 'Değişti'} · {formatDate(change.date)}
+      {change.simulated && ' · test'}
+    </span>
+  )
+}
+
+/** Değişen cümlelerin önceki ve yeni hâli. */
+function ChangeDetails({ change }: { change: SectionChange }) {
+  return (
+    <div className="mt-2 flex flex-col gap-2 rounded-xl border border-gold-200 bg-gold-50/50 p-2.5 text-[12.5px] leading-snug dark:border-gold-700/40 dark:bg-gold-700/10">
+      {change.changes.map((c, i) => (
+        <div key={i} className="grid gap-1.5 sm:grid-cols-2">
+          <p className="rounded-lg bg-rose-50 px-2 py-1.5 text-rose-900 dark:bg-rose-900/30 dark:text-rose-100">
+            <span className="mr-1 font-bold">Önce:</span>
+            {c.before ?? <span className="italic opacity-70">(yoktu)</span>}
+          </p>
+          <p className="rounded-lg bg-emerald-50 px-2 py-1.5 text-emerald-900 dark:bg-emerald-900/30 dark:text-emerald-100">
+            <span className="mr-1 font-bold">Sonra:</span>
+            {c.after ?? <span className="italic opacity-70">(kaldırıldı)</span>}
+          </p>
+        </div>
+      ))}
+    </div>
   )
 }
 

@@ -5,6 +5,7 @@ Tablolar:
     chunks             Belgelerin parçaları (metin + metadata); BM25 ve yeniden
                        indeksleme bu tablodan beslenir
     change_log         Belge ekleme / güncelleme / kaldırma geçmişi
+    change_summaries   Güncellenen belgelerde madde bazlı fark ve sade dilli özet
     crawl_runs         Her tarama çalıştırmasının özeti
     chat_messages      Sohbet geçmişi (takip sorularını bağımsız hale getirmek için)
     feedback           👍/👎 geri bildirimleri
@@ -146,6 +147,26 @@ class ChangeLog(Base):
     chunks_after: Mapped[int | None] = mapped_column(Integer)
     crawl_run_id: Mapped[int | None] = mapped_column(Integer, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class ChangeSummary(Base):
+    """Güncellenen bir belgede neyin değiştiği: madde bazlı fark ve öğrenciler için sade dilli özet."""
+
+    __tablename__ = "change_summaries"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    change_id: Mapped[int] = mapped_column(Integer, unique=True, index=True)  # change_log.id
+    document_id: Mapped[int] = mapped_column(Integer, index=True)
+    title: Mapped[str] = mapped_column(String(500), default="")
+    source_type: Mapped[str | None] = mapped_column(String(32))
+    diff: Mapped[dict] = mapped_column(JSON, default=dict)  # added / removed / modified (önce-sonra)
+    summary: Mapped[str] = mapped_column(Text, default="")  # önce kural tabanlı, sonra LLM özeti
+    status: Mapped[str] = mapped_column(String(16), default="bekliyor", index=True)  # bekliyor | hazir | otomatik
+    model: Mapped[str | None] = mapped_column(String(100))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    simulated: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
 
 
 class CrawlRun(Base):

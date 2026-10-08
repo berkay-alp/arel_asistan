@@ -10,6 +10,7 @@ import logging
 import threading
 from typing import Any
 
+from app.changes import summarize_pending
 from app.config import Settings
 from app.crawler.pipeline import CrawlManager
 from app.indexing.bm25_store import BM25Store
@@ -47,6 +48,7 @@ class ServiceContainer:
         self._lock = threading.RLock()
         self.ready = False
         self.crawl_manager = CrawlManager(settings, self.get_indexer, transport=http_transport)
+        self.crawl_manager.after_run = self.summarize_changes  # tarama bitince değişiklikler sade dille özetlenir
 
     # ------------------------------------------------------------------ bileşenler
     def get_embedder(self) -> Embedder:
@@ -120,6 +122,10 @@ class ServiceContainer:
                     QueryRewriter(llm, enabled=self.settings.query_rewrite_enabled),
                 )
             return self._pipeline
+
+    async def summarize_changes(self) -> int:
+        """Bekleyen değişiklik özetlerini LLM ile yazar (tarama sonrasında ve açılışta)."""
+        return await summarize_pending(self.get_llm())
 
     # ------------------------------------------------------------------ başlangıç
     def warmup(self) -> dict[str, Any]:

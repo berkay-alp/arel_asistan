@@ -75,9 +75,35 @@ export interface CalendarEvent {
   days_to_end: number
 }
 
+/** Bir belgedeki değişikliğin sade dilli özeti (önce kural tabanlı, sonra yapay zekâ). */
+export interface ChangeSummaryItem {
+  id: number
+  change_id: number
+  document_id: number
+  title: string
+  short_title: string
+  source_type: string | null
+  summary: string
+  status: 'bekliyor' | 'hazir' | 'otomatik'
+  model: string | null
+  simulated: boolean
+  created_at: string | null
+  sections: { key: string | null; label: string; title: string; kind: 'modified' | 'added' | 'removed' }[]
+}
+
+/** Kütüphanede son 30 günde değişen madde: önceki ve yeni cümleler. */
+export interface SectionChange {
+  kind: 'modified' | 'added'
+  date: string | null
+  simulated: boolean
+  changes: { before: string | null; after: string | null }[]
+  text: string | null
+}
+
 export interface HomeData {
   announcements: HomeAnnouncement[]
   upcoming: { calendar: string | null; url: string | null; events: CalendarEvent[] }
+  changes?: ChangeSummaryItem[]
 }
 
 /** Hesaplayıcı kuralları: programın yönetmeliğinden okunan değerler ve okundukları madde. */
@@ -118,6 +144,7 @@ export interface LibraryList {
   items: LibraryItem[]
   featured: number[]
   types: Record<string, string>
+  recent_changes?: ChangeSummaryItem[]
 }
 
 export interface LibraryHit {
@@ -149,6 +176,8 @@ export interface LibraryDocument extends LibraryItem {
   sections: LibrarySection[]
   events: CalendarEvent[]
   changes: { change_type: string; detail: string | null; created_at: string | null }[]
+  summaries?: ChangeSummaryItem[]
+  changed_sections?: Record<string, SectionChange>
 }
 
 export interface UsageDay {
@@ -227,6 +256,9 @@ export interface ChangeItem {
   chunks_after: number | null
   crawl_run_id: number | null
   created_at: string
+  summary?: string | null
+  summary_status?: 'bekliyor' | 'hazir' | 'otomatik' | null
+  simulated?: boolean | null
 }
 
 export interface CrawlProgress {

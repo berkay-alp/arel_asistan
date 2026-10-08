@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, BookOpenCheck, Calculator, CalendarCheck, CalendarClock, ExternalLink, Library, Megaphone } from 'lucide-react'
+import { ArrowUpRight, BookOpenCheck, Calculator, CalendarCheck, CalendarClock, ExternalLink, FileClock, Library, Megaphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { api } from '../../api/client'
 import type { CalendarEvent, HomeData, Program } from '../../api/types'
+import { ChangeSummaryCard } from '../ChangeSummary'
 import { Logo } from '../Logo'
 import { ProgramChips } from './ProgramSelect'
 
@@ -65,6 +66,7 @@ export function HomeScreen({ program, onProgramChange, onAsk }: Props) {
 
   const events = home?.upcoming.events ?? []
   const announcements = home?.announcements ?? []
+  const changes = home?.changes ?? []
 
   return (
     <div className="fade-in mx-auto flex max-w-3xl flex-col items-center px-2 pt-4 text-center sm:pt-8">
@@ -112,8 +114,21 @@ export function HomeScreen({ program, onProgramChange, onAsk }: Props) {
         ))}
       </div>
 
+      {changes.length > 0 && (
+        <section className={clsx(card, 'mt-6 w-full')} aria-labelledby="son-degisiklikler">
+          <h2 id="son-degisiklikler" className="mb-1.5 flex items-center gap-2 text-sm font-bold text-arel-800 dark:text-white">
+            <FileClock size={16} className="text-gold-600 dark:text-gold-400" /> Yönetmeliklerdeki son değişiklikler
+          </h2>
+          <div className="flex flex-col gap-1">
+            {changes.map((item) => (
+              <ChangeSummaryCard key={item.id} item={item} />
+            ))}
+          </div>
+        </section>
+      )}
+
       {(events.length > 0 || announcements.length > 0) && (
-        <div className="mt-6 grid w-full gap-3 pb-4 md:grid-cols-2">
+        <div className={clsx('grid w-full gap-3 pb-4 md:grid-cols-2', changes.length > 0 ? 'mt-3' : 'mt-6')}>
           {events.length > 0 && (
             <section className={card} aria-labelledby="yaklasan-tarihler">
               <h2 id="yaklasan-tarihler" className="mb-2.5 flex items-center gap-2 text-sm font-bold text-arel-800 dark:text-white">

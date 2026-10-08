@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookMarked, ChevronRight, Library, Search, Star } from 'lucide-react'
+import { BookMarked, ChevronRight, FileClock, Library, Search, Star } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import clsx from 'clsx'
 import { api } from '../api/client'
 import type { LibraryItem, LibraryList, LibrarySearchResult } from '../api/types'
+import { ChangeSummaryCard } from '../components/ChangeSummary'
 import { TypeBadge } from '../components/TypeBadge'
 import { highlight, phraseOrWords, queryTerms } from '../lib/fold'
 import { formatDate } from '../lib/format'
@@ -199,6 +200,18 @@ export function LibraryPage() {
       ) : (
         data && (
           <div className="mt-6 flex flex-col gap-7">
+            {type === 'all' && (data.recent_changes ?? []).length > 0 && (
+              <section className="rounded-2xl border border-gold-300/60 bg-gold-50/50 p-3 dark:border-gold-600/40 dark:bg-gold-700/10">
+                <h2 className="mb-1 flex items-center gap-1.5 px-1.5 text-sm font-bold text-slate-800 dark:text-slate-100">
+                  <FileClock size={15} className="text-gold-600" /> Son değişiklikler
+                </h2>
+                <div className="grid gap-1 md:grid-cols-2">
+                  {(data.recent_changes ?? []).map((item) => (
+                    <ChangeSummaryCard key={item.id} item={item} compact />
+                  ))}
+                </div>
+              </section>
+            )}
             {type === 'all' && featured.length > 0 && (
               <section>
                 <h2 className="mb-2.5 flex items-center gap-1.5 text-sm font-bold text-slate-800 dark:text-slate-100">

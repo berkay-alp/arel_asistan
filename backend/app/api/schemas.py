@@ -38,3 +38,5 @@ class CrawlRequest(BaseModel):
 class SimulateRequest(BaseModel):
     document_id: int
     action: Literal["apply", "revert"] = "apply"
+    metin: str | None = Field(default=None, max_length=1500,
+                              description="Eklenecek metin (ör. 'MADDE 54 – (1) ...'); boşsa test paragrafı eklenir")

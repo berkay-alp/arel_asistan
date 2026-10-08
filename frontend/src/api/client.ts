@@ -189,10 +189,10 @@ export const api = {
   lan: (token: string) => request<LanInfo>('/api/admin/lan', {}, token),
   adminFeedback: (token: string) =>
     request<{ summary: { up: number; down: number }; items: FeedbackItem[] }>('/api/admin/feedback', {}, token),
-  simulate: (token: string, documentId: number, action: 'apply' | 'revert') =>
+  simulate: (token: string, documentId: number, action: 'apply' | 'revert', text?: string) =>
     request<{ started: boolean }>(
       '/api/admin/simulate-change',
-      { method: 'POST', body: JSON.stringify({ document_id: documentId, action }) },
+      { method: 'POST', body: JSON.stringify({ document_id: documentId, action, metin: text ?? null }) },
       token,
     ),
 }

@@ -62,6 +62,12 @@ async def _startup_tasks(app: FastAPI) -> None:
             logger.info("LLM ısıtıldı", extra={"llm": llm.label})
         except Exception as exc:
             logger.warning("LLM ısıtılamadı", extra={"llm": llm.label, "error": str(exc)[:200]})
+    # Önceki taramalardan (ör. komut satırı) kalan değişiklik özetleri
+    try:
+        if await container.summarize_changes():
+            logger.info("bekleyen değişiklik özetleri yazıldı")
+    except Exception as exc:  # pragma: no cover
+        logger.warning("değişiklik özetleri yazılamadı", extra={"error": str(exc)[:200]})
     with session_scope() as db:
         active = db.scalar(select(func.count()).where(Document.status == DocStatus.AKTIF.value)) or 0
         overdue = overdue_groups(settings, db) if active else []
