@@ -1,7 +1,7 @@
 # Sürüm geçmişi
 
 AREL Asistan'daki her önemli geliştirme ayrı bir sürüm olarak etiketlenir (git etiketleri `v1`, `v2`, …; GitHub'da
-**Tags** altında). Uygulamada başlıktaki sürüm rozetine (ör. **v7**) tıklayınca bu notların kısa hâli açılır.
+**Tags** altında). Uygulamada başlıktaki sürüm rozetine (ör. **v8**) tıklayınca bu notların kısa hâli açılır.
 
 **Eski bir sürümü açmak:** masaüstündeki **AREL Asistan - Sürümler** kısayolu veya
 `.\scripts\windows\surumler.ps1`. Seçilen sürüm güncel sürümün yanında kendi adresinde açılır (v1 →
@@ -10,6 +10,7 @@ Eski sürümler güncel verilerin bir kopyasıyla çalışır, tarama yapmaz ve 
 
 | Sürüm | Tarih | Başlık |
 |---|---|---|
+| [v8](#v8--sohbet-paylaşma) | 8 Ekim 2026 | Sohbet paylaşma |
 | [v7](#v7--saldırılara-karşı-koruma) | 8 Ekim 2026 | Saldırılara karşı koruma |
 | [v6](#v6--değişiklik-özetleri) | 8 Ekim 2026 | Değişiklik özetleri |
 | [v5](#v5--yönetmelik-kütüphanesi) | 8 Ekim 2026 | Yönetmelik kütüphanesi |
@@ -17,6 +18,26 @@ Eski sürümler güncel verilerin bir kopyasıyla çalışır, tarama yapmaz ve 
 | [v3](#v3--arayüz-ve-öğrenci-özellikleri) | 8 Ekim 2026 | Arayüz ve öğrenci özellikleri |
 | [v2](#v2--hız-günlük-sohbet-ve-dockersız-kullanım) | 8 Ekim 2026 | Hız, günlük sohbet ve Docker'sız kullanım |
 | [v1](#v1--temel-rag-sistemi) | 8 Ekim 2026 | Temel RAG sistemi |
+
+## v8 — Sohbet paylaşma
+
+*8 Ekim 2026*
+
+- **Paylaş** (sohbetin altında, "Yeni sohbet"in yanında): sohbetin o anki hâli için salt okunur bir bağlantı ve QR
+  kodu. Bağlantıyı açan kişi soruları, cevapları ve numaralı kaynakları görür; kaynak numarasına tıklayınca maddenin
+  metni açılır. Paylaşan kişinin sonradan yazdıkları eklenmez.
+- **Güvenilir içerik:** paylaşım tarayıcının gönderdiği metinden değil sunucudaki gerçek sohbet kayıtlarından
+  oluşturulur; kimse asistana söylenmemiş bir cevabı "AREL Asistan böyle dedi" diye paylaşamaz. Paylaşım kaydında
+  oturum kimliğinin kendisi değil özeti tutulur.
+- Telefondan erişim açıksa bağlantı ve QR kodu yerel ağ adresiyle oluşturulur (aynı Wi-Fi'deki telefon okutabilir).
+- Sohbet değişmeden yeniden paylaşılırsa aynı bağlantı döner; bağlantılar 90 gün geçerlidir ve görüntülenme sayısı
+  tutulur.
+
+**Teknik:** yeni tablo `shared_chats`, `POST /api/share` (`{"oturum_id"}`), `GET /api/share/{id}`; arayüzde
+`ShareDialog.tsx` ve `/paylasim/:id` sayfası (`SharedChatPage.tsx`). Yeni testler: `tests/test_share.py`.
+
+**Gösterim:** bir soru sorun → **Paylaş** → bağlantıyı kopyalayın veya QR kodu telefonla okutun → açılan sayfada
+salt okunur sohbet ve kaynaklar.
 
 ## v7 — Saldırılara karşı koruma
 

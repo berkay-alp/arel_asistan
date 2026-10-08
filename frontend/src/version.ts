@@ -1,7 +1,7 @@
 // Uygulama sürümü ve sürüm notları (başlıktaki sürüm rozeti açar). Backend'deki app.__version__ ve depodaki
 // SURUMLER.md ile aynı tutulur; testler tutarlılığı denetler.
 
-export const APP_VERSION = 'v7'
+export const APP_VERSION = 'v8'
 
 export interface Release {
   version: string
@@ -10,6 +10,15 @@ export interface Release {
 }
 
 export const RELEASES: Release[] = [
+  {
+    version: 'v8',
+    title: 'Sohbet paylaşma',
+    items: [
+      'Bir sohbeti bağlantı veya QR kodla paylaşma; paylaşılan sayfa salt okunur ve kaynaklıdır',
+      'Paylaşım sunucudaki gerçek kayıtlardan oluşturulur: asistana söylenmemiş bir cevap paylaşılamaz',
+      'Sohbet değişmeden yeniden paylaşılırsa aynı bağlantı döner; bağlantılar 90 gün geçerlidir',
+    ],
+  },
   {
     version: 'v7',
     title: 'Saldırılara karşı koruma',
