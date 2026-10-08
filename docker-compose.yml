@@ -1,0 +1,57 @@
+# AREL Asistan — tek komutla çalıştırma:  docker compose up --build
+#
+#   Arayüz:  http://localhost:8080        (Yönetim paneli: http://localhost:8080/admin)
+#   API:     http://localhost:8000/docs
+#
+# İsteğe bağlı yerel LLM (Ollama) servisi:  docker compose --profile ollama up --build
+# NVIDIA GPU ile:  docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+name: arel-asistan
+
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/data
+      HF_HOME: /app/data/hf_cache
+      LOG_JSON: "true"   # yapılandırılmış (JSON) loglar
+      # Konteyner içinden Ollama: aynı compose'daki servis ya da ana makinedeki kurulum
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      CORS_ORIGINS: '["http://localhost:8080","http://127.0.0.1:8080","http://localhost:5173"]'
+    volumes:
+      - ./data:/app/data                       # SQLite, ChromaDB, BM25, ham dosyalar, model önbelleği
+      - ./backend/eval/results:/app/eval/results
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    environment:
+      # llama-server'ın RAM'deki istem önbelleği varsayılan olarak 8 GiB'a kadar büyür; Docker Desktop'ın
+      # sanal makinesi (çoğu zaman ~8 GB) dolunca model süreci OOM ile öldürülür. 1 GiB yeterli.
+      LLAMA_ARG_CACHE_RAM: "1024"
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+    name: arel-ollama-models
