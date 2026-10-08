@@ -1,5 +1,18 @@
 import { useCallback, useState } from 'react'
-import { Activity, BarChart3, Clock3, FileStack, History, Layers, LogOut, MessageSquareWarning, ScrollText, Table2 } from 'lucide-react'
+import {
+  Activity,
+  BarChart3,
+  Clock3,
+  FileStack,
+  History,
+  Layers,
+  LineChart,
+  LogOut,
+  MessageSquareWarning,
+  ScrollText,
+  SearchX,
+  Table2,
+} from 'lucide-react'
 import clsx from 'clsx'
 import { api, ApiError } from '../api/client'
 import type { DocumentItem } from '../api/types'
@@ -11,13 +24,16 @@ import { CrawlControl } from '../components/admin/CrawlControl'
 import { DocumentsTable } from '../components/admin/DocumentsTable'
 import { EvalResults } from '../components/admin/EvalResults'
 import { FeedbackList } from '../components/admin/FeedbackList'
+import { LanCard } from '../components/admin/LanCard'
 import { LoginForm } from '../components/admin/LoginForm'
 import { RunsTable } from '../components/admin/RunsTable'
 import { SchedulerCard, ServicesCard } from '../components/admin/SystemCard'
+import { UnansweredList } from '../components/admin/UnansweredList'
+import { UsageInsights } from '../components/admin/UsageInsights'
 import { StatusBadge, typeLabel } from '../components/TypeBadge'
 
 const TOKEN_KEY = 'arel-asistan-admin-token'
-type Tab = 'changes' | 'documents' | 'feedback' | 'eval' | 'runs'
+type Tab = 'usage' | 'unanswered' | 'changes' | 'documents' | 'feedback' | 'eval' | 'runs'
 
 function readToken(): string | null {
   try {
@@ -52,7 +68,8 @@ export function AdminPage() {
 }
 
 function Dashboard({ token, onLogout }: { token: string; onLogout: () => void }) {
-  const [tab, setTab] = useState<Tab>('changes')
+  const [tab, setTab] = useState<Tab>('usage')
+  const [usageDays, setUsageDays] = useState(14)
   const [notice, setNotice] = useState<string | null>(null)
 
   const status = usePolling(async () => {
@@ -69,6 +86,9 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
   const docs = usePolling(() => api.sources({ limit: 2000 }), tab === 'documents' ? (running ? 5000 : 30000) : null, [tab, running])
   const feedback = usePolling(() => api.adminFeedback(token), tab === 'feedback' ? 20000 : null, [tab])
   const evalData = usePolling(() => api.evalResults(), tab === 'eval' ? 60000 : null, [tab])
+  const insights = usePolling(() => api.insights(token, usageDays), tab === 'usage' ? 30000 : null, [tab, usageDays])
+  const unanswered = usePolling(() => api.unanswered(token, 30), tab === 'unanswered' ? 30000 : null, [tab])
+  const lan = usePolling(() => api.lan(token), 60000)
 
   const refreshAll = () => {
     void status.refresh()
@@ -94,6 +114,8 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
   const s = stats.data
   const lastCrawl = s?.last_crawl
   const tabs: { key: Tab; label: string; icon: typeof History }[] = [
+    { key: 'usage', label: 'Kullanım', icon: LineChart },
+    { key: 'unanswered', label: 'Cevaplanamayanlar', icon: SearchX },
     { key: 'changes', label: 'Değişiklik geçmişi', icon: History },
     { key: 'documents', label: 'Belgeler', icon: Table2 },
     { key: 'feedback', label: 'Geri bildirimler', icon: MessageSquareWarning },
@@ -170,8 +192,11 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
         </div>
         <ServicesCard services={s?.services} />
       </div>
-      <div className="mt-4">
-        <SchedulerCard jobs={s?.scheduler} />
+      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <SchedulerCard jobs={s?.scheduler} />
+        </div>
+        <LanCard info={lan.data} />
       </div>
 
       <div className="mt-6">
@@ -193,6 +218,8 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
           ))}
         </div>
         <Card>
+          {tab === 'usage' && <UsageInsights data={insights.data} days={usageDays} onDaysChange={setUsageDays} />}
+          {tab === 'unanswered' && <UnansweredList data={unanswered.data} />}
           {tab === 'changes' && <ChangeTimeline items={changes.data?.items ?? []} />}
           {tab === 'documents' && (
             <DocumentsTable items={docs.data?.items ?? []} onSimulate={(d, a) => void simulate(d, a)} simulateDisabled={running} />

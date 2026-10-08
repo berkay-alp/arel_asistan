@@ -127,7 +127,9 @@ def usage_insights(db: Session, days: int = 14, now: datetime | None = None) -> 
             "median_latency_ms": int(statistics.median(latencies)) if latencies else None,
         },
         "daily": list(daily.values()),
-        "topics": [{"topic": name, "count": count} for name, count in topics.most_common()],
+        # "Diğer" bilgi taşımadığı için sayısı ne olursa olsun listenin sonunda
+        "topics": [{"topic": name, "count": count}
+                   for name, count in sorted(topics.items(), key=lambda kv: (kv[0] == OTHER_TOPIC, -kv[1]))],
         "providers": dict(providers),
     }
 
