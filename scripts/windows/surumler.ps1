@@ -14,11 +14,15 @@
     Açık eski sürümleri kapatır (-Surum ile yalnızca birini).
 .PARAMETER Temizle
     Eski sürüm klasörlerini siler (gerektiğinde yeniden oluşturulur).
+.PARAMETER Model
+    Eski sürümün kullanacağı Gemini modeli (ör. gemini-3.5-flash-lite). İlk sürümlerde yedek model zinciri yoktur;
+    .env'deki modelin günlük kotası dolduysa cevaplar "alıntı modu"na düşer, o zaman kotası olan bir model verin.
 .EXAMPLE
     .\scripts\windows\surumler.ps1             # menü
     .\scripts\windows\surumler.ps1 -Surum v1   # v1'i aç
+    .\scripts\windows\surumler.ps1 -Surum v1 -Model gemini-3.5-flash-lite
 #>
-param([string]$Surum, [switch]$Arka, [switch]$Durdur, [switch]$Temizle)
+param([string]$Surum, [switch]$Arka, [switch]$Durdur, [switch]$Temizle, [string]$Model)
 
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -73,7 +77,8 @@ function Get-Cihaz {
 function Set-SurumOrtami([string]$Veri) {
     # .env'deki anahtarlar (Gemini, yönetici anahtarı ...) aynen; veri, tarama ve ağ ayarları eski sürüme göre
     foreach ($satir in Get-Content (Join-Path $Root ".env") -Encoding UTF8) {
-        if ($satir -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$') {
+        # -cmatch (harfe duyarlı): Türkçe sistemde -match "I" harfini "ı" sayar ve GOOGLE_API_KEY gibi anahtarları kaçırır
+        if ($satir -cmatch '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$') {
             $ad = $Matches[1]
             $deger = $Matches[2]
             if ($deger -match '^"(.*)"$' -or $deger -match "^'(.*)'$") { $deger = $Matches[1] }
@@ -90,6 +95,7 @@ function Set-SurumOrtami([string]$Veri) {
     $env:LOG_JSON = "false"
     $env:EMBEDDING_DEVICE = Get-Cihaz
     $env:PYTHONUTF8 = "1"
+    if ($Model) { $env:LLM_MODEL = $Model }
 }
 
 function Initialize-Surum($S) {
