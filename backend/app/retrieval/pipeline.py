@@ -19,7 +19,9 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
+from collections import OrderedDict
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 
@@ -37,7 +39,8 @@ from app.retrieval.hybrid_search import (
 )
 from app.retrieval.query_rewriter import QueryRewriter, RewriteResult, expand_abbreviations
 from app.retrieval.reranker import Reranker
-from app.utils.text import truncate
+from app.retrieval.smalltalk import detect_smalltalk
+from app.utils.text import ascii_fold, truncate
 
 logger = logging.getLogger(__name__)
 
@@ -97,6 +100,8 @@ class RAGPipeline:
         self.llm = llm
         self.rewriter = rewriter
         self.extractive = ExtractiveProvider()
+        # Aynı soru (geçmişsiz) tekrar sorulursa cevap anında önbellekten gelir; indeks değişince geçersizleşir
+        self._cache: OrderedDict[tuple, tuple[float, list[dict]]] = OrderedDict()
 
     # ------------------------------------------------------------------ arama
     async def retrieve(self, question: str, history: list[ChatMessage] | None = None, *,
@@ -161,6 +166,66 @@ class RAGPipeline:
     async def answer_stream(self, question: str, history: list[ChatMessage] | None = None) -> AsyncIterator[dict]:
         """Olay akışı üretir: meta → token* → sources → done."""
         started = time.perf_counter()
+        smalltalk = detect_smalltalk(question)
+        if smalltalk is not None:  # selamlaşma, teşekkür, konu dışı istek: belge aramadan anında cevap
+            yield {"event": "meta", "data": {"standalone_query": question, "search_query": "", "semantic_query": "",
+                                             "rewrite_method": "sohbet", "date_question": False, "top_score": None,
+                                             "answerable": True, "intent": smalltalk.intent, "timings_ms": {}}}
+            yield {"event": "token", "data": {"text": smalltalk.answer}}
+            yield {"event": "sources", "data": []}
+            yield {"event": "done", "data": {"provider": "sohbet", "answer": smalltalk.answer,
+                                             "latency_ms": int((time.perf_counter() - started) * 1000),
+                                             "top_score": None, "intent": smalltalk.intent}}
+            return
+
+        cache_key = self._cache_key(question) if not history else None
+        cached = self._cache_get(cache_key)
+        if cached is not None:
+            for event in cached:
+                data = dict(event["data"]) if isinstance(event["data"], dict) else event["data"]
+                if event["event"] == "done":
+                    data.update(latency_ms=int((time.perf_counter() - started) * 1000), cached=True)
+                yield {"event": event["event"], "data": data}
+            return
+        recorded: list[dict] = []
+        async for event in self._answer_events(question, history, started):
+            recorded.append(event)
+            yield event
+        done = recorded[-1]["data"] if recorded and recorded[-1]["event"] == "done" else {}
+        if cache_key and not done.get("fallback_reason") and done.get("provider") != "extractive":
+            text = "".join(e["data"]["text"] for e in recorded if e["event"] == "token")
+            compact = [e for e in recorded if e["event"] not in ("token", "done")]
+            compact.insert(1, {"event": "token", "data": {"text": text}})
+            compact.append(recorded[-1])
+            self._cache_put(cache_key, compact)
+
+    # ------------------------------------------------------------------ cevap önbelleği
+    CACHE_SIZE = 256
+    CACHE_TTL_S = 6 * 3600
+
+    def _cache_key(self, question: str) -> tuple:
+        normalized = " ".join(re.sub(r"[^\w\s]", " ", ascii_fold(question)).split())
+        generation = getattr(getattr(self.searcher, "bm25", None), "generation", 0)
+        return normalized, generation, self.llm.label
+
+    def _cache_get(self, key: tuple | None) -> list[dict] | None:
+        if key is None or key not in self._cache:
+            return None
+        stamp, events = self._cache[key]
+        if time.monotonic() - stamp > self.CACHE_TTL_S:
+            del self._cache[key]
+            return None
+        self._cache.move_to_end(key)
+        return events
+
+    def _cache_put(self, key: tuple, events: list[dict]) -> None:
+        self._cache[key] = (time.monotonic(), events)
+        self._cache.move_to_end(key)
+        while len(self._cache) > self.CACHE_SIZE:
+            self._cache.popitem(last=False)
+
+    async def _answer_events(self, question: str, history: list[ChatMessage] | None,
+                             started: float) -> AsyncIterator[dict]:
         result = await self.retrieve(question, history)
         answerable = self.is_answerable(result)
         yield {"event": "meta", "data": {

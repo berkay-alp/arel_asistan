@@ -73,6 +73,26 @@ def test_belgelerde_olmayan_soru_icin_bilgi_bulunamadi(client):
     assert body["kaynaklar"] == []
 
 
+def test_sohbet_mesaji_llm_ve_arama_olmadan_cevaplanir(client, container):
+    calls_before = len(container.get_llm().calls)
+    body = client.post("/api/chat", json={"soru": "Merhaba, nasılsın?", "stream": False}).json()
+    assert body["provider"] == "sohbet" and body["kaynaklar"] == []
+    assert "yardımcı" in body["cevap"]
+    assert len(container.get_llm().calls) == calls_before
+
+
+def test_ayni_soru_onbellekten_cevaplanir(client, container):
+    question = {"soru": "Yaz öğretiminde kaç ders alınabilir?", "stream": False}
+    first = client.post("/api/chat", json=question).json()
+    calls = len(container.get_llm().calls)
+    second = client.post("/api/chat", json=question).json()
+    assert second["cevap"] == first["cevap"] and second["kaynaklar"] == first["kaynaklar"]
+    assert len(container.get_llm().calls) == calls  # ikinci kez LLM'e gidilmedi
+    container.get_bm25().add([("yeni:0:abc", "yeni içerik", {"document_id": 999})])  # indeks değişti
+    client.post("/api/chat", json=question)
+    assert len(container.get_llm().calls) == calls + 1  # önbellek geçersizleşti
+
+
 def test_takip_sorusu_icin_oturum_gecmisi_kullanilir(client):
     first = client.post("/api/chat", json={"soru": "Devamsızlık sınırı nedir?", "stream": False}).json()
     second = client.post("/api/chat", json={"soru": "Peki yaz okulunda?", "oturum_id": first["oturum_id"],

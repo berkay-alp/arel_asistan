@@ -16,6 +16,7 @@ interface Props {
 const PROVIDER_LABELS: Record<string, string> = {
   extractive: 'alıntı modu',
   esik: 'eşik',
+  sohbet: 'sohbet',
 }
 
 export function MessageBubble({ message, sessionId, onOpenSource }: Props) {
