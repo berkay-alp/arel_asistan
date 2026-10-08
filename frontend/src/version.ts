@@ -1,7 +1,7 @@
 // Uygulama sürümü ve sürüm notları (başlıktaki sürüm rozeti açar). Backend'deki app.__version__ ve depodaki
 // SURUMLER.md ile aynı tutulur; testler tutarlılığı denetler.
 
-export const APP_VERSION = 'v5'
+export const APP_VERSION = 'v6'
 
 export interface Release {
   version: string
@@ -10,6 +10,16 @@ export interface Release {
 }
 
 export const RELEASES: Release[] = [
+  {
+    version: 'v6',
+    title: 'Değişiklik özetleri',
+    items: [
+      'Bir yönetmelik güncellenince madde bazlı fark: eklenen, kaldırılan ve değişen maddeler',
+      'Değişikliklerin yapay zekâyla sade dilli özeti (ör. "%70\'ten %60\'a indi"); kota dolarsa otomatik özet',
+      'Açılış ekranında "Yönetmeliklerdeki son değişiklikler"; kütüphanede değişen maddede rozet ve önceki hâli',
+      'Yönetim panelinde değişiklik özetleri; demo için ifade değiştirme ve madde ekleme simülasyonu',
+    ],
+  },
   {
     version: 'v5',
     title: 'Yönetmelik kütüphanesi',

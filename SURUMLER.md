@@ -1,7 +1,7 @@
 # Sürüm geçmişi
 
 AREL Asistan'daki her önemli geliştirme ayrı bir sürüm olarak etiketlenir (git etiketleri `v1`, `v2`, …; GitHub'da
-**Tags** altında). Uygulamada başlıktaki sürüm rozetine (ör. **v5**) tıklayınca bu notların kısa hâli açılır.
+**Tags** altında). Uygulamada başlıktaki sürüm rozetine (ör. **v6**) tıklayınca bu notların kısa hâli açılır.
 
 **Eski bir sürümü açmak:** masaüstündeki **AREL Asistan - Sürümler** kısayolu veya
 `.\scripts\windows\surumler.ps1`. Seçilen sürüm güncel sürümün yanında kendi adresinde açılır (v1 →
@@ -10,11 +10,38 @@ Eski sürümler güncel verilerin bir kopyasıyla çalışır, tarama yapmaz ve 
 
 | Sürüm | Tarih | Başlık |
 |---|---|---|
+| [v6](#v6--değişiklik-özetleri) | 8 Ekim 2026 | Değişiklik özetleri |
 | [v5](#v5--yönetmelik-kütüphanesi) | 8 Ekim 2026 | Yönetmelik kütüphanesi |
 | [v4](#v4--hesaplayıcılar) | 8 Ekim 2026 | Hesaplayıcılar |
 | [v3](#v3--arayüz-ve-öğrenci-özellikleri) | 8 Ekim 2026 | Arayüz ve öğrenci özellikleri |
 | [v2](#v2--hız-günlük-sohbet-ve-dockersız-kullanım) | 8 Ekim 2026 | Hız, günlük sohbet ve Docker'sız kullanım |
 | [v1](#v1--temel-rag-sistemi) | 8 Ekim 2026 | Temel RAG sistemi |
+
+## v6 — Değişiklik özetleri
+
+*8 Ekim 2026*
+
+- **Madde bazlı fark:** bir belge güncellendiğinde (zamanlanmış tarama veya simülasyon) eski ve yeni metin madde madde
+  karşılaştırılır: eklenen, kaldırılan ve değişen maddeler; değişen maddelerde yalnızca değişen cümle/fıkranın önceki
+  ve yeni hâli. Madde yapısı olmayan belgelerde (akademik takvim, el kitabı) satır düzeyinde.
+- **Sade dilli özet:** fark önce kural tabanlı bir cümleyle özetlenir ("Madde 25 değişti; Madde 54 eklendi"), tarama
+  bitince yapay zekâ bunu öğrencilerin anlayacağı dile çevirir ("Madde 25: teorik derslerde devam şartı %70'ten %60'a
+  indirildi"). Ücretsiz kotayı korumak için tarama başına en fazla 5 belge; LLM yoksa veya üç denemede başarısız
+  olursa kural tabanlı özet kalır.
+- **Gösterim:** açılış ekranında "Yönetmeliklerdeki son değişiklikler"; kütüphanede "Son değişiklikler", değişen
+  maddede "Değişti"/"Yeni madde" rozeti ve "Önceki hâli" (önce/sonra), belgenin değişiklik geçmişinde özetler;
+  yönetim panelindeki değişiklik zaman çizelgesinde özetler. Simülasyonla yapılanlar "Test değişikliği" olarak işaretlenir.
+- **Daha gerçekçi simülasyon:** yönetim → Belgeler → "Değiştir" artık ne değişeceğini sorar: boş bırakılırsa test
+  paragrafı; "eski => yeni" ile metindeki bir ifade değiştirilir (ör. "en az %70 => en az %60"); başka bir metin
+  (ör. "MADDE 54 – (1) ...") yeni madde olarak eklerden önceye yazılır. "Geri al" belgeyi eski hâline döndürür.
+
+**Teknik:** `backend/app/changes.py` (fark: `difflib` ile cümle/fıkra düzeyinde; kural tabanlı ve LLM özeti),
+yeni tablo `change_summaries` (mevcut veritabanında açılışta kendiliğinden oluşur); tarama bitince
+`CrawlManager.after_run` ile özetleme, açılışta bekleyenlerin tamamlanması. Yeni testler: `tests/test_changes.py`.
+
+**Gösterim:** Yönetim → Belgeler → "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği" → **Değiştir** →
+`en az %70 => en az %60` → birkaç saniye sonra açılış ekranında "Yönetmeliklerdeki son değişiklikler" kartında özet →
+"Belgede gör" → kütüphanede Madde 25'te "Değişti" rozeti → "Önceki hâli". Ardından **Geri al**.
 
 ## v5 — Yönetmelik kütüphanesi
 

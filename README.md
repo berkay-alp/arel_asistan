@@ -9,7 +9,7 @@ siteden kendisi toplayan ve **düzenli aralıklarla kendini güncelleyen** bir R
 > Bu asistan resmi belgelere dayanarak bilgi verir ancak resmi bir onay niteliği taşımaz. Kesin bilgi için
 > Öğrenci İşleri Ofisi'ne başvurunuz.
 
-**Güncel sürüm: v5.** Her geliştirme ayrı bir sürüm olarak etiketlenir; sürüm sürüm neler eklendiği
+**Güncel sürüm: v6.** Her geliştirme ayrı bir sürüm olarak etiketlenir; sürüm sürüm neler eklendiği
 [SURUMLER.md](SURUMLER.md)'de, eski sürümleri açma yolu [Sürümler](#sürümler) bölümündedir.
 
 ---
@@ -81,6 +81,10 @@ cevaplar. Belgelerde cevap yoksa tahmin yürütmez; "bilgi bulamadım" der ve il
   türüne göre gezilir ve madde madde okunur (bölünmüş maddeler birleştirilir, içindekiler, maddeye doğrudan bağlantı).
   Tüm belgelerde ve tek belge içinde Türkçe karakterden bağımsız arama, vurgulama; cevaptaki kaynaktan "Kütüphanede
   tamamını oku", kütüphanedeki maddeden "Asistana sor".
+- **Değişiklik özetleri:** bir belge güncellenince eski ve yeni metin madde madde karşılaştırılır (eklenen, kaldırılan,
+  değişen maddeler; değişen cümlenin önceki ve yeni hâli) ve yapay zekâ bunu öğrencilerin anlayacağı dile çevirir
+  ("Madde 25: teorik derslerde devam şartı %70'ten %60'a indirildi"). Açılış ekranında "Yönetmeliklerdeki son
+  değişiklikler", kütüphanede değişen maddede rozet ve önceki hâli.
 - **Doğal sohbet:** selamlaşma, teşekkür, "sen kimsin" gibi mesajlara anında kısa cevap; hava durumu, döviz gibi konu dışı
   isteklere kibar kapsam hatırlatması; "kısa cevap ver", "özetle", "madde madde", "detaylı anlat" gibi biçim
   talimatlarına uyum ("daha kısa anlat" önceki cevabı kısaltır); konu değişince önceki konuya bağlanmama; İngilizce
@@ -97,6 +101,7 @@ Her önemli geliştirme ayrı bir sürüm olarak git etiketiyle (`v1`, `v2`, …
 
 | Sürüm | Öne çıkanlar |
 |---|---|
+| v6 | Değişiklik özetleri: madde bazlı fark, yapay zekâyla sade dilli özet, açılış ekranı ve kütüphanede gösterim |
 | v5 | Yönetmelik kütüphanesi: belgeleri madde madde okuma, metin içinde arama, sohbetle iki yönlü bağlantı |
 | v4 | Not ortalaması ve devamsızlık hesaplayıcıları (kurallar yönetmelikten okunur), sürüm notları |
 | v3 | Arel logosu, numaralı kaynakça, program seçimi, takip soruları, ses, sohbet geçmişi, yaklaşan tarihler, yönetim istatistikleri |
@@ -308,7 +313,7 @@ taramaya kalmıştır (bkz. [Nazik tarama](#nazik-tarama-etik-ve-kişisel-veri))
 | Uç nokta | Açıklama |
 |---|---|
 | `POST /api/chat` | `{"soru": "...", "oturum_id": "...", "program": "onlisans_lisans"}` → Server-Sent Events: `session`, `meta`, `sources`, `token`…, `suggestions`, `done`. `"stream": false` ile tek JSON (`oneriler` alanıyla). `program`: `onlisans_lisans` · `lisansustu` · `hazirlik` · `tip` (isteğe bağlı). |
-| `GET /api/home` | Açılış ekranı: son duyurular ve akademik takvimden yaklaşan tarihler (`?program=...` ile programın takvimi) |
+| `GET /api/home` | Açılış ekranı: son duyurular, akademik takvimden yaklaşan tarihler (`?program=...` ile programın takvimi) ve yönetmeliklerdeki son değişikliklerin özetleri |
 | `GET /api/library` | Kütüphanedeki belgeler (tür, program etiketi, madde sayısı) ve cevaplarda en çok kaynak gösterilenler |
 | `GET /api/library/search` | Belgelerin metninde arama (`?q=kayıt dondurma`): madde başlığında geçenler önce, madde ve alıntıyla |
 | `GET /api/library/{id}` | Belgenin maddeleri (bölünmüş maddeler birleşik), takvimlerde etkinlik tablosu, değişiklik geçmişi |
@@ -316,11 +321,11 @@ taramaya kalmıştır (bkz. [Nazik tarama](#nazik-tarama-etik-ve-kişisel-veri))
 | `GET /api/sources` | İndeksteki belgeler (`?type=yonerge&status=aktif&tier=1&q=...`) |
 | `GET /api/sources/{id}` | Belge ayrıntısı + chunk'ları + değişiklik geçmişi |
 | `GET /api/stats` | Belge/chunk sayıları, son tarama, son 24 saatteki değişiklikler, zamanlayıcı, servis durumu |
-| `GET /api/changes` | `change_log` kayıtları |
+| `GET /api/changes` | `change_log` kayıtları (güncellemelerde değişiklik özetiyle) |
 | `POST /api/feedback` | `{"message_id", "rating": 1 \| -1, "yorum"}` |
 | `POST /api/admin/crawl` | Elle tarama: `{"katman": "1" \| "2" \| "3" \| "4" \| "all", "force": false}` (Bearer ADMIN_TOKEN) |
 | `GET /api/admin/crawl/status` | Çalışan taramanın ilerlemesi + son çalıştırmalar |
-| `POST /api/admin/simulate-change` | Bir belgede içerik değişikliği simüle eder (artımlı güncelleme demosu) |
+| `POST /api/admin/simulate-change` | Bir belgede içerik değişikliği simüle eder: `{"document_id", "action": "apply" \| "revert", "metin"}`; `metin` boşsa test paragrafı, `"eski => yeni"` ise ifade değişikliği, diğer metinler (ör. yeni madde) ekleme |
 | `GET /api/admin/feedback` | Geri bildirimler |
 | `GET /api/admin/insights` | Kullanım istatistikleri (`?days=14`): günlük soru sayıları, konular, memnuniyet, ortanca süre |
 | `GET /api/admin/unanswered` | Belgelerde bulunamayan sorular (gruplanmış) ve 👎 alan cevaplar (`?days=30`) |
@@ -355,8 +360,8 @@ Komut satırı araçları (`backend/` içinde `python -m app.cli ...`): `crawl`,
 5. **Sistem kendini güncelliyor ve izleniyor:** Yönetim paneli → "Kullanım" sekmesinde günlük soru grafiği ve konular,
    "Cevaplanamayanlar"da belgelerde bulunamayan sorular → zamanlayıcı ve "Tarama geçmişi"ndeki zamanlayıcı çalıştırmaları →
    "Belgeler" sekmesinde mevzuat.gov.tr'deki bir yönetmelik (ör. Dil Uygulama ve Araştırma Merkezi Yönetmeliği) için
-   **Değiştir** → "Değişiklik geçmişi"nde yalnızca o belge için tek bir "Güncellendi" kaydı → **Geri al**. Jüriye
-   "Telefondan erişim" kartındaki QR kodunu okutup kendi telefonlarından denetebilirsiniz.
+   **Değiştir** (metni boş bırakın) → "Değişiklik geçmişi"nde yalnızca o belge için tek bir "Güncellendi" kaydı →
+   **Geri al**. Jüriye "Telefondan erişim" kartındaki QR kodunu okutup kendi telefonlarından denetebilirsiniz.
 6. **Hesaplayıcılar:** Araçlar → Not ortalaması → dört derse AKTS ve harf notu girin → dönem ortalaması anında
    hesaplanır; önceki genel ortalama ve AKTS girilince yeni genel ortalama, hedef yazılınca bu dönem gereken ortalama.
    "Harf notları ve katsayılar" altındaki **Madde 28** rozeti katsayıların yönetmelikteki hâlini açar; program
@@ -365,6 +370,10 @@ Komut satırı araçları (`backend/` içinde `python -m app.cli ...`): `crawl`,
 7. **Kütüphane:** Kütüphane → "kayıt dondurma" → ilk sonuç Önlisans ve Lisans Yönetmeliği Madde 43 → tıklayınca belge o
    maddede açılır, ifade vurgulanır (sayaç ve ↑/↓ ile eşleşmeler arasında gezinme) → "Asistana sor" → soru yeni bir
    sohbette cevaplanır. Ters yön: bir cevabın kaynağını açıp "Kütüphanede tamamını oku".
+8. **Değişiklik özetleri:** Yönetim → Belgeler → "Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği" → **Değiştir** →
+   `en az %70 => en az %60` → ~1 dakika içinde (yeniden indeksleme + özet) açılış ekranındaki "Yönetmeliklerdeki son
+   değişiklikler" kartında "Madde 25: teorik derslere devam zorunluluğu %70'ten %60'a düşürüldü" → "Belgede gör" →
+   Madde 25'te "Değişti" rozeti ve "Önceki hâli". Gösterimden sonra **Geri al** (yoksa asistan %60 der).
 
 > Canlı demodan önce: modelleri ısıtmak için bir soru sorun. Ücretsiz Gemini anahtarında her modelin günlük istek kotası
 > düşüktür (ör. gemini-3.5-flash için günde 20); kota dolarsa sistem otomatik olarak yedek modellere geçer, yine de sunum
@@ -404,8 +413,17 @@ Güvenlik önlemleri: aynı anda iki tarama çalışamaz (`asyncio.Lock` + dosya
 belgelerinin %30'undan fazlası "kaldırılacak" görünüyorsa kaldırma yapılmaz; site güvenlik duvarı (WAF) doğrulama sayfası
 dönerse içerik indekslenmez ve o alan adına o turda başka istek gönderilmez.
 
-**Demo:** Yönetim panelindeki belge tablosunda bir belge için "Değiştir" butonu, belgenin metnine yapay bir paragraf ekleyip
-yalnızca o belgeyi yeniden tarar; zaman çizelgesinde tek bir "güncellendi" kaydı belirir. "Geri al" eski haline döndürür.
+**Değişiklik özetleri** (`backend/app/changes.py`): Kütüphanedeki türlerden (yönetmelik, yönerge, prosedür, ilke, el
+kitabı, takvim) bir belge güncellenince, eski parçalar silinmeden önce okunur ve yenileriyle **madde madde** karşılaştırılır:
+eklenen ve kaldırılan maddeler, değişen maddelerde `difflib` ile yalnızca değişen cümle/fıkranın önceki ve yeni hâli
+(madde yapısı olmayan belgelerde satır düzeyinde). Fark `change_summaries` tablosuna kural tabanlı kısa bir özetle
+("Madde 25 değişti; Madde 54 eklendi") yazılır; tarama bitince LLM bunu sade bir özete çevirir. Ücretsiz kota için tarama
+başına en fazla 5 belge özetlenir, başarısız olursa üç kez yeniden denenir, sonunda kural tabanlı özet kalır.
+
+**Demo:** Yönetim panelindeki belge tablosunda "Değiştir" yalnızca o belgeyi yeniden tarar; zaman çizelgesinde tek bir
+"güncellendi" kaydı ve özeti belirir. Metin boş bırakılırsa belgeye test paragrafı eklenir, `eski => yeni` yazılırsa bir
+ifade değiştirilir, `MADDE 54 – (1) ...` gibi bir metin eklerden önceye yeni madde olarak yazılır. "Geri al" eski
+hâline döndürür. Simülasyonla yapılan değişiklikler arayüzde "Test değişikliği" olarak işaretlenir.
 
 ### Arama ve cevap üretimi
 
@@ -516,10 +534,11 @@ Kapsam: mevzuat parçalayıcı (madde/başlık/bölüm/fıkra bölme/ekler), URL
 kişisel veri filtresi, artımlı güncelleme (aynı içerik → işlem yok, değişen içerik → yalnızca o belge, kaldırılan belge,
 404, WAF engeli, simülasyon, kilit), nazik fetcher (mola, koşullu GET, WAF devre kesici, erişilemeyen robots.txt),
 zamanlayıcı (tetiklenme, çakışma, saat dilimi, kaçırılan taramalar), hibrit arama, API uç noktaları (SSE, kaynaklar, geri
-bildirim, yönetim, hız sınırı, arayüz sunumu), sohbet algılama, biçim talimatları, konu değişimi, program kapsamı, İngilizce,
+bildirim, yönetim, hız sınırı, arayüz sunumu, arka plan taramasını başlatan yönetim uçları), sohbet algılama, biçim talimatları, konu değişimi, program kapsamı, İngilizce,
 Gemini model zinciri (kota/yoğunluk), takip sorusu önerileri, cevap önbelleği, akademik takvim ayrıştırma, kullanım
 istatistikleri, hesaplayıcı kurallarının yönetmelikten ayrıştırılması (üç farklı tablo biçimi), kütüphane (madde
-birleştirme, Türkçe karakterden bağımsız ve sıralı arama, uç noktalar) ve sürüm tutarlılığı. Toplam 165 test.
+birleştirme, Türkçe karakterden bağımsız ve sıralı arama, uç noktalar), değişiklik özetleri (madde bazlı fark, LLM
+özeti ve yeniden deneme, simülasyonun uçtan uca çalışması), QR kodu ve sürüm tutarlılığı. Toplam 175 test.
 
 ## Proje yapısı
 
@@ -527,7 +546,7 @@ birleştirme, Türkçe karakterden bağımsız ve sıralı arama, uç noktalar) 
 arel-asistan/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py, config.py, services.py, cli.py, analytics.py, library.py, lan.py
+│   │   ├── main.py, config.py, services.py, cli.py, analytics.py, library.py, changes.py, lan.py
 │   │   ├── api/          chat.py, sources.py, home.py, tools.py, library.py, admin.py, feedback.py, deps.py, schemas.py
 │   │   ├── crawler/      discovery.py, fetcher.py, robots.py, wordpress.py, mevzuat.py, pipeline.py
 │   │   ├── processing/   html_extract.py, pdf_extract.py, ocr.py, legal_chunker.py, cleaner.py, privacy.py,
