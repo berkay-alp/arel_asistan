@@ -99,6 +99,58 @@ export interface ToolRules {
   average: { source: Source | null } | null
 }
 
+/** Yönetmelik kütüphanesi */
+export interface LibraryItem {
+  id: number
+  title: string
+  short_title: string
+  url: string
+  source_type: SourceType
+  source_type_label: string
+  program: string | null
+  articles: number
+  chunks: number
+  last_changed_at: string | null
+  last_crawled_at: string | null
+}
+
+export interface LibraryList {
+  items: LibraryItem[]
+  featured: number[]
+  types: Record<string, string>
+}
+
+export interface LibraryHit {
+  key: string
+  number: string | null
+  title: string
+  snippet: string
+}
+
+export interface LibrarySearchResult extends LibraryItem {
+  matches: number
+  best: number
+  hits: LibraryHit[]
+  title_match: boolean
+}
+
+export interface LibrarySection {
+  key: string
+  kind: 'madde' | 'giris' | 'ek' | 'metin'
+  number: string | null
+  title: string
+  part: string | null
+  text: string
+  chunk_ids: string[]
+}
+
+export interface LibraryDocument extends LibraryItem {
+  published_at: string | null
+  sections: LibrarySection[]
+  events: CalendarEvent[]
+  changes: { change_type: string; detail: string | null; created_at: string | null }[]
+}
+
 export interface UsageDay {
   date: string
   questions: number

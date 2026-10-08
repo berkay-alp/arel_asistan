@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, BookOpenCheck, Calculator, CalendarCheck, CalendarClock, ExternalLink, Megaphone } from 'lucide-react'
+import { ArrowUpRight, BookOpenCheck, Calculator, CalendarCheck, CalendarClock, ExternalLink, Library, Megaphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { api } from '../../api/client'
@@ -98,6 +98,7 @@ export function HomeScreen({ program, onProgramChange, onAsk }: Props) {
 
       <div className="mt-3 flex flex-wrap justify-center gap-2">
         {[
+          { to: '/kutuphane', label: 'Yönetmelikleri incele', icon: Library },
           { to: '/araclar', label: 'Not ortalamamı hesapla', icon: Calculator },
           { to: '/araclar?arac=devamsizlik', label: 'Devamsızlık hakkımı hesapla', icon: CalendarCheck },
         ].map(({ to, label, icon: Icon }) => (

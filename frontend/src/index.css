@@ -29,9 +29,13 @@
 }
 
 html,
-body,
-#root {
+body {
   height: 100%;
+}
+
+/* min-height: uzun sayfalarda (kütüphane, yönetim) yapışkan başlık bir ekran boyundan sonra kaybolmasın */
+#root {
+  min-height: 100%;
 }
 
 body {
@@ -130,4 +134,18 @@ body {
   --viz-grid: rgb(255 255 255 / 0.08);
   --viz-baseline: rgb(255 255 255 / 0.18);
   --viz-text-muted: #8f9bb3;
+}
+
+/* Kütüphanede bağlantıyla açılan bölümün kısa süreli vurgusu */
+.flash-target {
+  animation: flash-target 2.2s ease-out;
+}
+@keyframes flash-target {
+  0%,
+  35% {
+    box-shadow: 0 0 0 3px var(--color-gold-400);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
 }

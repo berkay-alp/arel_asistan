@@ -97,12 +97,13 @@ export function useChat(program: Program | null) {
   )
 
   const send = useCallback(
-    async (question: string) => {
+    /** `fresh`: açık sohbete eklemek yerine yeni bir sohbet başlatır (ör. kütüphaneden "Asistana sor"). */
+    async (question: string, options: { fresh?: boolean } = {}) => {
       const text = question.trim()
       if (!text || busy) return
       let conversationId = activeId
       let sessionId = active?.sessionId ?? null
-      if (!active) {
+      if (!active || options.fresh) {
         conversationId = newId()
         sessionId = null
         const conversation: Conversation = {

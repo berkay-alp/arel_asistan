@@ -13,6 +13,9 @@ import type {
   HomeData,
   Insights,
   LanInfo,
+  LibraryDocument,
+  LibraryList,
+  LibrarySearchResult,
   Program,
   Source,
   Stats,
@@ -155,6 +158,13 @@ export const api = {
   home: (program: Program | null) => request<HomeData>(`/api/home${program ? `?program=${program}` : ''}`),
   toolRules: (program: Program | null) =>
     request<ToolRules>(`/api/tools/rules${program ? `?program=${program}` : ''}`),
+  library: () => request<LibraryList>('/api/library'),
+  librarySearch: (query: string, signal?: AbortSignal) =>
+    request<{ query: string; results: LibrarySearchResult[] }>(
+      `/api/library/search?q=${encodeURIComponent(query)}`,
+      { signal },
+    ),
+  libraryDocument: (id: number) => request<LibraryDocument>(`/api/library/${id}`),
   sources: (params: Record<string, string | number | undefined> = {}) => {
     const query = new URLSearchParams()
     Object.entries(params).forEach(([k, v]) => v !== undefined && v !== '' && query.set(k, String(v)))

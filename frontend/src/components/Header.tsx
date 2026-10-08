@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Calculator, Moon, Sun, MessageSquareText, LayoutDashboard } from 'lucide-react'
+import { Calculator, Library, Moon, Sun, MessageSquareText, LayoutDashboard } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import clsx from 'clsx'
 import { APP_VERSION } from '../version'
@@ -15,7 +15,7 @@ export function Header({ theme, onToggleTheme }: Props) {
   const [notesOpen, setNotesOpen] = useState(false)
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     clsx(
-      'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition',
+      'inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium transition sm:px-3',
       isActive
         ? 'bg-white/15 text-white'
         : 'text-arel-100 hover:bg-white/10 hover:text-white',
@@ -39,22 +39,26 @@ export function Header({ theme, onToggleTheme }: Props) {
         <button
           type="button"
           onClick={() => setNotesOpen(true)}
-          className="rounded-full border border-gold-400/50 px-2 py-0.5 text-[11px] font-bold text-gold-200 transition hover:bg-white/10"
+          className="hidden rounded-full border border-gold-400/50 px-2 py-0.5 text-[11px] font-bold text-gold-200 transition hover:bg-white/10 sm:inline-flex"
           title="Sürüm notları"
           aria-label={`Sürüm ${APP_VERSION}: sürüm notlarını aç`}
         >
           {APP_VERSION}
         </button>
         <nav className="ml-auto flex items-center gap-1">
-          <NavLink to="/" end className={linkClass}>
+          <NavLink to="/" end className={linkClass} aria-label="Sohbet">
             <MessageSquareText size={16} />
             <span className="hidden sm:inline">Sohbet</span>
+          </NavLink>
+          <NavLink to="/kutuphane" className={linkClass} aria-label="Kütüphane">
+            <Library size={16} />
+            <span className="hidden sm:inline">Kütüphane</span>
           </NavLink>
           <NavLink to="/araclar" className={linkClass} aria-label="Araçlar">
             <Calculator size={16} />
             <span className="hidden sm:inline">Araçlar</span>
           </NavLink>
-          <NavLink to="/admin" className={linkClass}>
+          <NavLink to="/admin" className={linkClass} aria-label="Yönetim">
             <LayoutDashboard size={16} />
             <span className="hidden sm:inline">Yönetim</span>
           </NavLink>

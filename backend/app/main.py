@@ -25,7 +25,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 
 from app import __version__
-from app.api import admin, chat, feedback, home, sources, tools
+from app.api import admin, chat, feedback, home, library, sources, tools
 from app.config import Settings, get_settings
 from app.crawler.discovery import ALL_GROUPS
 from app.db.models import Chunk, DocStatus, Document
@@ -169,6 +169,7 @@ def create_app(settings: Settings | None = None, container: ServiceContainer | N
     app.include_router(admin.router)
     app.include_router(home.router)
     app.include_router(tools.router)
+    app.include_router(library.router)
     if settings.serve_frontend:
         mount_frontend(app, settings.frontend_dist)
     return app

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { History, Info, RotateCcw } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
 import type { Source } from '../api/types'
 import { useChat } from '../hooks/useChat'
 import { useProgram } from '../hooks/useProgram'
@@ -18,6 +19,17 @@ export function ChatPage() {
   const [openSource, setOpenSource] = useState<Source | null>(null)
   const [historyOpen, setHistoryOpen] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const [params, setParams] = useSearchParams()
+  const pendingQuestion = useRef(params.get('soru'))
+
+  // Kütüphaneden "Asistana sor" ile gelen soru (/?soru=...) yeni bir sohbette bir kez sorulur
+  useEffect(() => {
+    const question = pendingQuestion.current
+    if (!question) return
+    pendingQuestion.current = null
+    setParams({}, { replace: true })
+    void send(question, { fresh: true })
+  }, [send, setParams])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
