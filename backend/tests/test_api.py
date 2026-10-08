@@ -1,0 +1,131 @@
+"""API uç noktası testleri (FastAPI TestClient, LLM ve reranker sahte)."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+ADMIN = {"Authorization": "Bearer test-token"}
+
+
+@pytest.fixture
+def client(container, test_settings):
+    # İndeksi sahte siteden doldur
+    asyncio.run(container.crawl_manager.run(["mevzuat"], trigger="test"))
+    app = create_app(test_settings, container, run_startup_tasks=False, enable_scheduler=False)
+    with TestClient(app) as test_client:
+        yield test_client
+
+
+def parse_sse(text: str) -> list[tuple[str, object]]:
+    events = []
+    for frame in text.replace("\r\n", "\n").split("\n\n"):
+        event, data = None, None
+        for line in frame.split("\n"):
+            if line.startswith("event:"):
+                event = line[6:].strip()
+            elif line.startswith("data:"):
+                data = json.loads(line[5:].strip())
+        if event:
+            events.append((event, data))
+    return events
+
+
+def test_health(client):
+    body = client.get("/health").json()
+    assert body["status"] == "ok" and body["documents"] == 3 and body["chunks"] > 0
+
+
+def test_chat_json_cevap_ve_kaynaklar(client):
+    response = client.post("/api/chat", json={"soru": "Bütünleme sınavına kimler girebilir?", "stream": False})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["oturum_id"] and body["message_id"]
+    assert body["kaynaklar"], "kaynak listesi boş olmamalı"
+    first = body["kaynaklar"][0]
+    for key in ("title", "article_no", "url", "quote", "source_type", "citation"):
+        assert key in first
+    assert first["article_no"] == "5"
+    assert "[" in body["cevap"] and "Madde 5" in body["cevap"]  # kaynak gösterimi
+
+
+def test_chat_sse_akisi(client):
+    with client.stream("POST", "/api/chat", json={"soru": "Yaz öğretiminde kaç ders alınabilir?"}) as response:
+        assert response.status_code == 200
+        assert response.headers["content-type"].startswith("text/event-stream")
+        text = "".join(response.iter_text())
+    events = parse_sse(text)
+    names = [e for e, _ in events]
+    assert names[0] == "session" and "meta" in names and "token" in names
+    assert names.index("sources") < names.index("done")
+    done = dict(events)["done"]
+    assert done["message_id"] > 0
+
+
+def test_belgelerde_olmayan_soru_icin_bilgi_bulunamadi(client):
+    body = client.post("/api/chat", json={"soru": "Kampüste kaç ağaç var?", "stream": False}).json()
+    assert "bilgi bulamadım" in body["cevap"]
+    assert body["kaynaklar"] == []
+
+
+def test_takip_sorusu_icin_oturum_gecmisi_kullanilir(client):
+    first = client.post("/api/chat", json={"soru": "Devamsızlık sınırı nedir?", "stream": False}).json()
+    second = client.post("/api/chat", json={"soru": "Peki yaz okulunda?", "oturum_id": first["oturum_id"],
+                                            "stream": False}).json()
+    assert second["oturum_id"] == first["oturum_id"]
+    assert "Devamsızlık" in second["meta"]["standalone_query"]  # kural tabanlı birleştirme
+
+
+def test_kaynaklar_istatistik_ve_degisiklikler(client):
+    sources = client.get("/api/sources").json()
+    assert sources["total"] == 3
+    assert {i["source_type"] for i in sources["items"]} == {"yonetmelik", "yonerge"}
+    filtered = client.get("/api/sources", params={"type": "yonerge"}).json()
+    assert filtered["total"] == 2
+    detail = client.get(f"/api/sources/{sources['items'][0]['id']}").json()
+    assert detail["chunks"]
+    stats = client.get("/api/stats").json()
+    assert stats["documents"] == 3 and stats["chunks"] > 0 and stats["last_crawl"]["status"] == "completed"
+    assert stats["changed_documents_24h"] == 3
+    changes = client.get("/api/changes").json()["items"]
+    assert len(changes) == 3 and all(c["change_type"] == "eklendi" for c in changes)
+
+
+def test_geri_bildirim_kaydedilir(client):
+    answer = client.post("/api/chat", json={"soru": "Çift anadal başvuru koşulları", "stream": False}).json()
+    response = client.post("/api/feedback", json={"message_id": answer["message_id"], "rating": -1,
+                                                  "yorum": "Ortalama şartını daha net yazabilir."})
+    assert response.status_code == 200 and response.json()["ok"]
+    listing = client.get("/api/admin/feedback", headers=ADMIN).json()
+    assert listing["summary"]["down"] == 1
+    assert listing["items"][0]["question"] == "Çift anadal başvuru koşulları"
+
+
+def test_yonetim_uclari_token_ister(client, container, monkeypatch):
+    assert client.post("/api/admin/crawl", json={"katman": "1"}).status_code == 401
+    assert client.get("/api/admin/crawl/status", headers={"Authorization": "Bearer yanlis"}).status_code == 401
+    started = []
+    monkeypatch.setattr(container.crawl_manager, "start_background",
+                        lambda groups, trigger="manual", force=False, only_urls=None: started.append(groups) or True)
+    response = client.post("/api/admin/crawl", json={"katman": "1"}, headers=ADMIN)
+    assert response.status_code == 202 and started == [["mevzuat"]]
+    assert client.post("/api/admin/crawl", json={"katman": "9"}, headers=ADMIN).status_code == 400
+    status = client.get("/api/admin/crawl/status", headers=ADMIN).json()
+    assert status["runs"] and "progress" in status
+
+
+def test_hiz_siniri(client):
+    for _ in range(20):
+        assert client.post("/api/chat", json={"soru": "Kampüste kaç ağaç var?", "stream": False}).status_code == 200
+    blocked = client.post("/api/chat", json={"soru": "Kampüste kaç ağaç var?", "stream": False})
+    assert blocked.status_code == 429 and "Retry-After" in blocked.headers
+
+
+def test_gecersiz_istek_reddedilir(client):
+    assert client.post("/api/chat", json={"soru": "   "}).status_code == 422
+    assert client.post("/api/feedback", json={"rating": 5}).status_code == 422
