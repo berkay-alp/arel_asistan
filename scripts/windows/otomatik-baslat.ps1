@@ -40,5 +40,5 @@ foreach ($name in $Shortcuts.Keys) {
     $lnk.Save()
 }
 Write-Host "Kuruldu: Windows'a her girişte AREL Asistan arka planda başlayacak." -ForegroundColor Green
-Write-Host "Masaüstüne 'AREL Asistan' ve 'AREL Asistan'ı Durdur' kısayolları eklendi."
+Write-Host "Masaüstüne 'AREL Asistan', 'AREL Asistan'ı Durdur' ve 'AREL Asistan - Telefondan Erişim' kısayolları eklendi."
 Write-Host "Kaldırmak için: .\scripts\windows\otomatik-baslat.ps1 -Kaldir"
