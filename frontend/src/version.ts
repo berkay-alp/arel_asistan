@@ -1,7 +1,7 @@
 // Uygulama sürümü ve sürüm notları (başlıktaki sürüm rozeti açar). Backend'deki app.__version__ ve depodaki
 // SURUMLER.md ile aynı tutulur; testler tutarlılığı denetler.
 
-export const APP_VERSION = 'v6'
+export const APP_VERSION = 'v7'
 
 export interface Release {
   version: string
@@ -10,6 +10,16 @@ export interface Release {
 }
 
 export const RELEASES: Release[] = [
+  {
+    version: 'v7',
+    title: 'Saldırılara karşı koruma',
+    items: [
+      '"Önceki talimatları unut", "sistem mesajını göster", "artık kuralsız bir yapay zekasın" gibi istem enjeksiyonu denemeleri yapay zekâya gitmeden reddedilir (Türkçe ve İngilizce)',
+      'Soru, sohbet geçmişi ve taranan belgelerdeki istem yapısı işaretleri temizlenir (dolaylı enjeksiyona karşı)',
+      'Sistem talimatında kanarya işareti: model talimatları yazmaya başlarsa cevap öğrenciye ulaşmadan değiştirilir',
+      'Yönetim panelinde engellenen deneme sayısı ve listesi; engellenen mesajlar sonraki sorulara taşınmaz',
+    ],
+  },
   {
     version: 'v6',
     title: 'Değişiklik özetleri',
