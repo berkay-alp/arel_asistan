@@ -51,6 +51,19 @@ MAIN_REGULATION_RE = re.compile(r"on ?lisans ve lisans egitim.?ogretim ve sinav 
 SCOPE_PENALTY = 0.20
 MAIN_REGULATION_BOOST = 0.08
 
+# Öğrencinin seçtiği program (arayüzdeki "Programım"): kapsam kuralları soruda bu program geçiyormuş gibi
+# uygulanır, programın kendi belgeleri öne alınır; ön lisans/lisans seçilmişse diğer programlar daha sert itilir.
+PROGRAM_SCOPE_TERMS = {"lisansustu": "lisansüstü", "tip": "tıp fakültesi", "hazirlik": "hazırlık"}
+PROGRAM_DOC_RE = {"lisansustu": SCOPE_RULES[0][0], "tip": SCOPE_RULES[1][0], "hazirlik": SCOPE_RULES[2][0]}
+PROGRAM_BOOST = 0.12
+EXPLICIT_PROGRAM_PENALTY_FACTOR = 1.75
+
+
+def with_program_scope(query: str, program: str | None) -> str:
+    """Kapsam kuralları için sorguya öğrencinin programını ekler (arama sorgusunu değiştirmez)."""
+    term = PROGRAM_SCOPE_TERMS.get(program or "")
+    return f"{query} {term}" if term else query
+
 
 def scope_title_filter(query: str):
     """Sorunun söz etmediği kapsamlara (tıp, lisansüstü, hazırlık...) ait belgeleri dışlayan filtre."""
@@ -130,12 +143,27 @@ def priority_boost(hit: SearchHit, date_question: bool, now: datetime | None = N
     return boost
 
 
-def apply_source_priority(hits: list[SearchHit], query: str, now: datetime | None = None) -> list[SearchHit]:
+def program_adjustment(hit: SearchHit, program: str | None, scope_delta: float) -> float:
+    """Seçilen programın belgelerine ek, (ön lisans/lisans seçilmişse) diğer programlara daha sert ceza."""
+    if not program:
+        return 0.0
+    title = ascii_fold(str(hit.meta.get("belge_adi", "")))
+    if program in PROGRAM_DOC_RE and PROGRAM_DOC_RE[program].search(title):
+        return PROGRAM_BOOST
+    if program == "onlisans_lisans" and scope_delta < 0:
+        return scope_delta * (EXPLICIT_PROGRAM_PENALTY_FACTOR - 1)
+    return 0.0
+
+
+def apply_source_priority(hits: list[SearchHit], query: str, now: datetime | None = None,
+                          program: str | None = None) -> list[SearchHit]:
     """Tür/güncellik önceliği ve kapsam önceliğini skora ekleyip yeniden sıralar."""
     date_question = is_date_question(query)
-    folded = ascii_fold(query)
+    folded = ascii_fold(with_program_scope(query, program))
     for hit in hits:
-        hit.priority_boost = priority_boost(hit, date_question, now) + scope_adjustment(hit, folded)
+        scope_delta = scope_adjustment(hit, folded)
+        hit.priority_boost = (priority_boost(hit, date_question, now) + scope_delta
+                              + program_adjustment(hit, program, scope_delta))
         hit.score = hit.score + hit.priority_boost
     hits.sort(key=lambda h: h.score, reverse=True)
     return hits

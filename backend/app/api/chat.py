@@ -5,6 +5,7 @@ Olay sırası:
     meta     {"standalone_query", "search_query", "top_score", "answerable", ...}
     token    {"text": "..."}            (cevap parça parça)
     sources  [ {belge adı, madde/sayfa, url, alıntı, tarih, ...}, ... ]
+    suggestions ["takip sorusu", ...]  (varsa)
     done     {"message_id", "provider", "latency_ms", ...}
     error    {"detail": "..."}          (hata durumunda)
 
@@ -71,11 +72,12 @@ async def chat(req: ChatRequest, container: ServiceContainer = Depends(get_conta
     save_message(session_id, "user", req.soru)
 
     if not req.stream:
-        result = await pipeline.answer(req.soru, history)
+        result = await pipeline.answer(req.soru, history, program=req.program)
         message_id = save_answer(session_id, result["answer"], result["sources"], result["meta"], result["done"])
         return {"oturum_id": session_id, "message_id": message_id, "cevap": result["answer"],
                 "kaynaklar": result["sources"], "meta": result["meta"],
-                "provider": result["done"].get("provider"), "latency_ms": result["done"].get("latency_ms")}
+                "provider": result["done"].get("provider"), "latency_ms": result["done"].get("latency_ms"),
+                "oneriler": result.get("suggestions", [])}
 
     async def event_generator():
         yield _sse("session", {"oturum_id": session_id})
@@ -84,7 +86,7 @@ async def chat(req: ChatRequest, container: ServiceContainer = Depends(get_conta
         meta: dict = {}
         done: dict = {}
         try:
-            async for event in pipeline.answer_stream(req.soru, history):
+            async for event in pipeline.answer_stream(req.soru, history, program=req.program):
                 kind, data = event["event"], event["data"]
                 if kind == "token":
                     answer.append(data["text"])

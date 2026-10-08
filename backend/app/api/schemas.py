@@ -11,6 +11,8 @@ class ChatRequest(BaseModel):
     soru: str = Field(..., min_length=1, max_length=1000, description="Öğrencinin sorusu")
     oturum_id: str | None = Field(default=None, max_length=64, description="Sohbet oturumu kimliği")
     stream: bool = Field(default=True, description="False ise cevap tek JSON olarak döner")
+    program: Literal["onlisans_lisans", "lisansustu", "hazirlik", "tip"] | None = Field(
+        default=None, description="Öğrencinin programı: cevaplar bu programın kurallarına odaklanır")
 
     @field_validator("soru")
     @classmethod

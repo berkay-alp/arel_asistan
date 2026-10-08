@@ -90,7 +90,27 @@ def test_ayni_soru_onbellekten_cevaplanir(client, container):
     assert len(container.get_llm().calls) == calls  # ikinci kez LLM'e gidilmedi
     container.get_bm25().add([("yeni:0:abc", "yeni içerik", {"document_id": 999})])  # indeks değişti
     client.post("/api/chat", json=question)
-    assert len(container.get_llm().calls) == calls + 1  # önbellek geçersizleşti
+    assert len(container.get_llm().calls) > calls  # önbellek geçersizleşti, LLM yeniden çağrıldı
+
+
+def _answer_calls(container):
+    """Sahte LLM'e yapılan çağrılardan cevap üretimi olanlar (bağlam içerenler)."""
+    return [c for c in container.get_llm().calls if "<baglam>" in c[-1].content]
+
+
+def test_konu_degisince_onceki_konu_cevaba_tasinmaz(client, container):
+    first = client.post("/api/chat", json={"soru": "Devamsızlık sınırı nedir?", "stream": False}).json()
+    second = client.post("/api/chat", json={"soru": "Yaz öğretiminde kaç ders alınabilir?",
+                                            "oturum_id": first["oturum_id"], "stream": False}).json()
+    assert second["meta"]["standalone_query"] == "Yaz öğretiminde kaç ders alınabilir?"
+    messages = _answer_calls(container)[-1]
+    assert [m.role for m in messages] == ["system", "user"]  # bağımsız soruda geçmiş verilmez
+
+
+def test_takip_sorusu_onerileri_akista_gelir(client):
+    with client.stream("POST", "/api/chat", json={"soru": "Yaz öğretiminde kaç ders alınabilir?"}) as response:
+        body = "".join(response.iter_text())
+    assert "event: suggestions" in body and "devamsızlıktan sayılır mı?" in body
 
 
 def test_takip_sorusu_icin_oturum_gecmisi_kullanilir(client):

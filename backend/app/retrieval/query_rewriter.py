@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass
 
 from app.llm.base import ChatMessage, LLMProvider
-from app.llm.prompts import CONDENSE_PROMPT, EXPAND_PROMPT, format_history
+from app.llm.prompts import CONDENSE_PROMPT, EXPAND_PROMPT, TRANSLATE_PROMPT, format_history
 from app.utils.text import ascii_fold, clean_text, collapse_ws
 
 logger = logging.getLogger(__name__)
@@ -64,6 +64,12 @@ class RewriteResult:
     # LLM genişletmesi varsa reranker iki sorgunun skor ortalamasını kullanır: argo/kısa sorularda genişletme
     # yardımcı olur, genişletme konudan saparsa asıl soru dengeler.
     alt_rerank_query: str | None = None
+
+    @property
+    def is_followup(self) -> bool:
+        """Soru önceki konuşmaya bağlanarak yeniden yazıldı mı? (Cevap modeline geçmiş yalnızca o zaman verilir.)"""
+        return self.method in ("llm_condense", "heuristic_followup") and \
+            self.standalone.strip().lower() != self.original.strip().lower()
 
     def __post_init__(self) -> None:
         if not self.semantic_query:
@@ -119,9 +125,21 @@ def expand_abbreviations(text: str) -> str:
     return collapse_ws(expanded)
 
 
+# Önceki konuya atıf yapan ifadeler (sorunun herhangi bir yerinde)
+ANAPHORA_RE = re.compile(
+    r"\b(?:bunun|bunu|bunda|bundan|buna|bunlar\w*|onun|onu|onda|ondan|ona|onlar\w*|bu\s+durumda|o\s+durumda|"
+    r"ayni\s+sey\w*|sunun|orada|oradan|o\s+zaman|boyle\s+bir|oyle\s+bir|(?:bu|o|ayni)\s+(?:ders|sinav|kural|madde|"
+    r"belge|yonetmelik|program|basvuru|sure)\w*)\b")
+
+
 def looks_like_followup(question: str) -> bool:
-    words = question.split()
-    return bool(FOLLOWUP_CUES.match(question.strip())) or len(words) <= 3
+    """Önceki konuya bağlı bir takip sorusu mu? ("peki yaz okulunda?", "bunun için ne gerekiyor?", çok kısa sorular)
+
+    Kendi konusu olan bağımsız sorular (ör. devamsızlıktan sonra "Yaz okulunda kaç ders alabilirim?")
+    önceki konuyla birleştirilmez.
+    """
+    folded = ascii_fold(question).strip()
+    return bool(FOLLOWUP_CUES.match(question.strip())) or bool(ANAPHORA_RE.search(folded)) or len(question.split()) <= 3
 
 
 def needs_expansion(question: str) -> bool:
@@ -156,12 +174,13 @@ class QueryRewriter:
         ok, _ = self.llm.available()
         return ok
 
-    async def rewrite(self, question: str, history: list[ChatMessage] | None = None) -> RewriteResult:
+    async def rewrite(self, question: str, history: list[ChatMessage] | None = None,
+                      language: str = "tr") -> RewriteResult:
         question = clean_text(question)
         history = history or []
         standalone, method = question, "none"
 
-        if history:
+        if history and looks_like_followup(question):
             if self._llm_ready():
                 try:
                     prompt = CONDENSE_PROMPT.format(history=format_history(history[-5:]), question=question)
@@ -169,11 +188,21 @@ class QueryRewriter:
                     standalone, method = _clean_llm_line(raw, question), "llm_condense"
                 except Exception as exc:
                     logger.warning("takip sorusu yeniden yazılamadı", extra={"error": str(exc)[:200]})
-            if method == "none" and looks_like_followup(question):
+            if method == "none" and FOLLOWUP_CUES.match(question.strip()):
                 previous = next((m.content for m in reversed(history) if m.role == "user"), "")
                 if previous:
                     standalone, method = f"{previous} — {question}", "heuristic_followup"
-        elif needs_expansion(question) and self._llm_ready():
+
+        if language == "en" and self._llm_ready():
+            # İngilizce soru: belgeler Türkçe olduğundan arama resmi Türkçe terimlerle yapılır
+            try:
+                raw = await self.llm.agenerate([ChatMessage("user", TRANSLATE_PROMPT.format(question=standalone))])
+                translated = _clean_llm_line(raw, standalone)
+                if translated != standalone:
+                    standalone, method = translated, "llm_translate"
+            except Exception as exc:
+                logger.warning("soru Türkçeye çevrilemedi", extra={"error": str(exc)[:200]})
+        elif method == "none" and needs_expansion(question) and self._llm_ready():
             try:
                 raw = await self.llm.agenerate([ChatMessage("user", EXPAND_PROMPT.format(question=question))])
                 expanded = _clean_llm_line(raw, question)

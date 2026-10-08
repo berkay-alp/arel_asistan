@@ -30,5 +30,22 @@ def test_gercek_sorular_sohbet_sayilmaz(message):
     assert detect_smalltalk(message) is None
 
 
+@pytest.mark.parametrize("message, intent", [
+    ("hello", "selam"), ("Hi there!", "selam"), ("thank you very much", "tesekkur"), ("who are you?", "kimlik"),
+    ("how are you", "nasilsin"), ("bye", "veda"), ("what is the weather today", "konu_disi"),
+])
+def test_ingilizce_sohbet_ingilizce_cevaplanir(message, intent):
+    result = detect_smalltalk(message)
+    assert result is not None and result.intent == intent and result.language == "en"
+
+
+def test_ingilizce_gercek_soru_sohbet_sayilmaz():
+    assert detect_smalltalk("How many absences are allowed?") is None
+
+
+def test_selamlasmada_ornek_sorular_onerilir():
+    assert detect_smalltalk("Merhaba").suggestions and not detect_smalltalk("teşekkürler").suggestions
+
+
 def test_gunaydin_selamina_uygun_karsilik():
     assert detect_smalltalk("günaydın").answer.startswith("Günaydın!")

@@ -30,13 +30,22 @@ from app.db.models import SOURCE_TYPE_LABELS
 from app.indexing.types import SearchHit
 from app.llm.base import ChatMessage, LLMError, LLMProvider
 from app.llm.extractive import ExtractiveProvider
-from app.llm.prompts import NOT_FOUND_MESSAGE, _body_without_header, build_answer_messages, citation_label, short_title
+from app.llm.prompts import (
+    NOT_FOUND_MESSAGE,
+    NOT_FOUND_MESSAGE_EN,
+    _body_without_header,
+    build_answer_messages,
+    citation_label,
+    short_title,
+)
 from app.retrieval.hybrid_search import (
     HybridSearcher,
     apply_source_priority,
     is_date_question,
     scope_title_filter,
+    with_program_scope,
 )
+from app.retrieval.intent import analyze_request
 from app.retrieval.query_rewriter import QueryRewriter, RewriteResult, expand_abbreviations
 from app.retrieval.reranker import Reranker
 from app.retrieval.smalltalk import detect_smalltalk
@@ -45,6 +54,62 @@ from app.utils.text import ascii_fold, truncate
 logger = logging.getLogger(__name__)
 
 RETRIEVAL_MODES = ("vector", "bm25", "hybrid", "hybrid_rerank")
+SUGGESTION_MARKER_RE = re.compile(r"<<\s*(?:ÖNER[İI]LER|ONERILER)\s*>>", re.IGNORECASE)
+_HELD_TAIL = " \t\n*_`-"
+
+
+class SuggestionSplitter:
+    """Akan cevap metnini sondaki "<<ONERILER>> soru | soru" bölümünden ayırır.
+
+    Öneriler ayrı bir LLM çağrısı yerine cevapla aynı çağrıda üretilir (ücretsiz kotada çağrı sayısı yarıya iner,
+    ek bekleme olmaz). İşaretin parçalar arasında bölünmesine karşı olası işaret başlangıcı ve satır sonundaki
+    boşluk/biçim karakterleri bir sonraki parçaya kadar bekletilir.
+    """
+
+    def __init__(self) -> None:
+        self.buffer = ""
+        self.tail: str | None = None
+
+    def feed(self, text: str) -> str:
+        if self.tail is not None:
+            self.tail += text
+            return ""
+        self.buffer += text
+        match = SUGGESTION_MARKER_RE.search(self.buffer)
+        if match:
+            out = self.buffer[:match.start()].rstrip(_HELD_TAIL)
+            self.tail, self.buffer = self.buffer[match.end():], ""
+            return out
+        hold = len(self.buffer)
+        lt = self.buffer.find("<", max(0, hold - 24))  # olası işaretin ("<<...") ilk karakteri
+        if lt != -1:
+            hold = lt
+        out = self.buffer[:hold].rstrip(_HELD_TAIL)
+        self.buffer = self.buffer[len(out):]
+        return out
+
+    def finish(self) -> tuple[str, list[str]]:
+        """(henüz gönderilmemiş cevap metni, öneriler)."""
+        rest = "" if self.tail is not None else self.buffer
+        return rest, parse_suggestions(self.tail or "")
+
+
+def parse_suggestions(raw: str, limit: int = 3) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for part in re.split(r"\s*\|\s*|\n+", raw):
+        part = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", part).strip().strip('"“”*_ ')
+        if not (6 <= len(part) <= 90):
+            continue
+        if not part.endswith("?"):
+            part += "?"
+        key = ascii_fold(part)
+        if key not in seen:
+            seen.add(key)
+            out.append(part)
+        if len(out) == limit:
+            break
+    return out
 
 
 @dataclass
@@ -106,13 +171,13 @@ class RAGPipeline:
     # ------------------------------------------------------------------ arama
     async def retrieve(self, question: str, history: list[ChatMessage] | None = None, *,
                        mode: str = "hybrid_rerank", top_k: int | None = None,
-                       rewrite: bool = True) -> RetrievalResult:
+                       rewrite: bool = True, program: str | None = None, language: str = "tr") -> RetrievalResult:
         s = self.settings
         top_k = top_k or s.final_top_k
         timings: dict[str, int] = {}
         t0 = time.perf_counter()
         if rewrite:
-            rewritten = await self.rewriter.rewrite(question, history)
+            rewritten = await self.rewriter.rewrite(question, history, language=language)
         else:  # LLM'siz, deterministik: yalnızca kısaltma sözlüğü
             rewritten = RewriteResult(question, question, expand_abbreviations(question), "none")
         timings["rewrite"] = int((time.perf_counter() - t0) * 1000)
@@ -130,7 +195,7 @@ class RAGPipeline:
         if date_q and mode == "hybrid_rerank":
             # Tarih sorusu: akademik takvim ve duyurulardan ek adaylar (reranker ve tarih önceliği karar verir)
             seen = {h.chunk_id for h in candidates}
-            title_filter = scope_title_filter(rewritten.rerank_query)
+            title_filter = scope_title_filter(with_program_scope(rewritten.rerank_query, program))
             channels = ((("akademik_takvim",), 4), (("duyuru",), 2)) if on_cpu else \
                 ((("akademik_takvim",), 8), (("duyuru",), 3))
             for types, n in channels:
@@ -150,7 +215,13 @@ class RAGPipeline:
             hits = await asyncio.to_thread(self.reranker.rerank, rewritten.rerank_query, hits, None, extra)
             timings["rerank"] = int((time.perf_counter() - t2) * 1000)
         if mode == "hybrid_rerank":
-            hits = apply_source_priority(hits, rewritten.rerank_query)
+            hits = apply_source_priority(hits, rewritten.rerank_query, program=program)
+            if program:
+                # Program seçildiyse soruda geçmeyen diğer programların belgeleri cevaba hiç girmez
+                allowed = scope_title_filter(with_program_scope(rewritten.rerank_query, program))
+                in_scope = [h for h in hits if allowed(str(h.meta.get("belge_adi", "")))]
+                if len(in_scope) >= 2:
+                    hits = in_scope
         return RetrievalResult(rewrite=rewritten, hits=hits[:top_k], candidates=candidates,
                                date_question=date_q, timings_ms=timings)
 
@@ -163,22 +234,26 @@ class RAGPipeline:
         return top.rerank_score >= self.settings.no_answer_threshold
 
     # ------------------------------------------------------------------ cevap (akış)
-    async def answer_stream(self, question: str, history: list[ChatMessage] | None = None) -> AsyncIterator[dict]:
-        """Olay akışı üretir: meta → token* → sources → done."""
+    async def answer_stream(self, question: str, history: list[ChatMessage] | None = None, *,
+                            program: str | None = None) -> AsyncIterator[dict]:
+        """Olay akışı üretir: meta → token* → sources → suggestions → done."""
         started = time.perf_counter()
         smalltalk = detect_smalltalk(question)
         if smalltalk is not None:  # selamlaşma, teşekkür, konu dışı istek: belge aramadan anında cevap
             yield {"event": "meta", "data": {"standalone_query": question, "search_query": "", "semantic_query": "",
                                              "rewrite_method": "sohbet", "date_question": False, "top_score": None,
-                                             "answerable": True, "intent": smalltalk.intent, "timings_ms": {}}}
+                                             "answerable": True, "intent": smalltalk.intent,
+                                             "language": smalltalk.language, "timings_ms": {}}}
             yield {"event": "token", "data": {"text": smalltalk.answer}}
             yield {"event": "sources", "data": []}
+            if smalltalk.suggestions:
+                yield {"event": "suggestions", "data": smalltalk.suggestions}
             yield {"event": "done", "data": {"provider": "sohbet", "answer": smalltalk.answer,
                                              "latency_ms": int((time.perf_counter() - started) * 1000),
                                              "top_score": None, "intent": smalltalk.intent}}
             return
 
-        cache_key = self._cache_key(question) if not history else None
+        cache_key = self._cache_key(question, program) if not history else None
         cached = self._cache_get(cache_key)
         if cached is not None:
             for event in cached:
@@ -188,7 +263,7 @@ class RAGPipeline:
                 yield {"event": event["event"], "data": data}
             return
         recorded: list[dict] = []
-        async for event in self._answer_events(question, history, started):
+        async for event in self._answer_events(question, history, started, program):
             recorded.append(event)
             yield event
         done = recorded[-1]["data"] if recorded and recorded[-1]["event"] == "done" else {}
@@ -203,10 +278,10 @@ class RAGPipeline:
     CACHE_SIZE = 256
     CACHE_TTL_S = 6 * 3600
 
-    def _cache_key(self, question: str) -> tuple:
+    def _cache_key(self, question: str, program: str | None = None) -> tuple:
         normalized = " ".join(re.sub(r"[^\w\s]", " ", ascii_fold(question)).split())
         generation = getattr(getattr(self.searcher, "bm25", None), "generation", 0)
-        return normalized, generation, self.llm.label
+        return normalized, program or "", generation, self.llm.label
 
     def _cache_get(self, key: tuple | None) -> list[dict] | None:
         if key is None or key not in self._cache:
@@ -224,9 +299,10 @@ class RAGPipeline:
         while len(self._cache) > self.CACHE_SIZE:
             self._cache.popitem(last=False)
 
-    async def _answer_events(self, question: str, history: list[ChatMessage] | None,
-                             started: float) -> AsyncIterator[dict]:
-        result = await self.retrieve(question, history)
+    async def _answer_events(self, question: str, history: list[ChatMessage] | None, started: float,
+                             program: str | None = None) -> AsyncIterator[dict]:
+        request = analyze_request(question, history)
+        result = await self.retrieve(request.question, request.history, program=program, language=request.language)
         answerable = self.is_answerable(result)
         yield {"event": "meta", "data": {
             "standalone_query": result.rewrite.standalone,
@@ -236,14 +312,19 @@ class RAGPipeline:
             "date_question": result.date_question,
             "top_score": result.top_score,
             "answerable": answerable,
+            "style": request.style,
+            "language": request.language,
+            "program": program,
+            "reused_previous": request.reuses_previous,
             "timings_ms": result.timings_ms,
         }}
 
         provider_label = self.llm.label
+        not_found = NOT_FOUND_MESSAGE_EN if request.language == "en" else NOT_FOUND_MESSAGE
         if not answerable:
-            yield {"event": "token", "data": {"text": NOT_FOUND_MESSAGE}}
+            yield {"event": "token", "data": {"text": not_found}}
             yield {"event": "sources", "data": []}
-            yield {"event": "done", "data": {"provider": "esik", "answer": NOT_FOUND_MESSAGE,
+            yield {"event": "done", "data": {"provider": "esik", "answer": not_found,
                                              "latency_ms": int((time.perf_counter() - started) * 1000),
                                              "top_score": result.top_score}}
             return
@@ -251,6 +332,7 @@ class RAGPipeline:
         sources = [source_payload(h, i) for i, h in enumerate(result.hits, start=1)]
         answer_parts: list[str] = []
         fallback_reason: str | None = None
+        suggestions: list[str] = []
         if self.llm.is_extractive:
             fallback_reason = None
         else:
@@ -258,13 +340,33 @@ class RAGPipeline:
             if not ok:
                 fallback_reason = reason
             else:
-                messages = build_answer_messages(question, result.rewrite.standalone, result.hits, history)
+                # Geçmiş yalnızca takip sorularında verilir: bağımsız yeni soruda model önceki konuya kaymaz
+                answer_history = request.history if result.rewrite.is_followup else None
+                messages = build_answer_messages(request.question, result.rewrite.standalone, result.hits,
+                                                 answer_history, style=request.style, language=request.language,
+                                                 program=program)
+                splitter = SuggestionSplitter()
                 try:
                     async for part in self.llm.astream(messages):
-                        answer_parts.append(part)
-                        yield {"event": "token", "data": {"text": part}}
+                        text = splitter.feed(part)
+                        if text:
+                            answer_parts.append(text)
+                            yield {"event": "token", "data": {"text": text}}
+                    rest, suggestions = splitter.finish()
+                    if rest.strip():
+                        answer_parts.append(rest)
+                        yield {"event": "token", "data": {"text": rest}}
+                    used_model = getattr(self.llm, "last_model", None)
+                    if used_model:  # yedek modele geçildiyse cevabı üreten gerçek model gösterilir
+                        provider_label = f"{self.llm.name}:{used_model}"
                 except LLMError as exc:
                     fallback_reason = str(exc)
+                    if answer_parts:  # akış yarıda kesildi: kesik cevabı sessizce bırakma
+                        note = ("\n\n_(The answer was interrupted by a connection problem. Please ask again.)_"
+                                if request.language == "en" else
+                                "\n\n_(Bağlantı sorunu nedeniyle cevap yarıda kesildi. Lütfen soruyu tekrar gönderin.)_")
+                        answer_parts.append(note)
+                        yield {"event": "token", "data": {"text": note}}
         if not answer_parts:
             if fallback_reason and not self.settings.llm_fallback_to_extractive:
                 text = f"Dil modeline şu anda ulaşılamıyor: {fallback_reason}"
@@ -277,22 +379,27 @@ class RAGPipeline:
             yield {"event": "token", "data": {"text": text}}
 
         yield {"event": "sources", "data": sources}
+        if suggestions and provider_label != "extractive":
+            yield {"event": "suggestions", "data": suggestions}
         yield {"event": "done", "data": {
             "provider": provider_label, "answer": "".join(answer_parts),
             "latency_ms": int((time.perf_counter() - started) * 1000),
             "top_score": result.top_score, "fallback_reason": fallback_reason,
         }}
 
-    async def answer(self, question: str, history: list[ChatMessage] | None = None) -> dict:
+    async def answer(self, question: str, history: list[ChatMessage] | None = None, *,
+                     program: str | None = None) -> dict:
         """Akışsız cevap (değerlendirme ve testler için)."""
-        answer, sources, meta, done = [], [], {}, {}
-        async for event in self.answer_stream(question, history):
+        answer, sources, meta, done, suggestions = [], [], {}, {}, []
+        async for event in self.answer_stream(question, history, program=program):
             if event["event"] == "token":
                 answer.append(event["data"]["text"])
             elif event["event"] == "sources":
                 sources = event["data"]
             elif event["event"] == "meta":
                 meta = event["data"]
+            elif event["event"] == "suggestions":
+                suggestions = event["data"]
             elif event["event"] == "done":
                 done = event["data"]
-        return {"answer": "".join(answer), "sources": sources, "meta": meta, "done": done}
+        return {"answer": "".join(answer), "sources": sources, "meta": meta, "done": done, "suggestions": suggestions}

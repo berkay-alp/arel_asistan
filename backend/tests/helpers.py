@@ -167,13 +167,19 @@ class FakeLLM(LLMProvider):
         self.calls.append(messages)
         prompt = messages[-1].content
         if prompt.rstrip().endswith("Bağımsız soru:"):
-            yield self.condensed or re.search(r"Yeni soru: (.*)", prompt).group(1)
+            yield self.condensed or re.search(r"Yeni (?:soru|mesaj): (.*)", prompt).group(1)
+            return
+        if prompt.rstrip().endswith("Turkish:"):
+            yield "Bütünleme sınavına kimler girebilir?"
             return
         if prompt.rstrip().endswith("Sorgu:"):
             yield re.search(r"Soru: (.*)", prompt).group(1)
             return
         citation = re.search(r"Kaynak gösterimi: (\[.*?\])", prompt)
-        for part in ("Yönetmeliğe göre ", "genel kural şudur ", citation.group(1) if citation else "[?]", "."):
+        parts = ["Yönetmeliğe göre ", "genel kural şudur ", citation.group(1) if citation else "[?]", "."]
+        if "<<ONERILER>>" in prompt:  # öneriler cevabın sonunda, parçalara bölünmüş işaretle
+            parts += ["\n\n<<ONER", "ILER>> Raporlu günler devamsızlıktan sayılır mı? | ", "Yaz öğretiminde devam zorunlu mu?"]
+        for part in parts:
             yield part
 
 
