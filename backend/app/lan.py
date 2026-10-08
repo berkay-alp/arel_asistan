@@ -6,6 +6,7 @@ aynı Wi-Fi'deki telefonlardan da açılabilir. Yönetim paneli adresi ve QR kod
 
 from __future__ import annotations
 
+import io
 import ipaddress
 import socket
 
@@ -41,4 +42,8 @@ def qr_svg(text: str) -> str | None:
         import segno
     except ImportError:  # pragma: no cover
         return None
-    return segno.make(text, error="m").svg_inline(scale=5, border=2, dark="#00326e", light="#ffffff")
+    # xmlns gerekli: arayüz SVG'yi <img src="data:image/svg+xml,..."> olarak gösterir (svg_inline xmlns koymaz)
+    buffer = io.BytesIO()
+    segno.make(text, error="m").save(buffer, kind="svg", xmldecl=False, scale=5, border=2,
+                                     dark="#00326e", light="#ffffff")
+    return buffer.getvalue().decode("utf-8")

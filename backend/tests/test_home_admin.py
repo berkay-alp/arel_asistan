@@ -103,3 +103,11 @@ def test_yonetim_istatistik_ve_cevaplanamayanlar(client):
 def test_telefon_erisimi_bilgisi(client):
     body = client.get("/api/admin/lan", headers=ADMIN).json()
     assert body["enabled"] is False and body["qr_svg"] is None and isinstance(body["urls"], list)
+
+
+def test_qr_kodu_resim_olarak_gosterilebilir():
+    from app.lan import qr_svg
+
+    svg = qr_svg("http://192.168.1.10:8000")
+    # <img src="data:image/svg+xml,..."> olarak açılabilmesi için SVG ad alanı şart
+    assert svg.startswith("<svg") and 'xmlns="http://www.w3.org/2000/svg"' in svg and "#00326e" in svg
