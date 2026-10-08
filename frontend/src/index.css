@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Koyu tema: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* İstanbul Arel Üniversitesi kurumsal renkleri: lacivert (#00326e) ve altın (#b59556) */
+@theme {
+  --color-arel-50: #eef3fa;
+  --color-arel-100: #d6e2f2;
+  --color-arel-200: #adc4e4;
+  --color-arel-300: #7a9fd0;
+  --color-arel-400: #4775b5;
+  --color-arel-500: #1f5296;
+  --color-arel-600: #0b4282;
+  --color-arel-700: #00326e;
+  --color-arel-800: #01285a;
+  --color-arel-900: #021c40;
+  --color-arel-950: #01102a;
+  --color-gold-50: #faf6ee;
+  --color-gold-100: #f1e7d2;
+  --color-gold-200: #e3cfa6;
+  --color-gold-300: #cdb78d;
+  --color-gold-400: #c2a56d;
+  --color-gold-500: #b59556;
+  --color-gold-600: #a28446;
+  --color-gold-700: #82693a;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased dark:bg-arel-950 dark:text-slate-100;
+}
+
+/* Akış sırasında yanıp sönen imleç */
+.typing-cursor::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 1s steps(2, start) infinite;
+  color: var(--color-gold-500);
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* İnce kaydırma çubuğu */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300 dark:bg-arel-800;
+}
+
+.fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
