@@ -80,6 +80,25 @@ export interface HomeData {
   upcoming: { calendar: string | null; url: string | null; events: CalendarEvent[] }
 }
 
+/** Hesaplayıcı kuralları: programın yönetmeliğinden okunan değerler ve okundukları madde. */
+export interface GradeRule {
+  letter: string
+  coefficient: number
+  min: number
+  max: number
+}
+
+export interface ToolRules {
+  program: Program
+  regulation: { document_id: number; title: string; short_title: string; url: string } | null
+  grades: { rows: GradeRule[]; na_as_ff: boolean; extracted: boolean; source: Source | null } | null
+  attendance: { theory_min_pct: number; practice_min_pct: number; extracted: boolean; source: Source | null }
+  semester_weeks: { weeks: number; extracted: boolean; source: Source | null }
+  honors: { honor: [number, number] | null; high_honor: [number, number] | null; source: Source | null } | null
+  graduation: { min_gpa: number | null; source: Source | null } | null
+  average: { source: Source | null } | null
+}
+
 export interface UsageDay {
   date: string
   questions: number

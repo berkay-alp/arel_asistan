@@ -16,6 +16,7 @@ import type {
   Program,
   Source,
   Stats,
+  ToolRules,
   UnansweredData,
 } from './types'
 
@@ -152,6 +153,8 @@ export const api = {
     }),
   stats: () => request<Stats>('/api/stats'),
   home: (program: Program | null) => request<HomeData>(`/api/home${program ? `?program=${program}` : ''}`),
+  toolRules: (program: Program | null) =>
+    request<ToolRules>(`/api/tools/rules${program ? `?program=${program}` : ''}`),
   sources: (params: Record<string, string | number | undefined> = {}) => {
     const query = new URLSearchParams()
     Object.entries(params).forEach(([k, v]) => v !== undefined && v !== '' && query.set(k, String(v)))

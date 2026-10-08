@@ -1,19 +1,26 @@
+import { Suspense, lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Header } from './components/Header'
 import { useTheme } from './hooks/useTheme'
-import { AdminPage } from './pages/AdminPage'
 import { ChatPage } from './pages/ChatPage'
+
+// Sohbet dışındaki sayfalar ayrı parçalar halinde, ihtiyaç olunca yüklenir (ilk açılış hızlı kalsın)
+const ToolsPage = lazy(() => import('./pages/ToolsPage').then((m) => ({ default: m.ToolsPage })))
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })))
 
 export default function App() {
   const { theme, toggle } = useTheme()
   return (
     <BrowserRouter>
       <Header theme={theme} onToggleTheme={toggle} />
-      <Routes>
-        <Route path="/" element={<ChatPage />} />
-        <Route path="/admin" element={<AdminPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={<p className="p-8 text-center text-sm text-slate-500">Yükleniyor…</p>}>
+        <Routes>
+          <Route path="/" element={<ChatPage />} />
+          <Route path="/araclar" element={<ToolsPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

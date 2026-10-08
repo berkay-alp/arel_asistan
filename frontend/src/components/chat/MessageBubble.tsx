@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle,
+  Calculator,
   Check,
   Copy,
   CornerDownRight,
@@ -11,6 +12,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import type { Source } from '../../api/types'
 import type { UiMessage } from '../../hooks/useChat'
@@ -44,6 +46,12 @@ function providerLabel(provider: string): string {
   return PROVIDER_LABELS[provider] ?? provider.replace(/^gemini:/, '')
 }
 
+// Ortalama veya devamsızlık sorularının altında ilgili hesaplayıcıya bağlantı
+const TOOL_LINKS = [
+  { pattern: /devams[ıi]z|devam (zorunlu|şart|sart|oran|sınır|sinir)|attendance|absence/i, to: '/araclar?arac=devamsizlik', label: 'Devamsızlık hesaplayıcıyı aç' },
+  { pattern: /ortalama|\b(gno|agno|gano|yno|ysno|gpa)\b|harf not|katsay|onur öğrenci|average/i, to: '/araclar', label: 'Not ortalaması hesaplayıcıyı aç' },
+]
+
 const iconButton =
   'inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[11.5px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-arel-700 dark:text-slate-400 dark:hover:bg-arel-800 dark:hover:text-gold-200'
 
@@ -71,6 +79,7 @@ export function MessageBubble({ message, question, sessionId, isLast, busy, onOp
 
   const streaming = message.status === 'streaming'
   const meta = message.meta
+  const tool = question ? TOOL_LINKS.find((t) => t.pattern.test(question)) : undefined
   const rewritten = meta && meta.rewrite_method.startsWith('llm_condense') && meta.standalone_query
   const provider = message.done?.provider
   const openByIndex = (index: number) => {
@@ -176,6 +185,15 @@ export function MessageBubble({ message, question, sessionId, isLast, busy, onOp
               )}
             </div>
           </div>
+        )}
+
+        {message.status === 'done' && tool && provider !== 'sohbet' && (
+          <Link
+            to={tool.to}
+            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-arel-200 bg-arel-50 px-3 py-1 text-[12.5px] font-semibold text-arel-700 transition hover:border-gold-400 dark:border-arel-700 dark:bg-arel-800/50 dark:text-gold-200"
+          >
+            <Calculator size={14} /> {tool.label}
+          </Link>
         )}
 
         {isLast && !busy && message.suggestions && message.suggestions.length > 0 && (

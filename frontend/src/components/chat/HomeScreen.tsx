@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, BookOpenCheck, CalendarClock, ExternalLink, Megaphone } from 'lucide-react'
+import { ArrowUpRight, BookOpenCheck, Calculator, CalendarCheck, CalendarClock, ExternalLink, Megaphone } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { api } from '../../api/client'
 import type { CalendarEvent, HomeData, Program } from '../../api/types'
@@ -92,6 +93,21 @@ export function HomeScreen({ program, onProgramChange, onAsk }: Props) {
             <span className="flex-1">{question}</span>
             <ArrowUpRight size={16} className="shrink-0 text-slate-300 transition group-hover:text-gold-500" />
           </button>
+        ))}
+      </div>
+
+      <div className="mt-3 flex flex-wrap justify-center gap-2">
+        {[
+          { to: '/araclar', label: 'Not ortalamamı hesapla', icon: Calculator },
+          { to: '/araclar?arac=devamsizlik', label: 'Devamsızlık hakkımı hesapla', icon: CalendarCheck },
+        ].map(({ to, label, icon: Icon }) => (
+          <Link
+            key={to}
+            to={to}
+            className="inline-flex items-center gap-1.5 rounded-full border border-arel-200 bg-arel-50 px-3.5 py-1.5 text-[13px] font-semibold text-arel-700 transition hover:border-gold-400 dark:border-arel-700 dark:bg-arel-800/50 dark:text-gold-200"
+          >
+            <Icon size={15} /> {label}
+          </Link>
         ))}
       </div>
 

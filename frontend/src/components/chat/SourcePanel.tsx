@@ -6,10 +6,12 @@ import { TypeBadge } from '../TypeBadge'
 interface Props {
   source: Source | null
   onClose: () => void
+  /** Arama sonucu olmayan kaynaklarda (ör. hesaplayıcı kuralları) ilgililik skoru gösterilmez. */
+  hideScore?: boolean
 }
 
 /** Kaynak kartına tıklanınca ilgili chunk metnini gösteren yan panel. */
-export function SourcePanel({ source, onClose }: Props) {
+export function SourcePanel({ source, onClose, hideScore = false }: Props) {
   useEffect(() => {
     if (!source) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -47,7 +49,7 @@ export function SourcePanel({ source, onClose }: Props) {
           <pre className="whitespace-pre-wrap break-words font-sans text-[14px] leading-relaxed text-slate-700 dark:text-slate-200">
             {source.text}
           </pre>
-          <p className="mt-4 text-[11px] text-slate-400">İlgililik skoru: {source.score.toFixed(3)}</p>
+          {!hideScore && <p className="mt-4 text-[11px] text-slate-400">İlgililik skoru: {source.score.toFixed(3)}</p>}
         </div>
         {source.url && (
           <div className="border-t border-slate-200 p-4 dark:border-arel-800">
