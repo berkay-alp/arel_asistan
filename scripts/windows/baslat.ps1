@@ -67,6 +67,9 @@ if (Test-Running) {
     $log = Join-Path $LogDir "arel.log"
     if ((Test-Path $log) -and ((Get-Item $log).Length -gt 20MB)) { Move-Item $log "$log.1" -Force }
     $env:PYTHONUTF8 = "1"
+    # Modeller indirilmişse her açılışta Hugging Face'e "yeni sürüm var mı?" diye sorma (açılışı birkaç sn kısaltır,
+    # internet yavaşken/yokken takılmayı önler)
+    if (Test-Path (Join-Path $Root "data\hf_cache\hub")) { $env:HF_HUB_OFFLINE = "1" }
     # Telefondan erişim açıksa (.env: LAN_ACCESS=true) yerel ağa, değilse yalnızca bu bilgisayara açılır
     $lan = Select-String -Path (Join-Path $Root ".env") -Pattern '^\s*LAN_ACCESS\s*=\s*(true|1|yes)\s*$' -Quiet
     $BindHost = if ($lan) { "0.0.0.0" } else { "127.0.0.1" }

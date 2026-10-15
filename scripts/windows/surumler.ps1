@@ -88,6 +88,8 @@ function Set-SurumOrtami([string]$Veri) {
     }
     $env:DATA_DIR = $Veri
     $env:HF_HOME = Join-Path $Root "data\hf_cache"
+    # Modeller güncel sürümle ortak ve zaten indirilmiş: Hugging Face'e her açılışta sürüm sorma
+    if (Test-Path (Join-Path $env:HF_HOME "hub")) { $env:HF_HUB_OFFLINE = "1" }
     $env:SCHEDULER_ENABLED = "false"
     $env:AUTO_CRAWL_ON_EMPTY = "false"
     $env:CATCH_UP_MISSED_CRAWLS = "false"
