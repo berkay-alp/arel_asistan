@@ -8,7 +8,7 @@ kontrol listelerini cevaba yazıyordu. Kapalıyken ilk kelime ~1 sn'de gelir.
 modeller zaman zaman "high demand" (503) verir. Bu yüzden modeller bir zincir halinde denenir:
   * 503 / anlık yoğunlukta aynı model kısa bir beklemeyle bir kez daha denenir,
   * kotası dolan (429) model, hata mesajındaki süre boyunca (çoğunlukla gün sonuna kadar) atlanır,
-  * yoğun model bir dakika atlanır,
+  * yoğun veya zaman aşımına uğrayan model beş dakika atlanır,
   * ilk kelime FIRST_TOKEN_TIMEOUT_S içinde gelmezse sıradaki modele geçilir,
   * henüz hiç kelime üretilmemişse sıradaki modele (GEMINI_FALLBACK_MODELS) geçilir; hepsi başarısız olursa
     hat alıntı moduna düşer.
@@ -29,9 +29,11 @@ logger = logging.getLogger(__name__)
 QUOTA_MARKERS = ("429", "RESOURCE_EXHAUSTED", "Too Many Requests", "quota")
 BUSY_MARKERS = ("503", "UNAVAILABLE", "high demand", "overloaded", "DeadlineExceeded")
 RETRY_DELAY_S = 0.5
-BUSY_COOLDOWN_S = 60.0
+# Yoğun (503) veya zaman aşımına uğrayan model 5 dk atlanır: yoğunluk genellikle dakikalarca sürer ve kısa
+# bekleme her soruda aynı modelin yeniden beklenmesine (ilk kelimede +8-12 sn) yol açıyordu.
+BUSY_COOLDOWN_S = 300.0
 QUOTA_COOLDOWN_S = 300.0  # hata mesajında süre yoksa
-FIRST_TOKEN_TIMEOUT_S = 12.0
+FIRST_TOKEN_TIMEOUT_S = 8.0
 _RETRY_AFTER_RE = re.compile(r"retry(?:Delay|_delay| in)?\W{0,4}(\d+(?:\.\d+)?)\s*s", re.IGNORECASE)
 
 
