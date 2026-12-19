@@ -291,6 +291,12 @@ def run_ragas(container: ServiceContainer, answer_rows: list[dict], workers: int
         ragas_llm = ragas_compat.schema_constrained_llm(judge)
     else:
         ragas_llm = LangchainLLMWrapper(judge)
+    relevancy = answer_relevancy
+    if llm.name == "gemini":
+        # Gemini tek istekte birden çok aday (n > 1) üretmiyor; answer_relevancy varsayılan olarak 3 soru üretir.
+        from ragas.metrics import AnswerRelevancy
+
+        relevancy = AnswerRelevancy(strictness=1)
     rows = [r for r in answer_rows if r["cevaplanabilir"]]
     samples = [
         SingleTurnSample(user_input=r["soru"], response=r["cevap"], retrieved_contexts=r["baglamlar"] or [""],
@@ -300,7 +306,7 @@ def run_ragas(container: ServiceContainer, answer_rows: list[dict], workers: int
     dataset = EvaluationDataset(samples=samples)
     result = evaluate(
         dataset,
-        metrics=[faithfulness, answer_relevancy, context_precision, context_recall],
+        metrics=[faithfulness, relevancy, context_precision, context_recall],
         llm=ragas_llm,
         embeddings=LangchainEmbeddingsWrapper(as_langchain_embeddings(container.get_embedder())),
         run_config=RunConfig(timeout=300, max_workers=workers, max_retries=2),

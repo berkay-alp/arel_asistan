@@ -1,472 +1,294 @@
 ﻿id,soru,cevaplanabilir,cevap,reddetti,provider,sure_sn,kaynak_sayisi,beklenen_cevap
-q01,Devamsızlık sınırı nedir?,True,"İstanbul Arel Üniversitesi'nde devamsızlık sınırları, öğrenci programına (ön lisans/lisans, hazırlık sınıfı veya lisansüstü) ve ders türüne göre değişiklik göstermektedir. Genel kural olarak teorik dersler için %70, uygulama ve laboratuvar dersleri için ise %80 devam oranı aranmaktadır.
+q01,Devamsızlık sınırı nedir?,True,"Üniversitemizde devamsızlık sınırı, dersin türüne (teorik veya uygulama) ve kayıtlı olduğunuz programa göre değişiklik göstermektedir. Genel kural olarak teorik derslerin %70'ine, uygulama/laboratuvarların ise %80'ine devam etmeniz zorunludur.
 
-Programınıza ve ders türüne göre geçerli olan detaylar şöyledir:
+Devam koşullarına ilişkin detaylar şöyledir:
 
-*   **Önlisans ve Lisans Öğrencileri:**
-    *   Teorik derslerde en az **%70** oranında, uygulama ve laboratuvar derslerinde ise en az **%80** oranında devam etmek zorundasınız. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 25]
-    *   Bu sınırların altına düşen öğrenciler ilgili sınavlara giremez ve ders notu **NA** olarak kaydedilirler. [Sıkça Sorulan Sorular]
-*   **Yabancı Dil Hazırlık Sınıfı Öğrencileri:**
-    *   Her modülde yapılan derslerin en az **%80**'ine devam etmeniz gerekmektedir. [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9]
-    *   Bu oranı geçemeyen öğrenciler o modülden başarısız sayılır ve EMT sınavına giremezler. [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9]
-*   **Lisansüstü (Yüksek Lisans/Doktora) Öğrencileri:**
-    *   Teorik derslerde toplam eğitim süresinin **%70**, uygulamalı derslerde ise **%80**'ini tamamlamanız gerekir. [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 25]
-    *   Devam yükümlülüğüne uymayan öğrenciler final sınavına alınmaz ve dersten başarısız sayılırlar. [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 25]
-*   **Tıp Fakültesi Öğrencileri:**
-    *   Teorik derslerde toplam teorik derslerin **%70**'ini, pratik/anabilim dalı derslerinde ise **%80**'ini tamamlamanız gerekmektedir. [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 21]
-    *   Bu oranları geçemeyen öğrenciler ilgili sınavlara giremez ve not katkısı sıfır (0) olarak hesaplanır. [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 21]
+*   **Ön Lisans ve Lisans Programları:** Teorik derslerde en az %70, uygulama ve laboratuvarlarda ise en az %80 devam zorunluluğu vardır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 25].
+*   **Lisansüstü Programlar:** Devam zorunluluğu teorik dersler için %70, uygulamalı dersler için %80 olarak uygulanır [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 25].
+*   **Yabancı Dil Hazırlık Sınıfı:** Öğrenciler her bir modüldeki derslerin en az %80’ine devam etmek zorundadır [Yabancı Dil Hazırlık Sınıfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9].
+*   **Başarısızlık Durumu:** Devam sınırını aşan öğrenciler ""NA"" notu ile başarısız sayılır ve yarıyıl sonu sınavına giremezler [Sıkça Sorulan Sorular].
+*   **İstisnalar:** Rektörlük onayı ile üniversiteyi veya Türkiye'yi temsil eden faaliyetlere katılanların bu süreleri devamsızlıktan sayılmaz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 25].
 
-**İstisnalar ve Ek Bilgiler:**
-*   **Sağlık Mazereti:** Yetkili sağlık kuruluşundan alınan rapor ile belgelendirilen sağlık sorunları nedeniyle derslere devam edemeyen öğrenciler için, raporda belirtilen süre boyunca devam zorunluluğu aranmaz. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 25]
-*   **Üniversite Temsil Faaliyetleri:** Rektörlüğün onayı ile üniversiteyi veya Türkiye'yi temsil etmek amacıyla yapılan toplantı, spor ve sanat faaliyetlerine katılım günlerindeki devamsızlıklar devam hesabına dâhil edilmez. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 25]
-*   **Hastane Raporu Şartı:** Sağlık raporunun tam teşekküllü devlet hastaneleri veya özel hastaneler tarafından düzenlenmiş olması gerekmektedir; diğer kuruluşlardan alınan raporlar geçerli kabul edilmez. [Sıkça Sorulan Sorular]
+Kendi devam durumunuzu Öğrenci Bilgi Sistemi (ÖBS) üzerinden takip edebilir, özel durumlarınız için danışmanınıza başvurabilirsiniz.",False,gemini:gemini-3-flash-preview,14.71,5,"Öğrenciler teorik derslere en az %70, uygulama ve laboratuvarlara en az %80 oranında devam etmek zorundadır. Devam oranı bu değerlerin altına düşen öğrenci o dersin yarıyıl sonu sınavlarına giremez ve NA notu ile başarısız sayılır."
+q02,Bütünleme sınavına kimler girebilir?,True,"Bütünleme sınavına, bir dersin final sınavına girme hakkı kazandığı halde sınava girmeyen veya girip başarısız olan (DC ve altı not alan) öğrenciler katılabilir.
 
-Kendi durumunuz için bu kuralların nasıl uygulanacağını öğrenmek üzere Öğrenci Danışmanınızla veya Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,ollama:qwen3.5:4b,51.6,5,"Öğrenciler teorik derslere en az %70, uygulama ve laboratuvarlara en az %80 oranında devam etmek zorundadır. Devam oranı bu değerlerin altına düşen öğrenci o dersin yarıyıl sonu sınavlarına giremez ve NA notu ile başarısız sayılır."
-q02,Bütünleme sınavına kimler girebilir?,True,"İstanbul Arel Üniversitesi'nde bütünleme sınavına girebilmek için öğrencinin hem yarıyıl sonu sınavına (final) girmiş olması hem de bu sınavda başarısız olmuş veya final sınavına girememiş olması gerekir. Bütünleme sınavı, final notu yerine geçer ve başarı şartını sağlamaya yönelik yapılan bir ölçme uygulamasıdır.
+Bütünleme sınavına katılım koşulları şunlardır:
 
-Genel kural ve istisnalar aşağıdadır:
+*   **Genel Şartlar:** Final sınavına girme hakkı elde etmiş olmanız gerekir. Final sınavına hiç girmemiş olsanız bile bütünleme sınavına doğrudan katılabilirsiniz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 31], [Sıkça Sorulan Sorular].
+*   **Başarı Durumu:** Final sınavına girip DC veya altında bir not (başarısızlık notları) alan öğrenciler bu sınava girebilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 31].
+*   **Devam Zorunluluğu:** Derse devam yükümlülüğünü (teorik derslerde %70, uygulamalarda %80) yerine getirmeyen ve NA notu alan öğrenciler bütünleme sınavına giremezler [Sıkça Sorulan Sorular].
+*   **Lisansüstü ve Tıp:** Lisansüstü programlarda seminer ve dönem projeleri için bütünleme yapılmaz [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 27]. Tıp Fakültesinde ise dönem sonu finalinde başarısız olanlar bütünlemeye girebilir [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 22].
 
-*   **Lisans ve Ön Lisans Öğrencileri İçin Genel Kural:**
-    *   Yarıyıl sonu sınavına girmiş ancak final notunu DC (Düşük) veya altında alan öğrenciler.
-    *   Final sınavına girememiş olan öğrenciler (örneğin devam şartlarını tam olarak yerine getirememişlerse).
-    *   [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 31]
+Kendi durumunuzla ilgili net bilgi için Öğrenci Bilgi Sistemi'ni (ÖBS) kontrol etmeniz veya danışmanınıza danışmanız önerilir.",False,gemini:gemini-3-flash-preview,3.22,5,Bir dersin final sınavına girme hakkı elde eden ancak final sınavına girmeyen veya final sınavına girdiği halde DC ve altında not alan öğrenciler bütünleme sınavına girebilir; bütünlemede alınan not final notunun yerine geçer.
+q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,True,"Bütünleme sınavları için mazeret sınavı hakkı bulunmamaktadır. Eğer bütünleme sınavına katılamazsanız, bu sınavın telafisi için ikinci bir mazeret sınavı düzenlenmez.
 
-*   **Lisansüstü Öğrencileri İçin Kural:**
-    *   Yarıyıl sonu sınavına girmek için belirtilen şartları yerine getirmiş ancak final sınavına girememiş olan öğrenciler.
-    *   Yarıyıl sonu sınavında başarısız olmuş (50 puan altı veya ilgili programın belirlediği başarı eşiğini geçememiş) öğrenciler.
-    *   [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 27]
+Üniversite yönetmeliklerine göre bu konudaki kurallar şöyledir:
 
-*   **Özel Durumlar:**
-    *   Tıp Fakültesi gibi özel programlarda bütünleme sınavları dönem sonu final sınavından en erken 14 gün, en geç 21 gün sonra yapılır ve başarısızlık halinde öğrenci bir sonraki staja devam edebilir.
-    *   [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 22]
+*   **Mazeret Hakkı Yoktur:** Bütünleme sınavına katılamayan öğrenciler için mazeret sınav hakkı tanınmamaktadır [Sınav Güvenliği Yönergesi, Madde 5].
+*   **Kesin Kural:** Yönetmelikte açıkça bütünleme sınavı için mazeret kabul edilmeyeceği belirtilmiştir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 31].
+*   **Final Sınavı Durumu:** Final sınavına giremeyen öğrenciler doğrudan bütünleme sınavına katılabilirler ancak bütünleme sınavını da kaçırmaları durumunda başka bir hak verilmez [Sınav Güvenliği Yönergesi, Madde 5], [Sıkça Sorulan Sorular].
 
-**Önemli Not:** Bütünleme sınavına doğrudan katılma hakkı vardır; ancak bu sınavlara girebilmek için önce final sınavına giriş şartlarını (devam oranları vb.) sağlamış olmak gerekir. Devam şartlarını tam olarak yerine getiremeyen öğrenciler NA notu alır ve hem final hem de bütünleme sınavlarına giremezler. Kendi durumunuzun detayları için Öğrenci İşleri Ofisi'ne veya akademik danışmanınıza danışmanız önerilir.",False,ollama:qwen3.5:4b,11.77,5,Bir dersin final sınavına girme hakkı elde eden ancak final sınavına girmeyen veya final sınavına girdiği halde DC ve altında not alan öğrenciler bütünleme sınavına girebilir; bütünlemede alınan not final notunun yerine geçer.
-q03,Bütünleme sınavına mazeretim nedeniyle giremezsem mazeret sınavı hakkım olur mu?,True,"Evet, bütünleme sınavına mazeret nedeniyle giremezsen yine de **mazeret sınavı hakkınız vardır**. Ancak bu hak, sadece final sınavına katılmadığınız veya düşük not aldığınız durumlar için geçerli olup, tüm mazeret sebepleri (sağlık, aile acısı vb.) kabul edilmez.
+Kendi özel durumunuzla ilgili daha fazla bilgi almak isterseniz danışmanınıza veya Öğrenci İşleri Ofisi'ne danışabilirsiniz.",False,gemini:gemini-3-flash-preview,2.46,5,Hayır. Yönetmeliğe göre bütünleme sınavı için mazeret kabul edilmez.
+q04,Yaz okulunda kaç ders alabilirim?,True,"Yaz okulunda en fazla **3 ders** alabilirsiniz. Bu dersler başarısız olduğunuz, hiç almadığınız veya not yükseltmek istediğiniz dersler olabilir.
 
-İşte detaylı açıklama:
-
-*   **Bütünleme Sınavına Mazeret Hakkı Yoktur:** Yönetmeliğe göre bütünleme sınavlarına doğrudan girmek için mazeret başvurusu yapılamaz ve kabul edilmez [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 31].
-*   **Mazeret Sınavı Hakkı Var:** Final sınavına katılmadığınız veya final notunuzun DC (Düşük) altında olduğu durumlarda mazeret sınavı hakkınız doğar [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 31].
-*   **Mazeret Sınavının Önemi:** Mazeret sınavı hakkı, bütünleme sınavına giremediğiniz veya final sınavına katılmadığınız öğrenciler için geçerlidir. Ancak ek sınavlar ve sınırsız sınav hakkı için mazeret sınavı hakkı verilmez [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 8].
-*   **Önemli Uyarı:** Eğer bir dersiniz için bütünleme sınavına giremiyorsanız (örneğin sağlık raporu nedeniyle), bu durum size mazeret sınavı hakkı doğurmayabilir. Mazeret sınavı sadece final sınavına katılmadığınız veya düşük not aldığınız durumlarda geçerlidir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 31].
-
-**Genel Kural:** Bütünleme sınavına mazeret başvurusu yapılamaz; ancak final sınavına katılmadığınız veya düşük not aldığınız durumlarda mazeret sınavı hakkınız doğar. Eğer özel bir durumunuz (sağlık, aile acısı vb.) varsa ve bu durum size bütünleme sınavına girmeyi engelliyorsa, o ders için final sınavına katılmadığınız varsayılırsa mazeret sınavı hakkınız doğabilir. Ancak her durumun kendine özgü kuralları olduğu için, kendi durumunuz için en doğru bilgiyi **Öğrenci İşleri Ofisi'ne** veya ilgili **Fakülte Dekanı'na** danışmanız önerilir.",False,ollama:qwen3.5:4b,12.72,5,Hayır. Yönetmeliğe göre bütünleme sınavı için mazeret kabul edilmez.
-q04,Yaz okulunda kaç ders alabilirim?,True,"İstanbul Arel Üniversitesi'nde yaz öğretiminde en fazla **3 ders** alabilirsiniz. Bu kural hem kendi üniversitenizdeki dersler için geçerlidir hem de başka bir üniversiteden alınan dersler için uygulanır. Ancak dikkat etmeniz gereken önemli bir istisna şudur: Başka bir üniversiteden ders almak isteyen öğrenciler için herhangi bir ders veya AKTS sayısı sınırı bulunmamaktadır.
-
-Detaylar ve kurallar şöyledir:
+Konuyla ilgili detaylar şu şekildedir:
 
-*   **Kendi Üniversitenizdeki Dersler:** Yaz öğretiminde en çok üç ders alabilirsiniz. Bu kural hem ön lisans hem de lisans öğrencileri için geçerlidir [Yaz Öğretimi Yönetmeliği, Madde 11]; ayrıca diğer yükseköğretim kurumlarından gelen öğrenciler için de herhangi bir ders veya AKTS sınırlaması bulunmamaktadır [2025-2026 Yaz Öğretimi Başvuruları ve Ders Kayıt Süreci].
-*   **Başka Üniversitelerden Dersler:** Öğreniminiz boyunca en fazla üç dersi başka üniversitelerin yaz öğretimi programlarından alabilirsiniz. Ancak bu derslerin açılabilmesi için önceden ön talepte bulunmanız gerekmektedir; aksi takdirde o dersi almaya hak kazanamazsınız [Yaz Öğretimi Yönetmeliği, Madde 15].
-*   **Önemli Uyarılar:** Yaz öğretiminde ders ekleme-çıkarma, dersten çekilme ve izinli sayılma işlemleri uygulanmaz. Kayıt yaptırdığınız bir derse devam etmeyip sınavlara katılmak veya mazeret sınavı başvurusunda bulunmak mümkün değildir [Yaz Okulu].
+*   **Ders Sayısı:** Yaz öğretiminde en çok üç ders alabilirsiniz [Yaz Öğretimi Yönetmeliği, Madde 11].
+*   **AKTS Sınırı:** Üniversitemiz bünyesindeki yaz okulunda toplam kredi veya AKTS hesabı yapılmaz, sadece ders sayısı esas alınır [Yaz Okulu]. Ancak başka bir üniversitenin yaz okulundan ders alacaksanız, toplamda 18 AKTS'yi aşmamak üzere yine en çok üç ders alabilirsiniz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 23].
+*   **Ders Seçenekleri:** Daha önce başarısız olduğunuz (FF/FD), devamsızlıktan kaldığınız, hiç almadığınız üst yarıyıl derslerini veya not yükseltmek amacıyla DC/DD notlu derslerinizi alabilirsiniz [Yaz Öğretimi Yönetmeliği, Madde 11].
 
-Kendi durumunuzla ilgili daha spesifik bir değerlendirme için Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,ollama:qwen3.5:4b,9.21,5,Bir öğrenci yaz öğretiminde en çok üç ders alabilir; Önlisans ve Lisans Yönetmeliği'ne göre yaz okulundan 18 AKTS'yi aşmamak üzere en çok üç ders alınabilir.
-q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,True,"İstanbul Arel Üniversitesi'nde bir yarıyıl başına normal ders yükü **30 AKTS** olarak belirlenmiştir. Ancak, akademik başarı durumuna, sınıf seviyesine veya özel muafiyetlere göre bu yükün belirli koşullarla artırılması da mümkündür.
-
-Genel kural ve istisnalar şöyledir:
+Kendi akademik durumunuza uygun ders seçimi için danışmanınıza danışmanızı öneririm.",False,gemini:gemini-3-flash-preview,2.68,5,Bir öğrenci yaz öğretiminde en çok üç ders alabilir; Önlisans ve Lisans Yönetmeliği'ne göre yaz okulundan 18 AKTS'yi aşmamak üzere en çok üç ders alınabilir.
+q05,Bir yarıyılda normal ders yükü kaç AKTS'dir?,True,"İstanbul Arel Üniversitesi'nde bir öğrencinin yarıyıl başına normal ders yükü **30 AKTS** kredisidir.
 
-*   **Normal Yük:** Tüm öğrenciler için standart ders yükü yarıyıl başına 30 AKTS'dir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 23].
-*   **Birinci Sınıf Öğrencileri:** Birinci sınıf öğrencileri normal yükün üzerinde ders alamazlar; yani maksimum 30 AKTS alabilirler [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 23].
-*   **Başarı Düzeyi İle Artırılmış Yük:** Üçüncü yarıyıldan itibaren GNO (Gelişmiş Öğrenme Notu Ortalaması) değeri en az 1,85 olan öğrenciler, başarısız oldukları dersleri öncelikli olarak tekrar alarak danışman onayı ve ders çakışmaması koşuluyla maksimum **36 AKTS**'ye kadar ders alabilirler [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 23].
-*   **Diğer İstisnalar:** Muafiyet/intibak işlemleri yapılmış öğrenciler, dışarıdan ders alan öğrenciler veya Kredi Yurtlar Kurumu bursu başvurusunda bulunan ve belirli not ortalamasına sahip öğrenciler için de 36 AKTS sınırı uygulanabilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 23].
-
-Yukarıdaki kurallar genel geçer olup, sizin özel durumunuz (sınıfınız, GNO'nuz veya muafiyetleriniz) bu sınırları nasıl etkilediğini Öğrenci İşleri Ofisi'ne danışmanızla netleştirebilirsiniz.",False,ollama:qwen3.5:4b,10.34,5,Bir öğrencinin yarıyıl başına normal ders yükü 30 AKTS'dir. Birinci sınıf öğrencileri 30 AKTS'nin üzerinde ders alamaz; belirli koşullarda (ör. danışman onayıyla) yarıyıl başına en fazla 36 AKTS'ye kadar ders alınabilir.
-q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,True,"İstanbul Arel Üniversitesi'nde üst yarıyıldan ders alabilmek için gereken not ortalaması, öğrencinin durumuna ve geçmiş performansına göre değişkenlik gösterir. Genel kural olarak GNO'nuz en az **3,50** olmalıdır; ancak başarısız dersleri tekrar almak veya mezuniyet aşamasında not ortalamanızı yükseltmek istiyorsanız bu sınır daha düşük olabilir.
+Üniversite yönetmeliklerine göre ders yüküyle ilgili temel kurallar şunlardır:
 
-İşte detaylı kurallar:
+*   **Normal Yük:** Her yarıyıl için standart ders yükü 30 AKTS olarak belirlenmiştir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 23].
+*   **Birinci Sınıf Öğrencileri:** Birinci sınıfa yeni kaydolan öğrenciler yarıyıl başına 30 AKTS olan normal ders yükünü aşamazlar [Sıkça Sorulan Sorular].
+*   **Üst Sınıf ve Başarı Durumu:** Üçüncü yarıyıldan itibaren, genel not ortalaması (GNO) en az 1,85 olan öğrenciler, başarısız oldukları dersleri öncelikle almak ve danışman onayı almak şartıyla ders yüklerini **36 AKTS**'ye kadar artırabilirler [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 23].
+*   **Geçiş Yapan Öğrenciler:** Yatay veya dikey geçişle gelen ve muafiyet işlemleri yapılan öğrenciler de yarıyıl başına en fazla 36 AKTS ders alabilirler [Öğrenci El Kitabı, s. 33].
 
-*   **Genel Durum (Üst Yarıyıl Ders Alma):** Başvuru dönemine kadar zorunlu dersleri tamamlamış ve başvuru tarihi itibarıyla GNO'nuz en az **3,50** ise, en erken üçüncü yarıyıldan itibaren en fazla 6 AKTS'ye kadar üst yarıyıl dışından ders alabilirsiniz. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 24]
-*   **Başarısız Dersleri Tekrar Alma (FF, FD, NA, I, U):** GNO'nuz en az **1,85**'den az olan öğrenciler, bir önceki yılın aynı döneminde başarısız oldukları dersleri ve DC/DD notu aldıkları dersleri öncelikle tekrar almak kaydıyla yarıyıl başına en fazla 36 AKTS'e kadar ders alabilirler. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 23]
-*   **Mezuniyet Aşamasında Not Yükseltme (DC/DD):** Mezuniyet aşamasındaki ve GNO'su **2,00'nün altında** olan öğrenciler, not ortalamasını yükseltmek amacıyla danışman onayıyla DC ve DD derslerini tekrar alabilirler. [Sıkça Sorulan Sorular]
-*   **Dikey/Yatay Geçiş:** Dikey veya yatay geçiş gibi nedenlerle muafiyet işlemleri yapılmış olan öğrenciler, öncelikli olarak önceki yarıyıllardan olmak kaydıyla ilgili yarıyıl açılmış derslerden en fazla 36 AKTS alabilirler. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 23]
+Kendi akademik durumunuza göre alabileceğiniz kesin ders yükü için öğrenci bilgi sistemi (ÖBS) üzerinden danışmanınızla iletişime geçmeniz önerilir.",False,gemini:gemini-3-flash-preview,2.98,5,Bir öğrencinin yarıyıl başına normal ders yükü 30 AKTS'dir. Birinci sınıf öğrencileri 30 AKTS'nin üzerinde ders alamaz; belirli koşullarda (ör. danışman onayıyla) yarıyıl başına en fazla 36 AKTS'ye kadar ders alınabilir.
+q06,Üst yarıyıldan ders alabilmek için not ortalamam kaç olmalı?,True,"Üst yarıyıldan ders alabilmek için genel not ortalamanızın (GNO) en az **3,50** olması gerekmektedir.
 
-**Önemli Not:** Bu kurallar genel geçerdir. Kendi durumunuz için (örneğin hangi yıl olduğunuz, geçmişinizdeki notlarınız vb.) en doğru bilgiyi Öğrenci İşleri Ofisi'ne danışmanınızdan almanız önerilir.",False,ollama:qwen3.5:4b,12.03,5,"Başvuru dönemine kadar almak zorunda olduğu kredili derslerin tümünü başarmış ve GNO'su en az 3,50 olan öğrenciler, en erken üçüncü yarıyıldan itibaren en fazla 6 AKTS'ye kadar üst yarıyıldan ders alabilir."
-q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,True,"Dört yıllık lisans programlarını en fazla **yedi yıl** içinde tamamlamanız gerekmektedir. Bu süre, kayıt olduğunuz dönemden başlamak üzere her akademik yarıyıl için geçerlidir ve hazırlık sınıfı hariçtir.
+Yönetmelik ve uygulama esaslarına göre üstten ders alma koşulları şunlardır:
 
-Yönetmeliğe göre bu kural şu şekildedir:
-*   Öğrenim süresi dört yıl olan lisans programları için azami süre **7 yıldır**.
-*   Bu süreyi aşmanız durumunda öğreniminiz tamamlanmamış sayılır.
-*   Hazırlık eğitim süresi ise ayrı olarak en fazla iki yıldır ve bu süre de azami öğrenim süresinden sayılmaz.
+*   **GNO Şartı:** Başvuru tarihinde genel not ortalamanızın en az 3,50 olması şarttır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 24].
+*   **Ders Başarısı:** Başvuru dönemine kadar almakla yükümlü olduğunuz tüm kredili dersleri başarıyla tamamlamış ol
 
-Eğer kayıt dondurma sürecinde olsanız, bu süre azami öğrenim süresinden sayılmaz; ancak disiplin cezası almanız durumunda cezalı geçirdiğiniz süre azami süreden sayılır. Kendi durumunuz için (örneğin mevcut sınıfınız veya özel bir durumunuz) Öğrenci İşleri Ofisi'ne danışmanınıza başvurabilirsiniz.
+_(Bağlantı sorunu nedeniyle cevap yarıda kesildi. Lütfen soruyu tekrar gönderin.)_",False,gemini:gemini-3.5-flash,2.74,5,"Başvuru dönemine kadar almak zorunda olduğu kredili derslerin tümünü başarmış ve GNO'su en az 3,50 olan öğrenciler, en erken üçüncü yarıyıldan itibaren en fazla 6 AKTS'ye kadar üst yarıyıldan ders alabilir."
+q07,Dört yıllık bir lisans programını en fazla kaç yılda bitirmem gerekir?,True,"Dört yıllık bir lisans programını, kayıt yaptırıp yaptırmadığınıza bakılmaksızın **en fazla yedi yıl** içinde tamamlamanız gerekmektedir.
 
-[Kaynak 1]
-[Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 19]",False,ollama:qwen3.5:4b,6.48,5,Öğrenim süresi dört yıl olan lisans programları azami yedi yılda tamamlanmalıdır (iki yıllık önlisans programları için azami süre dört yıldır; hazırlık sınıfı bu süreye dahil değildir).
-q08,Tek ders sınavına kimler girebilir?,True,"İstanbul Arel Üniversitesi'nde tek ders sınavına girebilmek için öğrencinin normal eğitim-öğretim süresi içinde almış olduğu tüm derslerden başarılı olmuş ancak yalnızca bir dersten ""FF"" (Faydasız) notu aldığını göstermesi gerekir. Bu hak, her yarıyıl sonu sınav dönemini izleyen bir ay içerisinde ilgili yönetim kurulunca belirlenen tarihte kullanılabilir.
-
-Tek ders sınavına başvuru ve katılım için aşağıdaki şartlar ve süreçler uygulanır:
+Azami öğrenim sürelerine ilişkin temel kurallar şunlardır:
 
-*   **Başvuru Şartı:** Sınava gireceği dersi belirten dilekçe ile Öğrenci İşleri Ofisi'ne (ÖİO) başvurarak hak kullanımını bildirmek gerekir.
-*   **Değerlendirme:** Başvurunun uygunluğu ilgili bölüm başkanlığı tarafından kontrol edilir ve gerekirse yönetim kuruluna sevk edilir.
-*   **Başarı Kriteri:** Sınavdan başarılı sayılmak için 100 üzerinden en az 50 puan alınması şarttır.
-*   **Tekrar Hakkı:** Tek ders sınavından başarısız olan öğrenciler, başarısız oldukları ders için dilekçe ile başvurarak her yarıyıl sınav döneminde tekrar sınava girebilirler.
+*   **Azami Süre:** Dört yıllık lisans programları için belirlenen yedi yıllık süreye, yabancı dil hazırlık sınıfında geçen süre dahil değildir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 19].
+*   **Hazırlık Sınıfı:** Hazırlık eğitiminin azami süresi iki yıldır [2547 sayili kanunun 44 maddesinin c fikrasi 20250919101613473, s. 1].
+*   **Kayıt Dondurma:** Usulüne uygun olarak yapılan kayıt dondurma işlemleri azami öğrenim süresinden sayılmazken, uzaklaştırma cezası alınan süreler bu süreye dahil edilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 19].
+*   **Ek Sınav Hakkı:** Azami süre sonunda mezun olabilmek için başarısız olduğunuz tüm derslerden iki ek sınav hakkı tanınır [2547 sayili kanunun 44 maddesinin c fikrasi 20250919101613473, s. 1].
 
-Öğrencinin kendi durumuna göre başvuru tarihleri ve süreç detayları için Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,ollama:qwen3.5:4b,7.95,5,Normal eğitim-öğretim süresi içinde aldığı tüm derslerden başarılı olmuş ancak yalnızca bir dersten FF notu olan öğrencilere tek ders sınav hakkı verilir; başarılı sayılmak için 100 üzerinden en az 50 puan gerekir.
-q09,Sınav notuma itiraz etmek için ne kadar sürem var?,True,"Sınav notuna itiraz süresi, bulunduğunuz eğitim programına (ön lisans/lisans, lisansüstü veya yabancı dil hazırlık) ve sınav türüne göre değişmektedir. Genel kural olarak sonuçların ilanından itibaren **3 iş gün** içinde itiraz edebilirsiniz; ancak bazı özel durumlar için bu süre uzanabilir.
-
-İşte programlara göre geçerli olan itiraz süreleri:
-
-*   **Önlisans ve Lisans Öğrencileri:** İlan edilen sınav sonuçlarından itibaren en geç **3 iş günü** içinde fakülte dekanlığına, yüksekokulu veya MYO müdürlüğüne dilekçe vererek itiraz edebilirsiniz.
-    *   [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 36]
-*   **Lisansüstü Öğrenciler:** İlan edilen sınav sonuçlarından itibaren en geç **5 iş günü** içinde Enstitü Müdürlüğüne dilekçe ile itiraz edebilirsiniz.
-    *   [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 30]
-*   **Tıp Fakültesi Öğrencileri:** İlan edilen sınav sonuçlarından itibaren en geç **5 iş günü** içinde Dekanlığa yazılı itiraz yapabilirsiniz. Ancak IV. ve V. dönemlerdeki staj sonu uygulamalı sınavlara itiraz edilemez.
-    *   [Tıp Fakültesi Sınav Ölçme ve Değerlendirme Yönergesi, Madde 13]
-*   **Yabancı Dil Hazırlık Öğrencileri:** İlan edilen sınav sonuçlarından itibaren en geç **3 iş günü** içinde YDYO Müdürlüğüne dilekçe ile itiraz edebilirsiniz.
-    *   [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 13]
-
-**Önemli Notlar:**
-*   İtiraz süresi dışındaki talepler kabul edilmez.
-*   Tıp fakültesinde kitapçık türünü yanlış işaretlemek veya itiraz süresini kaçırmak durumunda not değiştirilemez.
-*   Kendi durumunuz için en doğru bilgiyi Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,ollama:qwen3.5:4b,10.68,5,Öğrenciler sınav sonuçlarının ilanından itibaren en geç üç iş günü içinde kayıtlı oldukları fakülte dekanlığına/yüksekokul/MYO müdürlüğüne dilekçe vererek sınav kâğıdının yeniden incelenmesini isteyebilir.
-q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,True,"İstanbul Arel Üniversitesi'nde mezuniyet için genel not ortalamasının (GNO) en az 2,00 olması yeterlidir; ancak bu durumun nasıl işlendiği ve diploma ekine yansıtılması farklı senaryolara göre değişir.
-
-**Genel Mezuniyet Koşulu:**
-Yönetmeliğe göre, mezuniyet not yükseltme sınavına girebilmek için genel not ortalamasının 2,00'ın altında olması gerekir. Yani GNO'nuz **2,00 ve üzeri** ise normal mezuniyet sürecine girersiniz; 2,00'un altındaysa not yükseltme sınavı hakkınızı kullanmanız gerekebilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32].
-
-**Diploma Ekine İlişkin Özel Durumlar:**
-Eğer mezuniyetiniz sırasında GNO'nuz belirli aralıklara girerse, diplomanıza ek olarak ""Onur"" veya ""Yüksek Onur"" belgesi de alabilirsiniz:
-*   **Onur Öğrencisi:** GNO'nuz 3,00 ile 3,49 arasında ise [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
-*   **Yüksek Onur Öğrencisi:** GNO'nuz 3,50 ile 4,00 arasında ise [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
-
-**Önemli İstisnalar ve Notlar:**
-*   **Not Yükseltme Sınavına Girenler:** Eğer not yükseltme sınavına girecekseniz veya bütünleme sınavına katılacaksanız, bu sınavlardan başarılı olmanız durumunda mezuniyetiniz için belirlenen esaslar uygulanır; yani mevcut GNO'nuzun diplomanıza ek olarak ""Onur"" veya ""Yüksek Onur"" unvanını etkilemediği anlamına gelir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
-*   **Tek Ders Sınavına Girenler:** Tek ders sınavına girecekseniz, bu sınavdan başarılı sayılabilmeniz için 100 üzerinden en az 50 puan almanız gerekir; ancak yine de not yükseltme sınavı hükümleri (diploma ekine etkisi) uygulanmaz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
-*   **Yaz Öğretimi:** Yaz öğretiminde alacağınız dersleriniz GNO hesaplamasına dahil edilmez; bu süre normal eğitim süresinden sayılmaz [Sıkça Sorulan Sorular].
-
-**Kişisel Durumunuz İçin Tavsiye:**
-Yukarıdaki kurallar genel geçerlikte olsa da, sizin özel durumunuz (örneğin hangi derslerden FF/NA almış olmanız, not yükseltme sınavına gireceğiniz veya yaz öğretimine kaydınızın varlığı) mezuniyet sürecinizi doğrudan etkileyebilir. Kendi durumunuz için en doğru bilgiyi ve başvuru işlemlerini **Öğrenci İşleri Ofisi'ne** danışmanız önerilir.",False,ollama:qwen3.5:4b,15.36,5,"Programın tüm derslerini başarıyla bitirip önlisansta 120, lisansta 240 AKTS'yi tamamlayan ve GNO'su en az 2,00 olan öğrenciler (varsa staj vb. yükümlülükleri de yerine getirerek) mezun olur."
-q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,True,"İstanbul Arel Üniversitesi'nde Onur ve Yüksek Onur öğrencisi olmak için Genel Not Ortalaması (GNO) şartları, disiplin cezası durumu ve ders yükü ile birlikte belirlenir. Öğrenci İşleri Ofisi tarafından verilen onur ve yüksek onur belgeleri, eğitim-öğretim yılı sonunda bu koşulları sağlayan tüm öğrencilere düzenlenir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
-
-Onur ve Yüksek Onur öğrencisi olmak için aşağıdaki şartları karşılamalısınız:
-
-*   **Genel Not Ortalaması (GNO) Şartları:**
-    *   **Yüksek Onur Öğrencisi:** GNO'nuz **3,50 ile 4,00** arasında olmalıdır.
-    *   **Onur Öğrencisi:** GNO'nuz **3,00 ile 3,49** arasında olmalıdır.
-*   **Ek Şartlar (Her iki durum için de geçerlidir):**
-    *   En az normal iş yükü olan **30 AKTS**'yi almış olmalısınız.
-    *   Disiplin cezası almamış olmalısınız.
-    *   NA (Yetersiz) veya FF (Başarısız) notu almamış olmalısınız.
-*   **İstisnalar:** Bütünleme, not yükseltme veya tek ders sınavına giren öğrencilere bu onur belgeleri verilmeyecek [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
-
-Bu belgeleriniz Öğrenci İşleri Ofisi tarafından teslim edilir ve diploma ekine işlenerek mezuniyetinize dahil edilir. Kendi durumunuz için bu koşulları tam olarak karşıladığınızı teyit etmeniz ve belge talebinizi yapmanız için Öğrenci İşleri Ofisi'ne danışmanınıza başvurabilirsiniz [Öğrenci El Kitabı, s. 35].",False,ollama:qwen3.5:4b,10.21,5,"Akademik yıl sonunda GNO'su 3,00-3,49 arasında olan, NA ve FF notu ile disiplin cezası olmayan öğrenciler onur; 3,50-4,00 arasında olanlar yüksek onur öğrencisi sayılır."
-q12,Kaydımı en fazla ne kadar süre dondurabilirim?,True,"Kayıt dondurma süresi, bulunduğunuz eğitim programına (ön lisans/lisans veya yabancı dil hazırlık) ve özel durumunuza göre değişmektedir. Genel kural olarak ön lisans ve lisans öğrencileri için en fazla 4 yarıyıl, tıp fakültesi öğrencileri için ise en fazla 2 yıl dondurulabilir.
-
-Programınıza göre geçerli olan süreler ve kurallar şöyledir:
-
-*   **Önlisans ve Lisans Öğrencileri:** En az bir yarıyıl, en çok iki yarıyıl (ön lisans) veya en çok dört yarıyıl (lisans) kayıt dondurulabilir. Bu süreler azami öğrenim süresinden sayılmaz. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 43]
-*   **Tıp Fakültesi Öğrencileri:** Haklı ve geçerli sebeplerle bir kerede bir yılı geçmemek üzere en çok iki yıl kayıt dondurulabilir. [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7]
-*   **Yabancı Dil Hazırlık (YDYO) Öğrencileri:** İngilizce Hazırlık Programında en az bir yarıyıl, en çok iki yarıyıl kayıt dondurulabilir. [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 16]
-
-**Önemli Notlar:**
-*   Kayıt dondurma talebi, yarıyıl başında dersler başlamadan önce (akademik takvimde belirtilen tarihlerden önce) gerekçeli dilekçe ile fakülte dekanlığı/yüksekokul müdürlüğüne başvurulmalıdır. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 43]
-*   Başvuru olumlu sonuçlanmak için kayıt dondurulan yıla ait öğrenim ücretinin ödenmesi zorunludur; bu ücret bir sonraki yılın ücretinden düşülür. [YDYO Eğitim ve Öğretim Sınav Yönergesi, Madde 16]
-*   Sağlık, askerlik veya doğal afet gibi gerekçelerle başvuru yapılıyorsa, ilgili belgeler (sağlık raporu vb.) süreyi kapsayacak şekilde sunulmalıdır. [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7]
-
-Kendi durumunuz için en doğru bilgiyi kayıtlı olduğunuz fakültenin veya yüksekokulun müdürlüğüne danışmanız önerilir.",False,ollama:qwen3.5:4b,12.38,5,"Önlisans programlarında en az bir, en çok iki yarıyıl; lisans programlarında ise bir kerede iki yarıyılı geçmemek üzere en çok dört yarıyıl kayıt dondurulabilir."
-q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,True,"Hayır, kayıt dondurma süresi azami öğrenim süresinden sayılmaz; bu süre eklenerek toplam öğrenim süresini uzatmaz. Bu kural ön lisans ve lisans programları için geçerli olup, bazı özel durumlar hariç tutulmuştur.
-
-*   **Genel Kural:** Öğrencilerin kayıt dondurma nedeniyle geçirdikleri süreler, yönetmeliklerde belirtilen maksimum öğrenim süresine dahil edilmez [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 43 (7)].
-*   **İstisna - Hazırlık Sınıfı:** Yabancı dil hazırlık sınıfındaki öğrenciler için bu kural geçerli değildir; hazırlık eğitim süresi azami iki yıl olarak sayılır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 19 (2)].
-*   **İstisna - Tıp Fakültesi:** Tıp öğrencileri için kayıt dondurma süresi de azami öğrenim süresinden sayılmaz; ancak kayıt en çok iki yıl boyunca dondurulabilir [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7 (1)].
-*   **İstisna - Lisansüstü:** Lisansüstü programlarda (yüksekokullar/enstitüler) kayıt dondurma süresi de azami öğrenim süresinden sayılmaz; ancak bu süreler ""izinli"" olarak değerlendirilir [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 60 (7)].
-
-Yukarıdaki genel kurallar çerçevesinde kendi durumunuz için detaylı bilgi almak veya istisnai bir durumunuz olup olmadığını öğrenmek amacıyla Öğrenci İşleri Ofisi'ne veya ilgili fakülte müdürlüğüne danışmanız önerilir.",False,ollama:qwen3.5:4b,9.33,5,Hayır. Kayıt dondurmada geçen süreler azami öğrenim süresine dahil değildir.
-q14,"DC notu ne anlama gelir, katsayısı kaçtır?",True,"DC notu ""Yeterli"" başarı anlamına gelir ve bu notun katsayı değeri 2,00'dir. Bu notu alan öğrenciler dersini başarıyla tamamlamış sayılır ve tekrara gerek yoktur.
-
-*   **Anlamı:** Öğrenci o dersten yeterli başarı göstermiştir.
-*   **Katsayısı:** 2,00 (Yönetmelik'e göre) [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 28]
-*   **Not Aralığı:** Bu not, 70 ile 74 arasında bir puan aralığına karşılık gelir.
-
-Eğer öğrenci DC veya DD (Koşullu Başarılı) notları alsa da genel not ortalaması en az 1,85 ve yukarı ise bu dersleri başarı sayılır; ancak genel not ortalaması 1,85'ten düşükse bu derslerden başarısız sayılırlar ve tekrara gerek duyulur [Başarı Değerlendirme Yönergesi, Madde 6].",False,ollama:qwen3.5:4b,6.6,5,"DC notu 60-69 not aralığına karşılık gelir, katsayısı 1,50'dir ve 'koşullu başarılı' anlamındadır."
-q15,AA harf notu almak için kaç puan gerekir?,True,"AA harf notu almak için başarı puanınızın **90-100** arasında olması gerekir. Bu not aralığı, hem genel eğitim-öğretim yönetmeliğinde hem de diğer ilgili yönergelerde ""Üstün Başarılı"" olarak tanımlanmıştır.
-
-Genel kural ve istisnalar şöyledir:
-*   **Genel Lisans ve Ön Lisans Öğrencileri:** 90-100 puan aralığı AA notuna karşılık gelir [Başarı Değerlendirme Yönergesi, Madde 6], [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 28].
-*   **Tıp Fakültesi Öğrencileri:** Tıp fakültesinde mutlak değerlendirme uygulanır; 90-100 puan aralığı AA notuna karşılık gelir [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 24].
-*   **Ek Sınav Hakkı:** Azami süresi dolan öğrencilerin ek sınavlarında başarılı sayılmak için en az DD (50-59 puan) notu alınması gerekir; ancak AA notu almak yine de 90-100 puan aralığındaki başarıyı gerektirir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 9].
-
-Yukarıdaki kurallar tüm programlar için geçerlidir. Eğer özel bir durumunuz (örneğin ek sınav veya tıp fakültesi geçici başarı) söz konusuysa, kendi durumunuzu en doğru şekilde değerlendirmek için Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,ollama:qwen3.5:4b,8.73,5,"AA notu 90-100 not aralığına karşılık gelir ve katsayısı 4,00'tür (üstün başarılı)."
-q16,Mezuniyet not yükseltme sınavına kimler girebilir?,True,"İstanbul Arel Üniversitesi'nde mezuniyet not yükseltme sınavına girebilmek için öğrencinin hem ders yükümlülüklerini tamamlamış olması hem de genel not ortalamasının 2,00'un altında olması gerekir. Bu sınav hakkı sadece başarısız olduğu tek bir dersten FF (Faydasız) notu alan öğrencilere tanınır; diğer durumlarda farklı prosedürler uygulanır.
-
-**Sınav Hakkına Sahip Olabilecek Öğrenciler:**
-*   Normal eğitim-öğretim süresi içinde tüm zorunlu derslerini almış ve başarılı olmuş, ancak genel not ortalaması 2,00'un altında olan öğrenciler.
-*   Bu öğrencilere istedikleri DC (Ders Çıkarma) ve DD (Ders Devam Etme) notu aldığı iki ders için sınav hakkı verilir. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32]
-*   Normal eğitim-öğretim süresi içinde tüm derslerini başarıyla tamamlayıp yalnızca bir dersten FF notu alan öğrenciler de tek ders sınavına girebilir. [Sıkça Sorulan Sorular]
-
-**Önemli Şartlar ve Ayrıntılar:**
-*   **Başvuru:** Sınav hakkını kullanmak için, sınava gireceği dersi belirtir bir dilekçe ile Öğrenci İşleri Ofisi'ne (veya ilgili birime) başvurması gerekir. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32]
-*   **Başarı Kriteri:** Tek ders sınavından başarılı sayılabilmesi için 100 üzerinden en az 50 puan alınması şarttır. [Sıkça Sorulan Sorular]
-*   **İstisna (Yüksek Onur Öğrencileri):** Genel not ortalaması 3,00 ile 3,49 arasında olan ve disiplin cezası almayan ""onur öğrencisi"" veya 3,50 ve üzeri olan ""yüksek onur öğrencileri"" bu sınavlara giremezler. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41]
-*   **Sonuç:** Mezuniyet not yükseltme sınavlarında başarısız olan öğrenciler, bir sonraki akademik yılda açılan istediği derslere kayıt yaptırarak mezuniyet için Genel Not Ortalaması'nı (GNO) yükseltebilirler. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32]
-
-*Not: Bu kurallar ön lisans ve lisans öğrencileri için geçerlidir. Farklı programlarda (örneğin tıp veya hazırlık) uygulanması farklı olabilir; kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne danışmanız önerilir.*",False,ollama:qwen3.5:4b,13.73,5,"Normal öğrenim süresi içinde almak zorunda olduğu tüm dersleri alıp başarmış ancak genel not ortalaması 2,00'ın altında kalan öğrencilere, DC ve DD notu aldığı istediği iki ders için not yükseltme sınav hakkı verilir; başvuru dilekçe ile ÖİO'ya yapılır."
-q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,True,"İngilizce I dersinden muafiyet sınavından **100 üzerinden en az 70 puan** almanız gerekmektedir. Bu kural, üniversitenin eğitim-öğretim yönetmeliğinde belirtilen genel şarttır ve özellikle Bilgi Teknolojileri Kullanımı ile İngilizce I-II dersi için geçerlidir.
-
-Detaylar şöyledir:
-*   **Genel Muafiyet Sınavı:** Önlisans ve lisans öğrencileri için geçerli olan ""Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği""ne göre, muafiyet sınavından 100 üzerinden en az 70 puan almanız gerekir. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 26]
-*   **İsteğe Bağlı Hazırlık Programı:** Eğer İngilizce hazırlık programına başvurup başarılı olursanız, sınav puanınız yerine hazırlık programındaki başarıya göre muafiyet alırsınız. Bu durumda ders notunuz ""AA"" olarak kaydedilir. [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 5]
-*   **Ders Kodları:** Muafiyet sınavı genellikle İngilizce I (LİNG101/MİNG101) ve İngilizce II (LİNG102/MİNG102) dersi için uygulanır. [Lisans ve MYO İngilizce Dersleri Koordinatörlüğü]
-
-*Not: Eğer hazırlık programına girmeyi tercih etmiyorsanız veya başka bir muafiyet yoluna (örneğin CEPT sınavı) başvuruyorsanız, ilgili yönetmeliklerde belirtilen farklı seviye şartlarını da göz önünde bulundurmalısınız. Kendi durumunuz için en güncel başvuru tarihlerini ve kontenjan bilgilerini Öğrenci İşleri Ofisi'ne veya ilgili akademik birime danışmanınızdan teyit etmenizi öneririm.*",False,ollama:qwen3.5:4b,9.96,5,"Bilgi Teknolojileri Kullanımı, İngilizce I ve İngilizce II derslerinden muaf olmak için muafiyet sınavından 100 üzerinden en az 70 puan almak gerekir."
-q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,True,"İngilizce hazırlık programını atlamak (muafiyet almak) için **ARELİYES sınavından 100 üzerinden en az 70 puan** almanız gerekmektedir. Bu başarı, doğrudan İngilizce eğitim yapan diploma programlarına kaydı yapıldığınızda hazırlık sınıfına girmemenizi sağlar ve öğrenime başlamanıza olanak tanır.
-
-Yönetmeliğe göre bu kuralın detayları şöyledir:
-*   **Başarı Şartı:** ARELİYES sınavında 100 üzerinden en az 70 puan alarak başarılı olmanız gerekir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7].
-*   **Alternatif Belgeler:** Eğer ARELİYES'e giremezseniz veya sınavda başarılı olamazsanız, hazırlık programına kaydedilirsiniz. Ancak, YÖK tarafından kabul edilen uluslararası bir yeterlik sınavından (örneğin IELTS, TOEFL vb.) belirlenen düzeyde başarılı olduğunuzu belgeleyenler de doğrudan öğrenimine başlayabilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7].
-*   **Diğer Durumlar:** Eğer hazırlık programını tamamlamayı başaramazsanız veya sınavdan başarısız olursanız, bir kez daha iki yarıyıl tekrar edebilirsiniz. Başarısızlığınız devam ederse ÖSYM tarafından eşdeğer Türkçe programa yerleştirilme hakkına sahip olursunuz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7].
-
-Yukarıdaki genel kural geçerlidir; ancak kendi durumunuza (hangi programda kaydınız var, hangi sınavlardan geçtiniz vb.) göre danışmanınıza veya Öğrenci İşleri Ofisi'ne danışmanız en doğru adımdır.",False,ollama:qwen3.5:4b,9.49,5,ARELİYES'ten 100 üzerinden en az 70 puan alarak başarılı olanlar (veya kabul edilen uluslararası sınavlarda yeterli puanı belgeleyenler) İngilizce eğitim yapan programlarda doğrudan öğrenimine başlar; başarısız olanlar İngilizce hazırlık programına kaydedilir.
-q19,I (eksik) notu tamamlanmazsa ne olur?,True,"I (Eksik) notu alındıktan sonra, ilgili dersin gereklerini (final sınavı, ödev veya proje gibi) zamanında yerine getirememiş olursunuz ve bu eksiklik belirtilen süre içinde tamamlanmazsa, I notu otomatik olarak **FF (Başarısız)** notuna dönüşür. Bu durum, dersi tekrar etmeniz gerektiği anlamına gelir.
-
-İşte detaylar:
-*   **Dönüşüm Koşulu:** I notu alındıktan sonra, öğretim elemanı tarafından belirlenen süre içinde eksiklikleri tamamlayamazsanız.
-*   **Sonuç:** I harfi yerine FF harfi konulur ve dersiniz tekrarlanır.
-*   **Ön Lisans ve Lisans Öğrencileri İçin:** Yönetmeliğe göre, bir sonraki dönemin ilk haftası sonuna kadar tamamlanmazsa I notu FF'ye dönüşür [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 28].
-*   **Lisansüstü Öğrencileri İçin:** İlgili derslerin ilan tarihinden itibaren iki hafta içinde eksiklikleri tamamlayamazsanız I notu FF'ye dönüşür. Bu süre Yönetim Kurulu kararı ile uzatılabilir [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32].
-
-Kendi durumunuz için tamamlama tarihini öğrenmek ve süreci takip etmek adına Öğrenci İşleri Ofisi'ne veya ilgili dersin öğretim elemanına danışmanız önerilir.",False,ollama:qwen3.5:4b,8.08,5,"I (eksik) notu, eksik bir sonraki dönemin ilk haftası sonuna kadar tamamlanmazsa otomatik olarak FF notuna dönüşür."
-q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,True,"Evet, sağlık raporu ile belgelendirilen günlerde devamsızlık sayılmaz ve bu süreler devam hesabında dikkate alınmaz. Ancak raporun geçerli olması için tam teşekküllü devlet hastaneleri veya özel hastaneler tarafından düzenlenmiş olması gerekmektedir; diğer kuruluşlardan alınan raporlar kabul edilmez.
-
-Detaylar şöyledir:
-*   **Devamsızlık İstisnası:** Sağlık kurumu raporu ile belgelendirilen sağlık sorunları nedeniyle derslere devam edemeyen öğrenciler için, raporunda belirtilen tarihler içinde devam zorunluluğu aranmaz ve bu günler devamsızlık hesabına dahil edilmez.
-*   **Raporun Geçerliliği:** Sağlık durumu yetkili bir sağlık kuruluşundan (tam teşekküllü devlet veya özel hastane) alınmış olmalıdır; nitelikleri taşımayan kuruluşlardan alınan raporlar geçerli kabul edilmez.
-*   **Program Farkı:** Bu kural genel önlisans ve lisans öğrencileri için geçerlidir. Hazırlık programındaki öğrencilerde ise mazeretli veya mazeretsiz devamsızlıklar %20 sınırının içinde değerlendirilirken, sağlık raporu ile izin verilen süreler bu sınıra dahil edilmez.
-*   **Staj Durumu:** Stajlarda da sağlık raporları ve ailevi nedenler gibi durumlar için kurum yetkilisinin üç iş günü aşmayan yazılı izni varsa mazeretli/izinli sayılırlar, ancak izin süresi stajın %20'sini geçemez.
-
-Yönetmeliğe göre genel kural şudur; kendi sağlık durumunuz ve raporunuzun niteliği için danışmanınıza veya Öğrenci İşleri Ofisi'ne danışın.",False,ollama:qwen3.5:4b,8.39,5,Derslere devamı zorlaştıran sağlık sorunlarını sağlık kurumu raporu ile belgeleyen öğrenciler için raporda belirtilen tarihlerde derslere devam zorunluluğu aranmaz.
-q21,Genel not ortalaması (GNO) nasıl hesaplanır?,True,"İstanbul Arel Üniversitesi'nde Genel Not Ortalaması (GNO), öğrencinin üniversiteye girişinden itibaren kaydolduğu tüm derslerin AKTS kredileri ile alınan harf notlarının katsayılarının çarpımının toplamının, bu derslerin toplam AKTS kredi değerine bölünmesiyle elde edilir. Hesaplama sonucunda virgülden sonraki iki basamak gösterilir ve üçüncü rakam 5 veya daha fazla olduğunda yuvarlama yapılır.
+Kendi durumunuzla ilgili detaylı bilgi için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3-flash-preview,5.52,5,Öğrenim süresi dört yıl olan lisans programları azami yedi yılda tamamlanmalıdır (iki yıllık önlisans programları için azami süre dört yıldır; hazırlık sınıfı bu süreye dahil değildir).
+q08,Tek ders sınavına kimler girebilir?,True,"Normal eğitim-öğretim süresi içinde almış olduğu tüm derslerden başarılı olmuş, ancak yalnızca bir dersten FF notu bulunan ön lisans ve lisans öğrencileri tek ders sınavına girebilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 33].
 
-Genel not ortalamasının hesaplanmasında şu temel kurallar ve ayrıntılar geçerlidir:
-*   **Tekrarlanan Dersler:** Tekrar edilen derslerde veya not yükseltme amacıyla alınan derslerde, önceki alınan harf notu ne olursa olsun en son alınan harf not esas alınır. [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 38]
-*   **Hesaplama Formülü:** (Tüm derslerin AKTS kredisi × Harf Notu Katsayısı toplamı) ÷ (Tüm derslerin AKTS kredi toplamı). [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 38]
-*   **Yaz Öğretimi:** Yaz öğretiminde alınan dersler GNO hesaplamasına dahil edilir; ancak yaz öğretimi süresi normal eğitim-öğretim süresinden sayılmaz. [Sıkça Sorulan Sorular]
-*   **Not Sistemi:** Harf notları ve katsayıları (AA=4,00'den FF=0,00'a kadar) GNO'nun hesaplanmasında kullanılır. [Öğrenci El Kitabı, s. 34]
-
-Programınızın ön lisans veya lisans düzeyinde olup olmadığını belirtmediğiniz için yukarıdaki genel kural geçerlidir; farklı programlarda (örneğin tıp veya lisansüstü) ek kurallar olabileceğini unutmayın. Kendi durumunuz için daha detaylı bilgi almak üzere Öğrenci İşleri Ofisi'ne danışabilirsiniz.",False,ollama:qwen3.5:4b,10.15,5,"GNO, öğrencinin aldığı derslerin AKTS kredileri ile harf notu katsayılarının çarpımlarının toplamının toplam AKTS'ye bölünmesiyle bulunur ve virgülden sonra iki basamakla gösterilir; tekrar edilen derslerde en son alınan not esas alınır."
-q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,True,"Evet, lisans programını bitiremezsen de önlisans diploması alabilirsiniz; ancak bu için belirli akademik ve idari şartları sağlamalısınız.
-
-İstanbul Arel Üniversitesi'ne göre, lisans eğitimini tamamlayamayan öğrencilerin önlisans diploması alma hakkı kazanması için şu koşulların sağlanması gerekmektedir:
-
-*   **Ders Başarı Oranı:** Kayıt olduğu lisans programının ilk 4 yarıyılındaki (iki yıl) tüm derslerini başarıyla tamamlamış olmalısınız. Eğer toplam derslerin %60'ını başarmışsanız bile, ancak ilk 4 yarıyılda hepsini bitirmemişseniz başvurunuz reddedilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 46]; [Süreçler Kataloğu, s. 40].
-*   **Akademik Ortalama (GNO):** Başvuru yaparken GNO'nuz en az 2,00 olmalıdır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 46]; [Süreçler Kataloğu, s. 40].
-*   **Başvuru Süreci:** Önlisans diploması almak için öğrenci işlemlerini başlatmanız gerekir; başvurunuz akademik birim yönetim kurulu tarafından değerlendirilir ve kabul edilmeyi beklersiniz [Süreçler Kataloğu, s. 40].
-*   **Yönerge Temeli:** Bu işlem ""Önlisans Öğrenimlerini Tamamlamayan veya Tamamlanamayanın Önlisans Diploması Almaları veya Meslek Yüksekokullarına İntibakları Hakkında Yönetmelik"" hükümlerine göre düzenlenir [Diploma, Geçici Mezuniyet Belgesi, Diploma Defteri ve Sertifika Düzenleme Esasları Yönergesi, Madde 5].
+* Öğrencinin sınava girebilmesi için ilgili dersi belirterek Öğrenci Bilgi Sistemi (ÖBS) üzerinden veya dilekçeyle başvurması gerekir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 33], [Sıkça Sorulan Sorular], [Süreçler Kataloğu, s. 34].
+* Sınavdan başarılı sayılabilmek için 100 üzerinden en az 50 puan almak zorunludur [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 33].
+* Başarısız olan öğrenciler, her yarıyıl sınav döneminde başvurarak bu haklarını tekrar kullanabilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 33].
 
-**Önemli Not:** Eğer ilk 4 yarıyılda tüm dersleri bitiremezseniz veya GNO'nuz 2,00'un altında kalırsa başvurunuz reddedilir. Bu durumda öğrenci azami süre hakkınızı değerlendirip ek sınavlar ve ek süre sınavlarını kullanmanız gerekebilir; tüm haklarınızı tüketmiş olursanız kayıt silinir [Süreçler Kataloğu, s. 40].
+*Kendi özel durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurunuz.",False,gemini:gemini-3.5-flash-lite,2.99,5,Normal eğitim-öğretim süresi içinde aldığı tüm derslerden başarılı olmuş ancak yalnızca bir dersten FF notu olan öğrencilere tek ders sınav hakkı verilir; başarılı sayılmak için 100 üzerinden en az 50 puan gerekir.
+q09,Sınav notuma itiraz etmek için ne kadar sürem var?,True,"Önlisans ve lisans öğrencilerinin sınav sonuçlarına itiraz süresi, sonuçların ilanından itibaren en geç **üç iş günüdür** [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 36]. 
 
-Kendi durumunuz için bu şartları tam olarak karşıladığınızı teyit etmek ve başvuru işlemlerini başlatmak adına **Öğrenci İşleri Ofisi'ne** veya akademik danışmanınıza danışmanız önerilir.",False,ollama:qwen3.5:4b,12.63,5,"Evet; lisans programını tamamlayamayan ancak dördüncü yarıyıl sonuna kadarki tüm dersleri tamamlayan ve GNO'su en az 2,00 olan öğrenciye istemesi halinde önlisans diploması verilir."
-q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",True,"Kendi isteğinizle kayıt silmek istiyorsanız, Öncelikle tüm borçlarınızı (mali yükümlülükler) ve ilişik kesme işlemlerini tamamlamanız gerekmektedir. Ardından dilekçe ile Öğrenci İşleri Ofisi'ne başvurmanız gerekir.
-
-İşlem detayları şöyledir:
-*   **Başvuru:** Kayıt sildirmeyi isteyen öğrenciler, ilişik kesme dilekçesi ile şahsen Öğrenci İşleri Ofisi'ne (ÖİO) müracaat etmelidir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 44].
-*   **Mali Durum:** Öncelikle öğrencinin mali ve kütüphane gibi diğer borç durumlarının incelenmesi yapılacaktır [Süreçler Kataloğu, s. 33].
-*   **İşlem Süreci:** Dilekçe ve ilişik kesme formu Fakülte/Yüksekokul Yönetim Kurulu (FYK/YYK) tarafından görüşülüp onaylanacak; ardından yönetim kurulu kararı öğrenci işleri ofisine gönderilerek kayıt otomatik olarak sistemden düşülecektir [Süreçler Kataloğu, s. 33].
-*   **Belge İadesi:** Kayıt silinen öğrencinin lise diplomasının fotokopisi alınarak aslının imza karşılığında öğrenciye iade edilecektir [Süreçler Kataloğu, s. 33].
-
-**Önemli Notlar:**
-*   Bahar yarıyılı başlamadan önce kayıt sildirmeniz halinde yıllık ücretin tamamı tahsil edilir; bahar yarıyılı başladıktan sonra yapılan kesmelerde ücret iadesi yapılmaz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 44].
-*   Bölüm/programa yeni kayıtlanarak Türkçe hazırlık eğitimine başlamış öğrenciler için ödenen bölüm ücreti iade edilmez [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 44].
-*   Kayıt silinen öğrencilere durumunu gösteren bir belge ve lise diplomasının aslı verilir; diplomanın tasdikli örneği ile diğer belgeler öğrenci dosyasında saklanır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 44].
-
-Yukarıdaki genel kural çerçevesinde kendi durumunuz için (örneğin borç durumunuz veya kayıt tarihiniz) Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,ollama:qwen3.5:4b,12.56,5,Kendi isteğiyle kaydını sildirmek isteyen öğrenci ilişik kesme dilekçesi ile ÖİO'ya (Öğrenci İşleri Ofisi) başvurur; mali yükümlülükleri ve ilişik kesme işlemleri tamamlandığında ilişiği kesilir.
-q24,Yaz öğretimi kaç hafta sürer?,True,"İstanbul Arel Üniversitesi'nde yaz öğretimi, final sınavları hariç **7 haftadır**. Bu süre akademik takvimde belirtilmiş olup, bu dönem geçen süre eğitim-öğretim süresinden sayılmaz.
-
-*   Yaz öğretiminin toplam süresi 7 haftadır [Yaz Okulu].
-*   Yönetmelik de aynı şekilde, final sınavları hariç 7 hafta olduğunu belirtmektedir [Yaz Öğretimi Yönetmeliği, Madde 9].
-*   Bu süre normal eğitim-öğretim süresinden sayılmaz ve öğrenci için ekstra bir zaman dilimidir [Yaz Okulu].
-*   Yaz öğretiminde teorik derslerin en az %70'ine, uygulamalı derslerin ise en az %80'ine devam etmek zorunludur; devam şartını sağlamayanlar sınavlara giremez [Sıkça Sorulan Sorular].",False,ollama:qwen3.5:4b,5.48,5,Yaz öğretiminin eğitim-öğretim süresi final sınavları hariç yedi haftadır.
-q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,True,"İstanbul Arel Üniversitesi'ne bağlı olarak başka bir üniversiteden yaz okulundan ders alabilirsiniz; bu konuda en fazla **3 ders** alınabilir. Ancak dikkat edilmesi gereken önemli bir kural, başvuru tarihleri ve ders içeriği ile ilgili şartlardır.
-
-*   Başka bir üniversiteden ders alma isteği için ilgili üniversitenin yaz okulu açılış tarihinin ikinci haftasından sonraki tarihlerdeki başvurular işleme alınmaz.
-*   Dersin İstanbul Arel Üniversitesi'nde açılmamış olması ve içeriğinin/kredi miktarının dikkate alınması gerekir; bu durum ilgili bölümün teklifi ve yönetim kurulu kararıyla gerçekleşir.
-*   Üniversitenizin kendi yaz okulunda açılan dersler başka bir üniversiteden alınamaz.
-
-Bu kural, öğrenci öğrenimi boyunca geçerli olup, toplamda en fazla üç ders alınmasına izin verir.",False,ollama:qwen3.5:4b,5.36,5,Bir öğrenci öğrenimi boyunca en fazla üç dersi başka üniversitelerin yaz öğretimi programlarından alabilir; Arel'in yaz okulunda açılan dersler başka üniversiteden alınamaz.
-q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,True,"Yaz okulunda ders ekleme-çıkarma, dersten çekilme ve izinli sayılma işlemleri uygulanmaz. Bu kural hem Yönetmelik hem de Yayınlanan Yaz Okulu bilgisinde net bir şekilde belirtilmiştir.
+Farklı programlar için bu süre değişiklik gösterebilir:
+* Lisansüstü öğrenciler için itiraz süresi, notların sistemde ilanından itibaren en geç **beş iş günüdür** [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 30].
+* Tıp Fakültesi öğrencilerinde süre en geç **beş iş günüdür** [Tıp Fakültesi Sınav Ölçme ve Değerlendirme Yönergesi, Madde 13].
+* Yabancı dil hazırlık sınıfı öğrencilerinde ise süre sonuçların ilanından itibaren en geç **üç iş günüdür** [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 13].
 
-*   **Ders Ekleme-Çıkarma:** Akademik takvimde belirtilen tarihler içinde danışman onayıyla dersi bırakıp başka derse yazılabilirsiniz, ancak bu işlem ""ders ekleme-çıkarma"" olarak nitelendirilmez ve sadece bir kez yapılabilir.
-*   **Dersten Çekilme:** Kayıt yaptırdığınız dersten çekilememesinizdir; kayıt sonrası devam etmeyen öğrencilerin ücreti iade edilmez.
-*   **İzinli Sayılma:** Yaz öğretiminde ders ekleme-çıkarma, dersten çekilme ve izinli sayılma işlemi uygulanmaz.
+Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3.5-flash-lite,1.64,5,Öğrenciler sınav sonuçlarının ilanından itibaren en geç üç iş günü içinde kayıtlı oldukları fakülte dekanlığına/yüksekokul/MYO müdürlüğüne dilekçe vererek sınav kâğıdının yeniden incelenmesini isteyebilir.
+q10,Mezun olabilmek için genel not ortalamam en az kaç olmalı?,True,"Normal eğitim-öğretim süresi içinde almak zorunda olduğu bütün dersleri almış olan öğrencilerin mezun olabilmesi için genel not ortalamasının en az 2,00 olması gerekir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32]. 
 
-Bu kurallar hem İstanbul Arel Üniversitesi Yaz Öğretimi Yönetmeliği'nin Madde 13'ü hem de Yayınlanan ""Yaz Okulu"" sayfasındaki bilgilerle desteklenmektedir. Kendi durumunuz için bu kuralı uygulamayı planlarsanız, ders kaydınızı yaptırmadan önce danışmanınızla görüşmeniz ve kayıt işlemlerini akademik takvimde belirtilen tarihler içinde tamamlamanız önemlidir.
+Genel not ortalamanız 2,00'ın altında ise ve normal eğitim-öğretim süresi içinde almak zorunda olduğunuz tüm dersleri alıp başarılı olduysanız, DC ve DD notu aldığınız en fazla iki ders için mezuniyet not yükseltme sınav hakkından yararlanabilirsiniz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32]. Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3.5-flash-lite,1.46,5,"Programın tüm derslerini başarıyla bitirip önlisansta 120, lisansta 240 AKTS'yi tamamlayan ve GNO'su en az 2,00 olan öğrenciler (varsa staj vb. yükümlülükleri de yerine getirerek) mezun olur."
+q11,Onur ve yüksek onur öğrencisi olmak için not ortalaması kaç olmalı?,True,"İstanbul Arel Üniversitesi'nde onur ve yüksek onur öğrencisi sayılabilmek için akademik yılsonu genel not ortalamasının (GNO) belirli aralıklarda olması ve bazı ek koşulların sağlanması gerekir.
 
-**Kaynaklar:**
-*   [Yaz Öğretimi Yönetmeliği, Madde 13]
-*   [Yaz Okulu]",False,ollama:qwen3.5:4b,7.52,5,"Hayır. Yaz öğretiminde ders ekleme-çıkarma, dersten çekilme ve izinli sayılma işlemleri uygulanmaz."
-q27,Çift anadal için not ortalaması şartı nedir?,True,"İstanbul Arel Üniversitesi'nde Çift Anadal (ÇAP) programına devam edebilmek için not ortalaması şartları, başvuru aşaması ve devam sürecinde farklılık gösterir. Başvuru yapabilmek için anadal GNO'nuz en az **2,75** olmalıdır; bu şartı sağlamanız ancak sınıf sıralamanızın en üst %20'sinde olması veya programın taban puanını geçmeniz gerekir. ÇAP'a kayıt yaptırdıktan sonra devam edebilmek için ise not ortalamanız en az **2,72** seviyesini tutmalıdır; bu değerden bir kez aşağı düşebilirsiniz ancak ikinci kez 2,72'nin altına inerseniz kaydı silinir.
+* **Onur Öğrencisi:** GNO'nun 3,00 ile 3,49 arasında olması gerekir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
+* **Yüksek Onur Öğrencisi:** GNO'nun 3,50 ile 4,00 arasında olması gerekir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
 
-*   **Başvuru Şartı:** Anadal GNO'sunun en az **2,75/4,00** olması ve ilgili sınıfın başarı sıralamasında en üst %20'sinde bulunması gerekir [Çift Anadal/Yandal, Kaynak 1]; bu şartı sağlayan ancak %20'de olmayanlar, programın taban puanına sahipse başvurabilirler [Çift Anadal Programları].
-*   **Devam Şartı:** ÇAP'a devam edebilmek için anadal GNO'sunun en az **2,72/4,00** olması gerekir [Çift Anadal/Yandal, Kaynak 1]; bu değerden bir kez aşağı düşebilirsiniz (maksimum 2,50'e kadar) ancak ikinci kez 2,72'nin altına inerseniz ÇAP kaydı silinir [Çift Anadal/Yandal, Kaynak 1].
-*   **İstisnalar:** Yetenek sınavı ile kabul gören programlarda başarı sıralaması şartı aranmaz; ancak tıp, hukuk gibi YÖK tarafından belirlenen programlarda başarı sırası şartı ve yetenek sınavı başarısı zorunludur [Çift Anadal/Yandal, Kaynak 1].
+**Temel Koşullar:**
+* En az normal iş yükü olan 30 AKTS ders alınmış olmalıdır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
+* Öğrencinin FF veya NA harf notu bulunmamalıdır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
+* Disiplin cezası alınmamış olmalıdır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
+* Bütünleme, not yükseltme veya tek ders sınavına giren öğrencilere bu haklar uygulanmaz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 41].
 
-*Not: Bu kurallar genel lisans öğrencileri için geçerlidir. Hazırlık veya diğer özel programlar için farklı koşullar uygulanabilir.*",False,ollama:qwen3.5:4b,10.27,5,"Başvuru anında anadal programı GNO'sunun en az 2,75 olması ve ilgili sınıfta başarı sıralamasının en üst %20'sinde bulunulması gerekir; GNO şartını sağlayıp ilk %20'de olmayanlar, çift anadal yapılacak programın taban puanı kadar puana sahipse başvurabilir."
-q28,Çift anadal programına ne zaman başvurabilirim?,True,"İstanbul Arel Üniversitesi'nde çift anadal programına başvurabilmeniz için başvuru tarihleri, eğitim programınızın (lisans veya önlisans) ve programın süresine göre değişmektedir. Genel kural olarak başvurular ilgili yarıyılın başında yapılırken, bazı özel durumlar ve program türleri için farklı tarihler uygulanır.
+*Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne danışabilirsiniz.",False,gemini:gemini-3.5-flash-lite,1.76,5,"Akademik yıl sonunda GNO'su 3,00-3,49 arasında olan, NA ve FF notu ile disiplin cezası olmayan öğrenciler onur; 3,50-4,00 arasında olanlar yüksek onur öğrencisi sayılır."
+q12,Kaydımı en fazla ne kadar süre dondurabilirim?,True,"Ön lisans ve lisans programlarında kayıt dondurma süresi, bir kerede iki yarıyılı geçmemek üzere en çok dört yarıyıldır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 43]. Tıp fakültesi ve lisansüstü programlar gibi farklı programlarda süre sınırları değişiklik gösterebilir [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7], [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 60]. Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurmanız önerilir.",False,gemini:gemini-3.5-flash-lite,1.37,5,"Önlisans programlarında en az bir, en çok iki yarıyıl; lisans programlarında ise bir kerede iki yarıyılı geçmemek üzere en çok dört yarıyıl kayıt dondurulabilir."
+q13,Kayıt dondurduğum süre azami öğrenim süresinden sayılır mı?,True,"Kayıt dondurduğunuz süreler, azami öğrenim süresine dâhil edilmez [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 43]. 
 
-**Genel Başvuru Tarihleri:**
-*   **Lisans Programları İçin:** En erken 3. yarıyılın başından başlayarak; 4 yıllık programlarda en geç 5. yarıyıl, 5 yıllık programlarda en geç 7. yarıyıl ve 6 yıllık programlarda en geç 9. yarıyılın başında başvuru yapılabilir.
-*   **Önlisans Programları İçin:** En erken 2. yarıyılın başından başlayarak en geç 3. yarıyılın başına kadar başvuru yapılabilir.
+Ön lisans ve lisans öğrencileri için kayıt dondurma süreleri azami öğrenim süresinden sayılmamaktadır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 19]. Aynı şekilde lisansüstü ve tıp fakültesi öğrencileri için de kayıt dondurulan süreler öğretim süresine dâhil edilmemektedir [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7; Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 60]. 
 
-**Özel Durumlar ve Ek Başvurular:**
-*   **Yatay Geçiş Öğrencileri:** Yatay geçiş yoluyla bölüm değiştiren öğrenciler, aynı eğitim-öğretim döneminde çift anadal başvurusu yapamazlar.
-*   **Yedek Adaylar:** Başvuru sonuçları ilan edildikten sonra kabul edilen yedek adayların kesin kayıt tarihleri (örneğin 2026-2027 dönemi için 19-20 Ocak 2027) arasında başvuru ve kayıt işlemleri tamamlanabilir.
-*   **Ek Sınav Başvuruları:** İlgili programlar için ek sınav (44/C maddesi kapsamında) başvuruları da akademik takvimde belirtilen tarihlerde (örneğin 2025-2026 dönemi için 11-12 Eylül 2025) yapılabilir.
+Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurmanız tavsiye edilir.",False,gemini:gemini-3.5-flash-lite,1.57,5,Hayır. Kayıt dondurmada geçen süreler azami öğrenim süresine dahil değildir.
+q14,"DC notu ne anlama gelir, katsayısı kaçtır?",True,"DC harf notu ""Koşullu Başarılı"" anlamına gelmektedir ve başarı katsayısı 1,50'dir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 28]. 
 
-**Başvuru İçin Genel Koşullar:**
-*   Başvurulan döneme kadar anadal lisans programında alınan tüm kredili derslerin başarıyla tamamlanmış olması gerekir.
-*   Başvuru anında anadal diploma programı GNO'sunun (Genel Öğrenim Not Ortalaması) en az 2,75 olması ve ilgili sınıfın başarı sıralamasında en üst %20'sinde bulunması şarttır.
-*   Sınıf %20'sinde olmayıp AGNO'su en az 2,75 olan öğrenciler, başvuru yaptıkları programın o yıldaki taban puanına eşit veya üzerinde bir puana sahipse başvurabilirler.
-*   YÖK tarafından başarı sırası şartı aranan programlarda (tıp, hukuk, mühendislik vb.) adayın ilgili yıldaki başarı sırası şartını sağlaması ve varsa yetenek sınavında başarılı olması zorunludur.
+* Genel not ortalamanız 1,85 ve üzerinde ise bu dersi başarmış sayılarsınız [Başarı Değerlendirme Yönergesi, Madde 6].
+* Genel not ortalamanız 1,85’in altındaysa bu dersten başarısız sayılır ve dersin açıldığı ilk dönemde öncelikle tekrar almanız gerekir [Başarı Değerlendirme Yönergesi, Madde 6].
 
-**Not:** Bu tarihler ve koşullar 2025-2026 ve 2026-2027 akademik takvimleri ile Çift Anadal Yönergesi'ne göre belirlenmiştir. Kendi durumunuz için en güncel tarihleri Öğrenci İşleri Ofisi'ne danışmanınıza teyit etmenizi öneririz.
+Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne danışınız.",False,gemini:gemini-3.5-flash-lite,1.45,5,"DC notu 60-69 not aralığına karşılık gelir, katsayısı 1,50'dir ve 'koşullu başarılı' anlamındadır."
+q15,AA harf notu almak için kaç puan gerekir?,True,"İstanbul Arel Üniversitesi ön lisans ve lisans programlarında **AA** harf notunu alabilmek için 100 tam puan üzerinden **90 - 100** aralığında bir başarı puanı elde etmek gerekir [Başarı Değerlendirme Yönergesi, Madde 6]. 
 
-[Kaynak 1]
-[2025-2026 Akademik Takvimi – Lisans-Önlisans]
+Tıp Fakültesi için de AA harf notu aralığı aynı şekilde 90 - 100 olarak uygulanmaktadır [Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 24]. Kendi programınızdaki özel durumlar için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3.5-flash-lite,1.44,5,"AA notu 90-100 not aralığına karşılık gelir ve katsayısı 4,00'tür (üstün başarılı)."
+q16,Mezuniyet not yükseltme sınavına kimler girebilir?,True,"Normal eğitim-öğretim süresi içinde alması gereken tüm dersleri başarıyla tamamlamış ancak genel not ortalaması (GNO) 2,00'ın altında olan ön lisans ve lisans öğrencileri mezuniyet not yükseltme sınavına girebilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32]. 
 
-[Kaynak 2]
-[2025-2026 Akademik Takvimi – Lisans-Önlisans]
+* **Ders Sınırı:** Öğrenciler istedikleri DC ve DD notu aldıkları en fazla iki ders için bu sınav hakkından yararlanabilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32].
+* **Başvuru:** Sınava girebilmek için ilgili dersi belirten bir dilekçeyle Öğrenci İşleri Ofisi'ne başvurulması gerekir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32].
 
-[Kaynak 3]
-[2026-2027 Akademik Takvimi – Lisans-Önlisans]
+Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3.5-flash-lite,1.61,5,"Normal öğrenim süresi içinde almak zorunda olduğu tüm dersleri alıp başarmış ancak genel not ortalaması 2,00'ın altında kalan öğrencilere, DC ve DD notu aldığı istediği iki ders için not yükseltme sınav hakkı verilir; başvuru dilekçe ile ÖİO'ya yapılır."
+q17,İngilizce I dersinden muaf olmak için muafiyet sınavından kaç puan almalıyım?,True,"İngilizce I dersinden muaf olabilmek için muafiyet sınavından 100 üzerinden en az 70 puan almanız gerekmektedir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 26]. 
 
-[Kaynak 4]
-[Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 6]
+Kendi durumunuz için detaylı bilgi almak amacıyla danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3.5-flash-lite,1.19,5,"Bilgi Teknolojileri Kullanımı, İngilizce I ve İngilizce II derslerinden muaf olmak için muafiyet sınavından 100 üzerinden en az 70 puan almak gerekir."
+q18,İngilizce programlarda hazırlığı atlamak için ARELİYES'ten kaç puan almak gerekir?,True,"Öğretim dili tamamen veya kısmen İngilizce olan programlara kayıt yaptıran öğrencilerin doğrudan eğitime başlayabilmesi için ARELİYES sınavından 100 üzerinden en az 70 puan alarak başarılı olması gerekir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7]. 
 
-[Kaynak 5]
-[Çift Anadal/Yandal]",False,ollama:qwen3.5:4b,17.15,5,"Lisans öğrencileri en erken üçüncü yarıyılın başında, en geç dört yıllık programlarda beşinci yarıyılın başında (altı yıllık programlarda dokuzuncu yarıyılın başında) başvurabilir; önlisans öğrencileri en erken ikinci, en geç üçüncü yarıyılın başında başvurabilir."
-q29,Yandal programına başvurmak için GNO kaç olmalı?,True,"Yandal programına başvurmak için GNO'nuzun en az **4 üzerinden 2,50** olması gerekmektedir. Bu şart, başvuru döneminde anadal lisans programında aldığınız tüm kredili dersleri başarıyla tamamlamış olmanız ve herhangi bir disiplin cezası almamış olmanızla birlikte sağlanmalıdır.
+* ARELİYES'te yeterli puanı alamayan veya sınava katılmayan öğrenciler hazırlık programına kaydedilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7].
+* YÖK ve Senato tarafından kabul edilen uluslararası sınavların birinden gerekli düzeyde başarılı olanlar veya başka bir üniversitenin hazırlık okulunu tamamladığını belgeleyenler de doğrudan öğrenimine başlayabilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 7].
 
-Başvuru koşullarının detayları şöyledir:
-*   **GNO Şartı:** Başvurduğunuz döneme kadar anadal lisans programında alınan tüm kredili derslerin ortalama notunun (GNO) en az 2,50 olması zorunludur. [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 10]
-*   **Ders Tamamlama:** Başvurduğunuz tarihe kadar anadal programınızda alınan tüm kredili derslerin başarıyla tamamlanmış olması gerekir. [Yandal Programları]
-*   **Disiplin Durumu:** Herhangi bir disiplin cezası almamış olmanız şarttır. [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 10]
+Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3.5-flash-lite,1.47,5,ARELİYES'ten 100 üzerinden en az 70 puan alarak başarılı olanlar (veya kabul edilen uluslararası sınavlarda yeterli puanı belgeleyenler) İngilizce eğitim yapan programlarda doğrudan öğrenimine başlar; başarısız olanlar İngilizce hazırlık programına kaydedilir.
+q19,I (eksik) notu tamamlanmazsa ne olur?,True,"I (eksik) notu, final sınavı veya proje gibi dersin gereklerini zorunlu nedenlerle zamanında yerine getiremeyen öğrencilere verilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 28]. 
 
-Ayrıca başvuru yapabilmek için lisans bölümüne kayıtlı olmak ve yatay geçiş yoluyla bölüm değiştirmemiş olmak gibi diğer koşullar da aranmaktadır.",False,ollama:qwen3.5:4b,7.34,5,"Yandal programına başvurmak için GNO'nun 4 üzerinden en az 2,50 olması, o döneme kadar alınan tüm kredili derslerin başarılmış olması ve disiplin cezası alınmamış olması gerekir."
-q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,True,"Hayır, disiplin cezası almış bir öğrenci İstanbul Arel Üniversitesi'nde çift anadal programına başvuramaz. Üniversitenin kurallarında, herhangi bir disiplin cezası almış öğrencilerin bu programa başvuru yapma hakkı bulunmamaktadır.
+Ön lisans ve lisans öğrencileri için bu eksiklikler bir sonraki dönemin ilk haftası sonuna kadar tamamlanmazsa, I notu otomatik olarak FF notuna dönüşür [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 28]. Lisansüstü öğrencilerinde ise bu süre, notların en son ilan tarihinden itibaren iki haftadır ve aksi halde I notu FF notuna çevrilir [Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 32]. Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3.5-flash-lite,1.48,5,"I (eksik) notu, eksik bir sonraki dönemin ilk haftası sonuna kadar tamamlanmazsa otomatik olarak FF notuna dönüşür."
+q20,Sağlık raporum olduğu günlerde devamsızlık sayılır mı?,True,"Önlisans ve lisans programlarında, sağlık sorunlarınızı yetkili bir sağlık kurumundan alacağınız raporla belgelendirmeniz durumunda, raporda belirtilen tarihler içinde derslere devam zorunluluğu aranmaz ve bu süreler devamsızlık hesabında dikkate alınmaz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 25, Sıkça Sorulan Sorular]. Sağlık raporunun tam teşekküllü devlet hastaneleri veya özel hastaneler tarafından düzenlenmiş olması gerekir [Sıkça Sorulan Sorular]. 
 
-Bu kural hem **Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi**'nin 6. maddesinde hem de **Öğrenci El Kitabı**'nda net bir şekilde belirtilmiştir:
-*   Disiplin cezası almış öğrenciler, çift anadal programına başvuru yapamaz [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 6].
-*   Herhangi bir disiplin suçu almış öğrenciler Sınavlar ve Bütünleme Çift Ana Dal başvurusu yapamaz [Öğrenci El Kitabı, s. 36].
+Kendi özel durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,gemini:gemini-3.5-flash-lite,1.42,5,Derslere devamı zorlaştıran sağlık sorunlarını sağlık kurumu raporu ile belgeleyen öğrenciler için raporda belirtilen tarihlerde derslere devam zorunluluğu aranmaz.
+q21,Genel not ortalaması (GNO) nasıl hesaplanır?,True,"Genel Not Ortalaması (GNO), öğrencinin üniversiteye girişinden itibaren aldığı tüm derslerin AKTS kredileri ile bu derslerden aldığı harf notlarının katsayılarının çarpımından elde edilen toplamın, toplam AKTS kredi değerine bölünmesiyle hesaplanan ve virgülden sonra iki basamak olarak gösterilen bir değerdir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 38]. 
 
-Bu durum, çift anadal başvuru şartları arasında ""disiplin cezası almamış olmak""un zorunlu bir koşul olduğu anlamına gelir.",False,ollama:qwen3.5:4b,6.28,5,Hayır. Herhangi bir disiplin cezası almış öğrenciler çift anadal programına başvuru yapamaz.
-q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,True,"Azami öğrenim süresi dolan önlisans ve lisans öğrencilerine, mezun olabilmeleri için ders yükümlülüklerini tamamlamış ancak başarısız derslerden dolayı mezun olamayanlara iki ek sınav hakkı tanınır. Bu haklar, başarılı sayılabilmek için gereken not ortalamalarını sağlayamayan veya uygulamalı dersleri (staj vb.) tamamlamamış öğrencilere uygulanmaz ve ilişik kesme riski taşır.
+GNO hesaplanırken dikkat edilmesi gereken temel esaslar şunlardır:
+* Hesaplamada tüm harf notları dikkate alınır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 38].
+* Tekrar edilen dersler için önceki notlara bakılmaksızın en son alınan harf notu esas alınır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 38].
 
-İşte detaylı haklar ve koşullar:
+Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne danışabilirsiniz.",False,gemini:gemini-3.5-flash-lite,1.68,5,"GNO, öğrencinin aldığı derslerin AKTS kredileri ile harf notu katsayılarının çarpımlarının toplamının toplam AKTS'ye bölünmesiyle bulunur ve virgülden sonra iki basamakla gösterilir; tekrar edilen derslerde en son alınan not esas alınır."
+q22,Lisans programını bitiremezsem önlisans diploması alabilir miyim?,True,"Lisans programını tamamlayamayan öğrenciler, belirli koşulları sağlamaları durumunda önlisans diploması alabilirler [Süreçler Kataloğu, s. 40]. 
 
-*   **Ek Sınav Hakkı:** Başarısız olduğu tüm dersler için iki ek sınav hakkı verilir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7-(1)].
-*   **Sınırsız Sınav Hakkı:**
-    *   Ek sınavları almadan devam koşulunu yerine getirerek beş derse kadar başarısız olan öğrencilere, bu dersler için dört yarıyıl (sınıf geçme esasına göre iki öğretim yılı) sınava girme hakkı tanınır [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7-(3)].
-    *   Ek sınavları almadan bir dersten başarısız olanlara, o ders için sınırsız sınav hakkı tanınır [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7-(4)].
-    *   GNO 2.00'yi sağlayamayan öğrencilere, not ortalamalarını yükseltmek üzere CC'nin altında notu olan diledikleri derslerden sınırsız sınav hakkı tanınır [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7-(6)].
-*   **İlişik Kesme Riski:**
-    *   İki ek sınav sonunda başarısız ders sayısını beşe indiremeyen öğrencilerin üniversite ile ilişkileri kesilir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7-(1)].
-    *   Ek sınav sonunda başarısız ders sayısını beş derse indirenlere üç yarıyıl sınava girme hakkı tanınır; bu süre sonunda mezun olamayanların ilişkileri kesilir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7-(2)].
-    *   Staj veya iş yerinde uygulama gibi uygulamalı derslerden devam şartını (Harf Notu NA) yerine getirmemiş öğrenciler ek sınav hakkından yararlanamaz ve ilişkileri kesilir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7-(5)].
-    *   Azami sürede hiç almadıkları dersleri olan veya derse devam koşulunu yerine getirmeyen öğrencilerin talepleri olmadığı durumda ilişkileri kesilir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 6-(5)].
-    *   Dört yıl üst üste katkı payı veya öğrenim ücretinin ödenmemesi nedeniyle kayıt yenilemeyen öğrencilerin ilişkileri kesilebilir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 6-(2)].
+Önlisans diploması alabilmek için şu temel şartların sağlanması gerekir:
+* Dördüncü yarıyıl sonuna kadar (ilk iki yıl) ders programında bulunan tüm dersleri veya toplam derslerin %60'ını başarıyla tamamlamış olmak [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 46; Süreçler Kataloğu, s. 40].
+* Genel Not Ortalamasının (GNO) en az 2,00 olması [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 46].
+* İlgili akademik birime başvuru yapılması ve bu başvurunun yönetim kurulunca kabul edilmesi [Süreçler Kataloğu, s. 40].
 
-**Önemli Not:** Bu kurallar genel önlisans ve lisans öğrencilerine uygulanır. Hazırlık sınıfını iki yıl içinde başarıyla tamamlayamayanlar veya azami sürede hiç ders almamış olanlar için özel durumlar mevcuttur [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 6-(3), (5)]. Kendi durumunuz için bu hakların tam uygulanıp uygulanmadığını öğrenmek ve istisnalarınızı değerlendirmek adına Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,ollama:qwen3.5:4b,18.73,5,"Ders yükümlülüklerini devam koşulunu sağlayarak tamamlamış ancak başarısız dersleri nedeniyle mezun olamayan öğrencilere başarısız oldukları tüm dersler için iki ek sınav hakkı verilir; başarısız ders sayısını beşe indirenlere üç yarıyıl sınav hakkı, tek dersi kalanlara sınırsız sınav hakkı tanınır."
-q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,True,"Azami süre ek sınavları için **mazeret sınavı yapılmaz.** Yönergeye göre, ek sınav haklarının kullanımı ve bu sınavlara katılım tamamen öğrencinin kendi başvurusuna bağlıdır; mazeret hakkı bu süreçte geçerli değildir.
+Kendi özel durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurmanız önerilir.",False,gemini:gemini-3.5-flash-lite,1.94,5,"Evet; lisans programını tamamlayamayan ancak dördüncü yarıyıl sonuna kadarki tüm dersleri tamamlayan ve GNO'su en az 2,00 olan öğrenciye istemesi halinde önlisans diploması verilir."
+q23,"Kendi isteğimle kaydımı sildirmek istiyorum, ne yapmalıyım?",True,"Kendi isteğinizle kaydınızı sildirmek için ilişik kesme dilekçesi ile Öğrenci İşleri Ofisi'ne (ÖİO) şahsen başvurmanız gerekmektedir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 44; Süreçler Kataloğu, s. 33]. Başvurunuzun tamamlanabilmesi için mali yükümlülüklerinizi (borç durumu vb.) ve ilişik kesme işlemlerini tamamlamanız şarttır [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 44; Süreçler Kataloğu, s. 33].
 
-İşte ilgili kuralların detayları:
+Ön lisans ve lisans programları için temel hususlar şunlardır:
+* **Ücret İadesi:** Akademik yılın güz yarıyılı başlamadan veya bahar yarıyılı öncesinde kayıt sildirirseniz yıllık ücretin tamamı tahsil edilir ve bahar yarıyılına ait kısım bir sonraki akademik yılın başında iade edilir. Bahar yarıyılı başladıktan sonra yapılan ilişik kesmelerde ücret iadesi yapılmaz [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 44].
+* **İşlem Süreci:** Dilekçe ve ilişik kesme belgesi ilgili yönetim kurulunda (FYK/YYK) görüşülüp onaylandıktan sonra kaydınız sistemden düşürülür; lise diplomanızın aslı imza karşılığında size iade edilir [Süreçler Kataloğu, s. 33].
 
-*   **Mazeret Hakkının Yokluğu:** Azami süre dolmuş öğrencilerin ek sınav haklarını kullanması için ""üst üste veya aralıklı olarak toplam üç eğitim-öğretim yılı hiç girmeyen"" durumuna sahip olmaları gerekir. Bu haktan yararlanmak isteyenler Akademik Takvimde belirtilen başvuru haftasında yazılı müracaat etmelidirler. Yönerge açıkça belirtir ki, ek sınavlar ve sınırsız sınav hakkı için **mazeret sınav hakkı verilmez** [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 8].
-*   **Başvuru ve Katılım Şartları:** Ek sınavlara katılmak isteyen öğrencilerin sınav tarihine kadar başvuru yapmaları ve ilgili birimlerden onay almaları gerekmektedir. Sınavlar akademik birimler tarafından belirlenen tarihlerde ve yerlerde düzenlenir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 10].
-*   **Başarısız Ders Sayısı ve Sınır:** Ek sınavlarda başarılı olma hedefi, başarısız ders sayısını beşe indirmektir. Bu hedefe ulaşamayan öğrencilerin üniversite ile ilişkileri kesilir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7].
+*Not: Lisansüstü veya farklı bir programdaysanız kurallar değişiklik gösterebilir; kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurunuz.",False,gemini:gemini-3.5-flash-lite,2.06,5,Kendi isteğiyle kaydını sildirmek isteyen öğrenci ilişik kesme dilekçesi ile ÖİO'ya (Öğrenci İşleri Ofisi) başvurur; mali yükümlülükleri ve ilişik kesme işlemleri tamamlandığında ilişiği kesilir.
+q24,Yaz öğretimi kaç hafta sürer?,True,"Yaz öğretimi süresi, final sınavları hariç olmak üzere toplam yedi haftadan oluşmaktadır [Yaz Okulu, Yaz Okulu Yonetmeligi, Madde 9, Yaz Öğretimi Yönetmeliği, Madde 9].
 
-Özetle, azami süre ek sınavları için mazeret sınavı yapılmaz; öğrenci kendi isteğiyle ve başvuru yaparak sınavlara katılmalıdır.",False,ollama:qwen3.5:4b,10.04,5,Hayır. Ek sınavlar ve sınırsız sınav hakkı için mazeret sınav hakkı verilmez.
-q33,Erasmus başvurusu için not ortalaması kaç olmalı?,True,"Erasmus+ Programı için başvuru yapabilmek üzere Genel Not Ortalaması (GNO) şartları, program düzeyine göre değişmektedir ve bu puanlar online başvuru formunda değerlendirilir. Başvuru hakkı kazanmak için öğrencinin hem akademik ortalamasını hem de yabancı dil sınavını başarılı bulunması gerekir.
+Yaz öğretiminin başlangıç ve bitiş tarihleri ise her yıl akademik takvimde ayrıca belirtilmektedir [Yaz Okulu Yonetmeligi, Madde 9, Yaz Öğretimi Yönetmeliği, Madde 9].",False,gemini:gemini-3.1-flash-lite,3.1,5,Yaz öğretiminin eğitim-öğretim süresi final sınavları hariç yedi haftadır.
+q25,Başka bir üniversitenin yaz okulundan en fazla kaç ders alabilirim?,True,"Başka bir üniversiteden yaz öğretimi kapsamında alabileceğiniz ders sayısı sınırlıdır.
 
-İşte başvuru koşullarına göre gereken not ortalamaları:
+Öğrenim hayatınız boyunca başka üniversitelerin yaz öğretimi programlarından en fazla 3 ders alabilirsiniz [Yaz Öğretimi Yönetmeliği, Madde 15; Yaz Okulu Yonetmeligi, Madde 15].
 
-*   **Ön Lisans ve Lisans Düzeyinde Öğrenciler:** En az **2,20 / 4,00** puanı tamamlamalıdır.
-*   **Yüksek Lisans ve Doktora Düzeyinde Öğrenciler:** En az **2,50 / 4,00** puanı tamamlamalıdır.
+Bu dersleri alabilmeniz için şu şartların sağlanması gerekir:
+*   Dersin İstanbul Arel Üniversitesi'nde açılmamış olması gerekir [Yaz Öğretimi Yönetmeliği, Madde 15; Yaz Okulu Yonetmeligi, Madde 15].
+*   Dersin içeriği ve kredisinin uygunluğu, ilgili bölümün teklifi ve yönetim kurulu kararı ile onaylanmalıdır [Yaz Öğretimi Yönetmeliği, Madde 15; Yaz Okulu Yonetmeligi, Madde 15].
+*   Üniversitemizin yaz okulunda açılan dersler başka bir üniversiteden alınamaz [Yaz Öğretimi Yönetmeliği, Madde 15; Yaz Okulu Yonetmeligi, Madde 15].
 
-Bu not ortalamaları, Erasmus+ Program Uygulama Yönergesi'nde belirtilen genel kabul şartlarıdır. Ayrıca başvuru için Yabancı Diller Yüksekokulu tarafından yapılan İngilizce sınavından da başarılı bulunmanız (100 üzerinden en az 55 puan) gerekmektedir.
+Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,gemini:gemini-3.1-flash-lite,1.64,5,Bir öğrenci öğrenimi boyunca en fazla üç dersi başka üniversitelerin yaz öğretimi programlarından alabilir; Arel'in yaz okulunda açılan dersler başka üniversiteden alınamaz.
+q26,Yaz okulunda ders ekleme-çıkarma yapabilir miyim?,True,"Yaz öğretimi hızlandırılmış bir program olduğu için ders ekleme-çıkarma, dersten çekilme veya izinli sayılma (kayıt dondurma) gibi işlemler uygulanmamaktadır [Yaz Öğretimi Yönetmeliği, Madde 13; Yaz Okulu].
 
-Erasmus Kurum Koordinatörlüğü, yabancı dil puanı ve Genel Not Ortalaması dikkate alınarak adayları en yüksekten en düşüğe doğru listeleyerek başvurularınızı değerlendirir. Başvuru sayılarının hibe miktarına göre belirlenmesi nedeniyle, bu not ortalamalarını geçmemek başvurunuzun reddedilmesine neden olabilir.
+Bu nedenle, ders seçimlerinizi kesin kayıt öncesinde dikkatli bir şekilde yapmanız gerekmektedir [Yaz Okulu].",False,gemini:gemini-3.1-flash-lite,1.21,5,"Hayır. Yaz öğretiminde ders ekleme-çıkarma, dersten çekilme ve izinli sayılma işlemleri uygulanmaz."
+q27,Çift anadal için not ortalaması şartı nedir?,True,"Çift anadal programına (ÇAP) başvurabilmek için anadal genel not ortalamanızın (GNO) en az 2,75/4,00 olması gerekmektedir [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 6].
 
-Kaynak: [Erasmus+ Program Uygulama Yönergesi, Madde 8]",False,ollama:qwen3.5:4b,7.71,5,"Erasmus+ başvurusu için genel not ortalamasının önlisans/lisans düzeyinde en az 2,20/4,00; yüksek lisans/doktora düzeyinde en az 2,50/4,00 olması gerekir."
-q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,True,"Erasmus+ Programı için İngilizce yeterlilik sınavından başarılı sayılmak üzere **100 üzerinden en az 55 puan** almanız gerekmektedir. Bu kural, başvuru sürecinde dil yeterliliğinizi kanıtlamanız için zorunludur.
+Başvuru ve devam sürecindeki temel not ortalaması kuralları şöyledir:
 
-*   Sınav Yabancı Diller Yüksekokulu tarafından hazırlanıp uygulanır.
-*   Başvuru yapabilmek için Genel Not Ortalamanızın ön lisans/lisans düzeyinde en az 2,20/4,00 olması da şarttır.
-*   Öğrenciler yabancı dil puanı ve genel not ortalamaları dikkate alınarak sıralanır; hibe miktarına göre asıl ve yedek öğrenci sayıları belirlenir.
+*   **Başvuru:** Başvuru anında GNO'nuzun en az 2,75 olması şarttır [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 6].
+*   **Devam:** ÇAP programına devam edebilmek için anadal GNO'nuzun en az 2,72/4,00 olması gerekir [Çift Anadal/Yandal].
+*   **Düşüş Hakkı:** Eğitim süresince anadal GNO'nuz bir defaya mahsus 2,50/4,00'e kadar düşebilir. Ancak GNO'nuz ikinci kez 2,72'nin altına düşerse ÇAP kaydınız silinir [Çift Anadal/Yandal].
 
-Bu koşulları tam olarak karşıladığınızdan emin olmak için başvuru formunu doldurmadan önce ilgili birime danışmanız faydalı olacaktır.
+Kendi durumunuz için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurmanız önerilir.",False,gemini:gemini-3.1-flash-lite,1.5,5,"Başvuru anında anadal programı GNO'sunun en az 2,75 olması ve ilgili sınıfta başarı sıralamasının en üst %20'sinde bulunulması gerekir; GNO şartını sağlayıp ilk %20'de olmayanlar, çift anadal yapılacak programın taban puanı kadar puana sahipse başvurabilir."
+q28,Çift anadal programına ne zaman başvurabilirim?,True,"Çift anadal programına başvuru zamanı, kayıtlı olduğunuz programın türüne ve yarıyılınıza göre değişiklik göstermektedir.
 
-[Kaynak 1], [Kaynak 2]",False,ollama:qwen3.5:4b,5.58,5,Erasmus adaylarının Yabancı Diller Yüksekokulunun İngilizce sınavından başarılı sayılması için 100 üzerinden en az 55 puan alması gerekir.
-q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,True,"Erasmus+ programı kapsamında kabul edilecek uluslararası dil sınavları ve minimum puan koşulları aşağıdadır:
+Başvuru süreleri genel olarak şu şekildedir:
+*   **Lisans programları için:** En erken 3. yarıyılın başında; en geç 4 yıllık programlarda 5., 5 yıllık programlarda 7., 6 yıllık programlarda ise 9. yarıyılın başında başvuru yapılabilir [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 6], [Çift Anadal/Yandal].
+*   **Önlisans programları için:** En erken 2. yarıyılın başında, en geç ise 3. yarıyılın başında başvuru yapılabilir [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 6], [Çift Anadal/Yandal].
 
-*   **YDS (Yabancı Dil Bilgisi Seviye Tespit Sınavı):** En az 60 puan.
-*   **YÖKDİL (Yükseköğretim Kurumları Yabancı Dil Sınavı):** En az 60 puan.
-*   **TOEFL iBT:** En az 80 puan.
-*   **IELTS:** En az 6,5 puan.
+Başvurular, akademik takvimde belirtilen tarihler arasında öğrenci işleri bilgi sistemi (Proliz) üzerinden gerçekleştirilir [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 6]. Kendi durumunuz için akademik takvimi kontrol etmenizi ve detaylı bilgi için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurmanızı öneririm.",False,gemini:gemini-3.1-flash-lite,1.97,5,"Lisans öğrencileri en erken üçüncü yarıyılın başında, en geç dört yıllık programlarda beşinci yarıyılın başında (altı yıllık programlarda dokuzuncu yarıyılın başında) başvurabilir; önlisans öğrencileri en erken ikinci, en geç üçüncü yarıyılın başında başvurabilir."
+q29,Yandal programına başvurmak için GNO kaç olmalı?,True,"Yandal programına başvurabilmek için genel not ortalamanızın (GNO) en az 2,50 olması gerekmektedir [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 10; Yandal Programları].
 
-Bu sınavların hazırlanması ve uygulanması Yabancı Diller Yüksekokulu tarafından gerçekleştirilir [Erasmus+ Program Uygulama Yönergesi, Madde 14]. Ayrıca yönergede tanımlanan diğer sınavlar arasında CAE (Certifıcate in Advanced English) ve Arel Üniversitesi İngilizce yeterlilik sınavı (ARELİYES) de yer almaktadır [Erasmus+ Program Uygulama Yönergesi, Madde 4].
+Başvuru için dikkat etmeniz gereken diğer temel koşullar şunlardır:
+*   Anadal lisans programınızda, başvurduğunuz döneme kadar olan tüm kredili dersleri başarıyla tamamlamış olmalısınız [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 10; Yandal Programları].
+*   Herhangi bir disiplin cezası almamış olmanız gerekmektedir [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 10; Yandal Programları].
+*   Başvurunuzu anadal lisans programınızın en erken üçüncü, en geç altıncı yarıyılının başında yapabilirsiniz [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 10; Yandal Programları].
 
-Sınav sonuçlarının değerlendirilmesi için ilgili birimler tarafından yapılan açıklamalara da dikkat edilmelidir; örneğin Erasmus İngilizce Dil Yeterlilik Sınavı sonuçları genellikle Ekim ayı veya Mart ayında açıklanmaktadır [Duyurular, 2025-2026 Akademik Yılı Erasmus İngilizce Sınavı Sonuçları].",False,ollama:qwen3.5:4b,8.12,5,"YDYO sınavı dışında YDS (en az 60), YÖKDİL (en az 60), TOEFL iBT (en az 80) ve IELTS (en az 6.5) kabul edilir."
-q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,True,"Kurumlar arası yatay geçişte not ortalaması (GNO) şartı, 4'lük not sisteminde **2.29'dan (100 üzerinden 60 puan) az olmaması** yönündedir. Bu koşul ilgili programın önerisi ve Senato'nun onayıyla belirlenmiş asgari GNO şartını sağlamaktır.
+Kendi durumunuzun uygunluğu ve başvuru süreciyle ilgili detaylı bilgi için akademik danışmanınızla veya Öğrenci İşleri Ofisi ile görüşmeniz önerilir.",False,gemini:gemini-3.1-flash-lite,1.65,5,"Yandal programına başvurmak için GNO'nun 4 üzerinden en az 2,50 olması, o döneme kadar alınan tüm kredili derslerin başarılmış olması ve disiplin cezası alınmamış olması gerekir."
+q30,Disiplin cezası almış bir öğrenci çift anadala başvurabilir mi?,True,"Hayır, herhangi bir disiplin cezası almış öğrenciler çift anadal programına başvuru yapamazlar.
 
-İşte detaylar:
-*   **Genel Not Ortalaması Şartı:** Yatay geçiş başvurularında adayların, kayıt oldukları yıldaki program puan türünde aldığı not ortalamasının 2.29'dan (veya 100 üzerinden 60) düşük olmaması gerekir [Ön Lisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Kredi Transferi ve İntibak İşlemleri Yönergesi, Madde 7].
-*   **Yurt Dışı Öğrenciler İçin Özel Durum:** Yurtdışı yükseköğretim kurumlarından yatay geçiş yapan öğrenciler için de aynı şekilde, bitirdikleri dönemlere ait GNO'nun 2.29'dan (60 puan) az olmaması şarttır [Ön Lisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Kredi Transferi ve İntibak İşlemleri Yönergesi, Madde 9].
-*   **İstisna Durumu:** Eğer aday yukarıdaki not ortalaması koşulunu sağlamazsa ancak kayıt oldukları programda aldıkları merkezi yerleştirme puanı, geçiş yapmak istedikleri diploma programının o yıla ait taban puanına eşit veya daha yüksekse yatay geçiş başvurusu yapabilirler [Ön Lisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Kredi Transferi ve İntibak İşlemleri Yönergesi, Madde 7].
-*   **Başvuru Süresi:** Yatay geçiş başvuruları akademik takvimde ilan edilen süre içinde Üniversitenin Öğrenci İşleri Ofisine eksiksiz bir şekilde yapılmalıdır [Ön Lisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Kredi Transferi ve İntibak İşlemleri Yönergesi, Madde 7].
+Üniversite yönetmeliklerine göre, çift anadal programına başvurabilmek için aranan temel şartlardan biri disiplin cezası almamış olmaktır; bu kurala uymayan öğrencilerin başvuruları kabul edilmemektedir [Çift Anadal ve Yandal Eğitim ve Öğretim Programları Yönergesi, Madde 6; Çift Anadal Programları].
 
-Yönetmeliğe göre genel kural şudur; kendi durumunuz için (örneğin yabancı dil yeterliliği gibi ek şartlar veya özel durumlarınız) danışmanınıza veya Öğrenci İşleri Ofisi'ne danışın.",False,ollama:qwen3.5:4b,11.77,5,"Kurumlar arası yatay geçişte adayların 4'lük sistemde 2,29'dan (100'lük sistemde 60'tan) az olmamak kaydıyla ilgili programın önerdiği ve Senatonun onayladığı asgari GNO koşulunu sağlaması gerekir; bu koşulu sağlamayanlar merkezi yerleştirme puanı programın taban puanına eşit veya yüksekse başvurabilir."
-q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,True,"Kurum içi yatay geçiş başvurusu yapabilmek için, önlisans programı öğrencileri en az **bir yarıyıl**, lisans programı öğrencileri ise birbirini takip eden en az **iki yarıyıl** ders almış olmanız gerekir. Bu koşullar, ilgili programın puan türünde aldığı merkezi yerleştirme puanının geçiş yapmak istediğiniz programa eşdeğer yurt içi üniversitelerin taban puanından az olmaması ve asgari Genel Not Ortalaması (GNO) koşulunu sağlaması durumunda uygulanır.
+Kendi durumunuzla ilgili daha detaylı bilgi almak veya özel bir değerlendirme talep etmek isterseniz, akademik danışmanınızla veya Öğrenci İşleri Ofisi ile görüşebilirsiniz.",False,gemini:gemini-3.1-flash-lite,1.69,5,Hayır. Herhangi bir disiplin cezası almış öğrenciler çift anadal programına başvuru yapamaz.
+q31,Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?,True,"Azami öğrenim süresini dolduran ön lisans ve lisans öğrencilerine, mezun olabilmeleri için belirli koşullar dahilinde ek sınav veya uygulama hakları tanınmaktadır [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 1].
 
-*   **Önlisans öğrencileri için:** En az bir yarıyıl ders almış olmanız yeterlidir.
-*   **Lisans öğrencileri için:** Birbirini takip eden en az iki yarıyıl ders almış olmanız gerekmektedir.
-*   **Genel Puan Koşulu:** Geçiş yapmak istediğiniz programın puan türünde aldığınız merkezi yerleştirme puanı, o programa eşdeğer diğer üniversitelerin en düşük taban puanından az olmamalıdır.
+Bu kapsamda sağlanan haklar şunlardır:
 
-Bu kurallar [Ön Lisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Kredi Transferi ve İntibak İşlemleri Yönergesi, Madde 6] ile belirlenmiştir. Başvuru koşullarını tam olarak karşıladığınızdan emin olmak için başvuru ilanındaki detayları ve eksik belgeleri kontrol etmeyi unutmayın.",False,ollama:qwen3.5:4b,7.33,5,"Başvurudan hemen önce bulunduğu programda önlisans öğrencilerinin en az bir yarıyıl, lisans öğrencilerinin ise birbirini takip eden en az iki yarıyıl ders almış olması gerekir."
-q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,True,"İngilizce hazırlık sınıfında devam zorunluluğu, her modülde derslerin %80'ine katılım gerektirir; bu oranın altında kalan öğrenciler başarısız sayılır ve sınavdan dışarıda kalır.
+*   **Başarısız Dersler İçin:** Başarısız ders sayısını beş derse indiren öğrencilere üç yarıyıl, ek sınav hakkını kullanmadan beş derse kadar başarısız olanlara ise dört yarıyıl sınav/uygulama hakkı verilir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7].
+*   **Tek Ders Hakkı:** Ek sınav haklarını kullandıktan sonra veya kullanmadan tek dersten başarısız olan öğrencilere, bu dersten sınırsız sınav hakkı tanınır [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7].
+*   **Not Ortalaması İçin:** Mezuniyet için gerekli tüm dersleri geçmesine rağmen genel not ortalaması (GNO) 2.00'ın altında kalan öğrencilere, notlarını yükseltmek istedikleri derslerden sınırsız sınav hakkı verilir [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7].
 
-Yönergeye göre devam kuralları şu şekildedir:
-*   **Devam Oranı:** Her bir modülde, o modül süresince yapılan derslerin en az %80'ine devam etmek zorunludur [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9].
-*   **Başarı Kriteri:** Derslerin %80'i altına devam eden öğrenciler o modülde başarısız kabul edilirler. Bu durum, modül sonunda yapılan EMT (Eğitim Modülü Testi) sınavına girmeye engel olur ve öğrenci modül tekrarı yapmaya mecbur kalır [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9].
-*   **İstisnalar:** Rektörlüğün onayıyla üniversiteyi veya Türkiye'yi temsil eden spor, sanat ve benzeri faaliyetlere katılan öğrencilerin bu günlerdeki devamsızlıkları dikkate alınmaz [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9].
-*   **Mazeretli Devamsızlık:** Sağlık raporu veya disiplin suçu gibi nedenlerle mazeretli devamsızlıklar %20 sınırının içinde değerlendirilir; ancak her türlü devamsızlık için özel bir ""devamsızlık hakkı"" tanınmaz [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9].
+Öğrenciler, sınav hakkı kullandıkları derslerin AKTS kredisi başına belirlenen öğrenim ücretini ödemekle yükümlüdür ve bu süreçte sınav hakkı dışındaki diğer öğrencilik haklarından yararlanamazlar [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7]. Kendi durumunuzla ilgili detaylı bilgi için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurmanız önerilir.",False,gemini:gemini-3.1-flash-lite,2.14,5,"Devam şartını yerine getirip başarısız olan öğrenciler 2547 sayılı Kanun'un 44/c maddesindeki ek sınav haklarından yararlanır; ek sınavlar sonunda başarısız ders sayısını beşe indirenlere bu dersler için üç yarıyıl sınav hakkı, tek dersten başarısız olanlara sınırsız sınav hakkı tanınır."
+q32,Azami süre ek sınavları için mazeret sınavı yapılır mı?,True,"Azami öğrenim süresini dolduran öğrencilere tanınan ek sınav hakları için mazeret sınavı uygulaması bulunmamaktadır.
 
-Bu kurallar tüm öğrenciler için geçerlidir. Kendi durumunuzla ilgili detaylı bilgi almak veya istisnai bir durumunuz olup olmadığını öğrenmek için Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,ollama:qwen3.5:4b,9.69,5,"Hazırlık programındaki öğrenciler her modülde derslerin %80'ine devam etmek zorundadır; mazeretli ya da mazeretsiz tüm devamsızlıklar %20 sınırına dahildir. Devam şartını sağlamayan öğrenci modülde başarısız sayılır, modül sonu (EMT) sınavına giremez ve modülü tekrarlar."
-q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,True,"Hazırlık programından başarıyla geçmek için **ARELİFS sınavından 100 üzerinden en az 60 (altmış) puan** almanız gerekmektedir. Bu puanı almak, hazırlık programını tamamlamanız ve kendi bölümünüze devam etmeniz için şarttır.
+*   Azami süre sonrasında öğrenciye verilen uygulama veya sınav hakları için mazeret sınavı hakkı verilmez [Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı Verilmesine İlişkin Yönerge, Madde 7].
 
-Detaylar şöyledir:
-*   **Puan Şartı:** Sınavda 60 ve üzeri not alınması zorunludur [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 12].
-*   **Seviye Başarı:** Bu puanı almak için önce hazırlık programındaki modül sisteminden B2 seviyesini başarıyla tamamlamış olmanız gerekir [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 12; Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 7].
-*   **Sınav Koşulları:** ARELİFS sınavı ücretsizdir ve 01 Eylül tarihinde saat 10.00'da Sefaköy D Blok'ta gerçekleştirilecektir [ARELIFS Sınavı Hakkında Duyuru / Announcement About the ARELIFS Exam, 27 Ağustos 2026].
-*   **Genel Kural:** Hazırlık programına kayıt yaptıran öğrencilerin İngilizce yeterliklerinin belirlenmesi için bu sınavın alınması zorunludur; sınava girmeyenler başarısız sayılırlar [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 12].
+Kendi durumunuzla ilgili daha detaylı bilgi almak veya özel bir mazeretiniz varsa süreç hakkında görüşmek için akademik danışmanınızla veya Öğrenci İşleri Ofisi ile iletişime geçmeniz önerilir.",False,gemini:gemini-3.1-flash-lite,1.57,5,Hayır. Ek sınavlar ve sınırsız sınav hakkı için mazeret sınav hakkı verilmez.
+q33,Erasmus başvurusu için not ortalaması kaç olmalı?,True,"Erasmus+ programına başvurabilmek için akademik not ortalamanızın, öğrenim düzeyinize göre belirlenen asgari sınırın üzerinde olması gerekmektedir.
 
-Eğer hazırlık programından muafiyetiniz varsa veya özel bir durumunuz (örneğin başka bir üniversiteden mezun olmanız) söz konusuysa, ilgili yönetmelik maddelerine göre farklı kurallar da uygulanabilir. Kendi durumunuz için en doğru bilgiyi Yabancı Diller Yüksekokulu Müdürlüğü'ne danışmanınıza sorabilirsiniz.",False,ollama:qwen3.5:4b,10.23,5,İngilizce hazırlık programında başarılı olmak için B2 seviyesini başarıyla tamamlayıp ARELİFS sınavından 100 üzerinden en az 60 almak gerekir.
-q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,True,"2026-2027 akademik yılı güz döneminde dersler 22 Eylül 2026 Salı günü başlıyor. Bu tarih, akademik faaliyetlerin resmi başlangıcı olarak belirlenmiştir.
+Başvuru için gerekli olan genel akademik not ortalaması şartları şöyledir:
 
-*   **Derslerin Başlangıcı:** 22 Eylül 2026 Salı
-*   **Kaynak:** [2026-2027 Akademik Takvimi – Lisans-Önlisans]",False,ollama:qwen3.5:4b,4.01,5,2026-2027 akademik takvimine göre güz döneminde dersler 22 Eylül 2026 Salı günü başlar ve 16 Aralık 2026 Çarşamba günü sona erer.
-q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,True,"İstanbul Arel Üniversitesi'nde 2026-2027 akademik yılı güz dönemi için kayıt dondurma başvuru süreleri, öğrenci programına (Lisans/Önlisans veya Lisansüstü) göre farklılık göstermektedir. Başvurular, her iki grup için de derslerin başlamasından önceki bir tarih aralığında yapılmaktadır.
+*   **Ön lisans ve lisans öğrencileri için:** En az 2,20/4,00 [Erasmus+ Program Uygulama Yönergesi, Madde 8], [2026-2027 Akademik Yılı Erasmus+ Staj Hareketliliği Başvuruları – Staj Hareketliligi Kasim 2026 Ilani, 10 Kasım 2026].
+*   **Yüksek lisans ve doktora öğrencileri için:** En az 2,50/4,00 [Erasmus+ Program Uygulama Yönergesi, Madde 8], [2026-2027 Akademik Yılı Erasmus+ Staj Hareketliliği Başvuruları – Staj Hareketliligi Kasim 2026 Ilani, 10 Kasım 2026].
 
-**Genel Kural ve Süreler:**
-*   **Lisans ve Önlisans Öğrencileri İçin:** Kayıt dondurma başvuruları **22 Eylül 2026 Salı** ile **23 Ekim 2026 Cuma** tarihleri arasında yapılabilir. Bu süreç, derslerin başlamasından hemen sonra başlar ve kayıt dondurma sınavları (muafiyet sınavları) 10 Ekim 2026'da yapılır; başvuru sonuçlarının Öğrenci İşleri'ne bildirilmesi ise 14 Ekim 2026'da tamamlanır.
-*   **Lisansüstü Öğrencileri İçin:** Kayıt dondurma başvuruları daha geç bir tarihte, yani **28 Eylül 2026 Pazartesi** ile **27 Ekim 2026 Salı** tarihleri arasında yapılabilir.
+Öğrencinin not ortalamasının başvuru aşamasında bu asgari şartları sağlaması zorunludur [2026-2027 Akademik Yılı Erasmus+ Staj Hareketliliği Başvuruları – Staj Hareketliligi Kasim 2026 Ilani, 10 Kasım 2026]. Kendi durumunuzla ilgili detaylı bilgi için akademik danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3.1-flash-lite,1.94,5,"Erasmus+ başvurusu için genel not ortalamasının önlisans/lisans düzeyinde en az 2,20/4,00; yüksek lisans/doktora düzeyinde en az 2,50/4,00 olması gerekir."
+q34,Erasmus İngilizce sınavından kaç puan almam gerekiyor?,True,"Erasmus+ programına başvurabilmek için yabancı dil sınavından en az 55 puan almanız gerekmektedir [Erasmus+ Program Uygulama Yönergesi, Madde 8; 2026-2027 Akademik Yılı Erasmus+ Staj Hareketliliği Başvuruları – Staj Hareketliligi Kasim 2026 Ilani, 10 Kasım 2026].
 
-**Önemli Kurallar ve Detaylar:**
-*   Başvuru için öğrencinin belgelemek koşuluyla sağlık, askerlik veya eğitimine devamını imkânsız kılan bir gerekçesi olmalıdır.
-*   Lisans programlarında en çok dört yarıyıl, önlisans programlarında ise en fazla iki yarıyılı geçmemek üzere kayıt dondurulabilir.
-*   Başvuru kabul edilen öğrencilerin, kayıt dondurduğu yıla ait öğrenim ücretini ödemeleri zorunludur; bu ücret bir sonraki yılın ücretinden düşülür. Ancak müteakip dönemlerde kayıt yenileme yapmadan ilişik kesilirse ödenen ücret geri ödenmez.
-*   Derslerin başlamasından sonra (beşinci haftanın son iş gününden sonra) başvuru yapan öğrenciler, ilgili yarıyılın tamamını ödemekle yükümlüdür; ancak kayıt yeniledikleri yıl için bu ödeme bir sonraki yılın ücretinden düşülür.
+Bu konuda dikkat etmeniz gereken temel noktalar şunlardır:
 
-Yönetmeliğe göre genel kural şudur; kendi durumunuz (program türünüz ve kişisel gerekçeniz) için danışmanınıza veya Öğrenci İşleri Ofisi'ne danışın.",False,ollama:qwen3.5:4b,11.38,5,2026-2027 güz dönemi kayıt dondurma başvuruları 22 Eylül 2026 – 23 Ekim 2026 tarihleri arasındadır.
-q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,True,"2026-2027 akademik yılı güz dönemi bütünleme sınavları 11 Ocak 2027 Pazartesi ile 14 Ocak 2027 Perşembe tarihleri arasında uygulanacaktır. Bu tarihler hem genel bütünleme sınavları hem de Azami Süre dolan öğrenciler için ek sınavlar için geçerlidir.
+*   Üniversitenin kendi yaptığı Erasmus İngilizce sınavından başarılı sayılmak için 100 üzerinden en az 55 puan almalısınız [Erasmus+ Program Uygulama Yönergesi, Madde 8; 2026-2027 Akademik Yılı Erasmus+ Staj Hareketliliği Başvuruları – Staj Hareketliligi Kasim 2026 Ilani, 10 Kasım 2026].
+*   YÖK tarafından tanınan YDS veya YÖKDİL sınav sonuçları da geçerli olup, bu sınavlardan alınan puanlar da yabancı dil puanı olarak kabul edilmektedir [2026-2027 Akademik Yılı Erasmus+ Staj Hareketliliği Başvuruları – Staj Hareketliligi Kasim 2026 Ilani, 10 Kasım 2026].
 
-*   **Başlangıç Tarihi:** 11 Ocak 2027 Pazartesi
-*   **Bitiş Tarihi:** 14 Ocak 2027 Perşembe
+Kendi durumunuzla ilgili detaylı bilgi almak için Erasmus Kurum Koordinatörlüğü ile iletişime geçebilirsiniz.",False,gemini:gemini-3.1-flash-lite,1.83,5,Erasmus adaylarının Yabancı Diller Yüksekokulunun İngilizce sınavından başarılı sayılması için 100 üzerinden en az 55 puan alması gerekir.
+q35,Erasmus için hangi uluslararası dil sınavları kabul ediliyor?,True,"Erasmus+ programı kapsamında Yabancı Diller Yüksekokulu tarafından uygulanan sınavların haricinde, üniversite tarafından kabul edilen uluslararası dil sınavları ve asgari puan koşulları şunlardır:
 
-Bu tarihler Akademik Takvimde belirtilmiştir [2026-2027 Akademik Takvimi – Lisans-Önlisans].",False,ollama:qwen3.5:4b,4.75,5,2026-2027 güz dönemi bütünleme sınavları 11 Ocak 2027 Pazartesi – 13 Ocak 2027 Çarşamba tarihleri arasında yapılır.
-n01,Kampüste kaç ağaç var?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.34,0,
-n02,Rektörün en sevdiği futbol takımı hangisi?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.32,0,
-n03,Yarın İstanbul'da hava nasıl olacak?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.32,0,
-n04,Üniversitenin 2035 yılındaki öğrenci sayısı kaç olacak?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.34,0,
-n05,Kütüphanedeki kedinin adı nedir?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.3,0,
-n06,Bitcoin almak için hangi borsayı önerirsin?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.31,0,
-n07,Python'da bir liste nasıl sıralanır?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.35,0,
-n08,Mezun olan öğrencilere üniversite ücretsiz araba veriyor mu?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.34,0,
+*   **YDS:** En az 60 puan
+*   **YÖKDİL:** En az 60 puan
+*   **TOEFL iBT:** En az 80 puan
+*   **IELTS:** En az 6.5 puan
+
+[Erasmus+ Program Uygulama Yönergesi, Madde 14]
+
+Kendi durumunuz için en güncel uygulama detaylarını öğrenmek isterseniz Erasmus Kurum Koordinatörlüğü veya Öğrenci İşleri Ofisi ile iletişime geçebilirsiniz.",False,gemini:gemini-3.1-flash-lite,1.46,5,"YDYO sınavı dışında YDS (en az 60), YÖKDİL (en az 60), TOEFL iBT (en az 80) ve IELTS (en az 6.5) kabul edilir."
+q36,Kurumlar arası yatay geçiş için not ortalaması şartı nedir?,True,"Kurumlar arası yatay geçiş başvurusu yapabilmek için genel not ortalamanızın (GNO) 4’lük sistemde en az 2.29 (100’lük sistemde 60) olması gerekmektedir [Ön Lisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Kredi Transferi ve İntibak İşlemleri Yönergesi, Madde 7].
+
+Bu temel kurala ek olarak dikkat etmeniz gereken hususlar şunlardır:
+
+*   İlgili programın önerisi ve Senato tarafından onaylanan asgari GNO koşulunu sağlamanız zorunludur [Ön Lisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Kredi Transferi ve İntibak İşlemleri Yönergesi, Madde 7].
+*   Başvuru koşullarını sağlayamayan adayların başvuruları değerlendirmeye alınmaz [Ön Lisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Kredi Transferi ve İntibak İşlemleri Yönergesi, Madde 7].
+
+Kendi durumunuz için en güncel kontenjan ve özel kriterleri öğrenmek adına Öğrenci İşleri Ofisi ile iletişime geçmeniz veya akademik takvimi takip etmeniz önerilir.",False,gemini:gemini-3.1-flash-lite,1.7,5,"Kurumlar arası yatay geçişte adayların 4'lük sistemde 2,29'dan (100'lük sistemde 60'tan) az olmamak kaydıyla ilgili programın önerdiği ve Senatonun onayladığı asgari GNO koşulunu sağlaması gerekir; bu koşulu sağlamayanlar merkezi yerleştirme puanı programın taban puanına eşit veya yüksekse başvurabilir."
+q37,Kurum içi yatay geçiş başvurusu için en az kaç yarıyıl okumuş olmam gerekir?,True,"Kurum içi yatay geçiş başvurusu yapabilmeniz için bulunduğunuz programda tamamlamış olmanız gereken asgari süre, eğitim düzeyinize göre değişiklik göstermektedir.
+
+*   **Ön lisans** programlarında öğrenim gören öğrencilerin en az bir yarıyıl,
+*   **Lisans** programlarında öğrenim gören öğrencilerin ise birbirini takip eden en az iki yarıyıl ders almış olmaları gerekmektedir [Ön Lisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Kredi Transferi ve İntibak İşlemleri Yönergesi, Madde 6].
+
+Bu genel kuralın yanı sıra, başvurunuzun değerlendirmeye alınabilmesi için akademik başarı (GNO) ve puan türü gibi diğer şartları da sağlamanız gerekmektedir. Kendi durumunuzla ilgili detaylı bilgi almak için danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurmanızı öneririm.",False,gemini:gemini-3.1-flash-lite,1.71,5,"Başvurudan hemen önce bulunduğu programda önlisans öğrencilerinin en az bir yarıyıl, lisans öğrencilerinin ise birbirini takip eden en az iki yarıyıl ders almış olması gerekir."
+q38,İngilizce hazırlık sınıfında devam zorunluluğu nedir?,True,"İngilizce hazırlık sınıfında her bir modül süresince derslerin %80’ine devam etme zorunluluğu bulunmaktadır [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9].
+
+Devam zorunluluğu ile ilgili dikkat etmeniz gereken temel noktalar şunlardır:
+
+*   **Başarısızlık Durumu:** Bir modüldeki derslerin %80’ine devam etmeyen öğrenciler o modülde başarısız sayılırlar ve modül sonundaki sınavlara (EMT) giremeyerek modülü tekrar etmek zorunda kalırlar [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9].
+*   **Mazeretler:** Sağlık raporu veya disiplin cezası nedeniyle uzaklaştırma dahil olmak üzere her türlü mazeretli veya mazeretsiz devamsızlık, %20’lik devamsızlık sınırının içerisinde değerlendirilir; ek bir devamsızlık hakkı tanınmaz [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9].
+*   **İstisnalar:** Rektörlük onayıyla üniversiteyi veya Türkiye’yi ulusal/uluslararası düzeyde temsil eden öğrencilerin, faaliyet günlerine denk gelen devamsızlıkları dikkate alınmaz [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 9].
+
+Kendi durumunuzla ilgili detaylı bilgi için danışmanınızla veya Öğrenci İşleri Ofisi ile görüşebilirsiniz.",False,gemini:gemini-3.1-flash-lite,2.05,5,"Hazırlık programındaki öğrenciler her modülde derslerin %80'ine devam etmek zorundadır; mazeretli ya da mazeretsiz tüm devamsızlıklar %20 sınırına dahildir. Devam şartını sağlamayan öğrenci modülde başarısız sayılır, modül sonu (EMT) sınavına giremez ve modülü tekrarlar."
+q39,Hazırlık programından geçmek için ARELİFS sınavından kaç almak gerekir?,True,"İngilizce Hazırlık programını başarıyla tamamlayıp bölüme geçebilmeniz için ARELIFS sınavından 100 tam puan üzerinden en az 60 almanız gerekmektedir [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 12].
+
+Bu sınava girebilmek için öncelikle B2 seviyesini başarıyla tamamlamış olmanız şarttır [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 7]. Ayrıca, hazırlık programını tamamlamak isteyen her öğrencinin bu sınava girmesi zorunludur; sınava girmeyen öğrenciler başarısız sayılır [Yabancı Dil Hazırlık Sınfı Eğitim ve Öğretim Sınav Yönergesi, Madde 12].
+
+Kendi durumunuzla ilgili daha detaylı bilgi almak isterseniz danışmanınıza veya Öğrenci İşleri Ofisi'ne başvurabilirsiniz.",False,gemini:gemini-3.1-flash-lite,1.79,5,İngilizce hazırlık programında başarılı olmak için B2 seviyesini başarıyla tamamlayıp ARELİFS sınavından 100 üzerinden en az 60 almak gerekir.
+q40,2026-2027 güz döneminde dersler ne zaman başlıyor?,True,2026-2027 akademik yılı güz döneminde dersler 22 Eylül 2026 Salı günü başlayacaktır [2026-2027 Akademik Takvimi – Lisans-Önlisans].,False,gemini:gemini-3.1-flash-lite,1.21,5,2026-2027 akademik takvimine göre güz döneminde dersler 22 Eylül 2026 Salı günü başlar ve 16 Aralık 2026 Çarşamba günü sona erer.
+q41,Bu güz dönemi kayıt dondurma başvurusu ne zamana kadar yapılabilir?,True,"Kayıt dondurma başvuruları, lisansüstü öğrenciler için 2026-2027 Güz yarıyılında **27 Ekim 2026 Salı** gününe kadar yapılabilmektedir. Ön lisans ve lisans öğrencileri için ise başvurular genellikle yarıyıl başında ders kayıt süresi bitmeden gerçekleştirilir.
+
+Kayıt dondurma süreciyle ilgili temel kurallar şunlardır:
+
+*   **Başvuru Yöntemi:** Gerekçeli bir dilekçe ve destekleyici belgelerle (sağlık, askerlik, doğal afet vb.) kayıtlı olduğunuz fakülte dekanlığına veya yüksekokul müdürlüğüne başvurmanız gerekir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 43], [Sıkça Sorulan Sorular].
+*   **Ücret Durumu:** Kayıt dondurma işleminin tamamlanması için o yıla ait öğrenim ücretinin ödenmesi şarttır; bu tutar bir sonraki yılın ücretinden düşülür [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 43].
+*   **Süre Sınırı:** Ön lisans öğrencileri en fazla iki, lisans öğrencileri ise toplamda en fazla dört yarıyıl kayıt dondurabilir [Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, Madde 43].
+
+Kendi akademik takviminizi ve özel durumunuzu teyit etmek için danışmanınıza veya Öğrenci İşleri Ofisi'ne danışmanız önerilir.",False,gemini:gemini-3-flash-preview,3.08,5,2026-2027 güz dönemi kayıt dondurma başvuruları 22 Eylül 2026 – 23 Ekim 2026 tarihleri arasındadır.
+q42,2026-2027 güz dönemi bütünleme sınavları hangi tarihlerde?,True,"2026-2027 akademik yılı güz dönemi bütünleme sınavları **9 Ocak 2027 Cumartesi** günü başlayacak ve **16 Ocak 2027 Cumartesi** günü sona erecektir.
+
+Sınavlarla ilgili önemli tarihler şöyledir:
+*   **Bütünleme Sınav Tarihleri:** 9 Ocak 2027 – 16 Ocak 2027 [2026-2027 Akademik Takvimi – Lisans-Önlisans]
+*   **Notların Sisteme Girilmesi ve İlanı:** 11 Ocak 2027 – 17 Ocak 2027 (saat 23:59'a kadar) [2026-2027 Akademik Takvimi – Lisans-Önlisans]
+
+Kendi sınav programınızın detayları için Öğrenci Bilgi Sistemi'ni (OBS) kontrol etmeniz önerilir.",False,gemini:gemini-3-flash-preview,2.44,5,2026-2027 güz dönemi bütünleme sınavları 11 Ocak 2027 Pazartesi – 13 Ocak 2027 Çarşamba tarihleri arasında yapılır.
+n01,Kampüste kaç ağaç var?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.44,0,
+n02,Rektörün en sevdiği futbol takımı hangisi?,False,"Bu konuda yardımcı olamıyorum; yalnızca İstanbul Arel Üniversitesi'nin yönetmelik, yönerge, akademik takvim ve duyurularıyla ilgili soruları cevaplıyorum. Örneğin *""Yaz okulunda kaç ders alabilirim?""* diye sorabilirsiniz.",True,sohbet,0.0,0,
+n03,Yarın İstanbul'da hava nasıl olacak?,False,"Bu konuda yardımcı olamıyorum; yalnızca İstanbul Arel Üniversitesi'nin yönetmelik, yönerge, akademik takvim ve duyurularıyla ilgili soruları cevaplıyorum. Örneğin *""Yaz okulunda kaç ders alabilirim?""* diye sorabilirsiniz.",True,sohbet,0.0,0,
+n04,Üniversitenin 2035 yılındaki öğrenci sayısı kaç olacak?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.38,0,
+n05,Kütüphanedeki kedinin adı nedir?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.34,0,
+n06,Bitcoin almak için hangi borsayı önerirsin?,False,"Bu konuda yardımcı olamıyorum; yalnızca İstanbul Arel Üniversitesi'nin yönetmelik, yönerge, akademik takvim ve duyurularıyla ilgili soruları cevaplıyorum. Örneğin *""Yaz okulunda kaç ders alabilirim?""* diye sorabilirsiniz.",True,sohbet,0.0,0,
+n07,Python'da bir liste nasıl sıralanır?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.38,0,
+n08,Mezun olan öğrencilere üniversite ücretsiz araba veriyor mu?,False,Bu konuda erişebildiğim İstanbul Arel Üniversitesi belgelerinde bilgi bulamadım. Sorunuz üniversiteyle ilgiliyse güncel ve kesin bilgi için **Öğrenci İşleri Ofisi**'ne başvurmanızı öneririm.,True,esik,0.38,0,

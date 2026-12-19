@@ -191,8 +191,9 @@
     {
       "id": "q31", "kategori": "azami_sure", "cevaplanabilir": true,
       "soru": "Azami öğrenim süresi dolan öğrencilere ne hakkı tanınır?",
-      "beklenen_cevap": "Ders yükümlülüklerini devam koşulunu sağlayarak tamamlamış ancak başarısız dersleri nedeniyle mezun olamayan öğrencilere başarısız oldukları tüm dersler için iki ek sınav hakkı verilir; başarısız ders sayısını beşe indirenlere üç yarıyıl sınav hakkı, tek dersi kalanlara sınırsız sınav hakkı tanınır.",
-      "beklenen_kaynaklar": [{"belge": "Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı", "madde": "7", "anahtar": "iki ek sınav hakkı verilir"}]
+      "beklenen_cevap": "Devam şartını yerine getirip başarısız olan öğrenciler 2547 sayılı Kanun'un 44/c maddesindeki ek sınav haklarından yararlanır; ek sınavlar sonunda başarısız ders sayısını beşe indirenlere bu dersler için üç yarıyıl sınav hakkı, tek dersten başarısız olanlara sınırsız sınav hakkı tanınır.",
+      "beklenen_kaynaklar": [{"belge": "Azami Süresi Dolan Öğrenciler İçin Ek Sınav Hakkı", "madde": "7", "anahtar": "beş derse indirenlere bu beş ders için üç yarıyıl"}],
+      "not": "2026-12-19: Yönergenin 15/12/2026 tarihli yeni sürümüne göre güncellendi (eski metindeki 'iki ek sınav hakkı verilir' ifadesi yeni sürümde yok)."
     },
     {
       "id": "q32", "kategori": "azami_sure", "cevaplanabilir": true,

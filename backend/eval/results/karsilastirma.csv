@@ -1,11 +1,11 @@
 ﻿deney,config,hit@1,hit@5,mrr@10,n,chunks,etiket
-a_parcalama,fixed+hybrid_rerank,0.5,0.7857,0.6149,42,1187,Sabit boyutlu (800/120 token)
-a_parcalama,legal+hybrid_rerank,0.7143,0.9524,0.8155,42,2419,Madde bazlı (mevzuata duyarlı)
-b_arama,legal+vector,0.4286,0.7857,0.5824,42,,Yalnızca vektör
-b_arama,legal+bm25,0.3571,0.7381,0.5196,42,,Yalnızca BM25
-b_arama,legal+hybrid,0.3333,0.7857,0.5501,42,,"Hibrit (vektör + BM25, RRF)"
-b_arama,legal+hybrid_rerank,0.7143,0.9524,0.8155,42,,Hibrit + reranker
-c_embedding,legal+vector,0.4286,0.7857,0.5824,42,,multilingual-e5-large · vektör
-c_embedding,bge-m3+vector,0.3571,0.8095,0.5496,42,,bge-m3 · vektör
-c_embedding,legal+hybrid_rerank,0.7143,0.9524,0.8155,42,,multilingual-e5-large · hibrit+reranker
-c_embedding,bge-m3+hybrid_rerank,0.7143,0.9286,0.8075,42,,bge-m3 · hibrit+reranker
+a_parcalama,fixed+hybrid_rerank,0.4524,0.7381,0.556,42,1482,Sabit boyutlu (800/120 token)
+a_parcalama,legal+hybrid_rerank,0.6667,0.9286,0.7778,42,2852,Madde bazlı (mevzuata duyarlı)
+b_arama,legal+vector,0.4048,0.7619,0.5534,42,,Yalnızca vektör
+b_arama,legal+bm25,0.2619,0.6905,0.4532,42,,Yalnızca BM25
+b_arama,legal+hybrid,0.3333,0.7619,0.5138,42,,"Hibrit (vektör + BM25, RRF)"
+b_arama,legal+hybrid_rerank,0.6667,0.9286,0.7778,42,,Hibrit + reranker
+c_embedding,legal+vector,0.4048,0.7619,0.5534,42,,multilingual-e5-large · vektör
+c_embedding,bge-m3+vector,0.3571,0.7857,0.5334,42,,bge-m3 · vektör
+c_embedding,legal+hybrid_rerank,0.6667,0.9286,0.7778,42,,multilingual-e5-large · hibrit+reranker
+c_embedding,bge-m3+hybrid_rerank,0.6667,0.9048,0.7679,42,,bge-m3 · hibrit+reranker

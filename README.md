@@ -195,7 +195,7 @@ docker compose up --build
 | Adres | Ne |
 |---|---|
 | http://localhost:8080 | Sohbet arayüzü |
-| http://localhost:8080/admin | Yönetim paneli (ADMIN_TOKEN ile giriş) |
+| http://localhost:8080/admin | Yönetim paneli (kullanıcı adı + şifre ile giriş: `ADMIN_USERNAME` / `ADMIN_PASSWORD`) |
 | http://localhost:8000/docs | API dokümantasyonu (Swagger) |
 
 - İlk açılışta indeks boşsa **tam tarama otomatik başlar** ve embedding/reranker modelleri (~5 GB) indirilir.
@@ -280,7 +280,9 @@ Tüm değişkenler `.env.example` içinde açıklamalarıyla birlikte yer alır.
 | `WEEKLY_CRON_DAY` / `WEEKLY_CRON_HOUR` | `wed,sun` / `4` | Katman 2 ve 4 sayfaları (haftada 2 kez) |
 | `CATCH_UP_MISSED_CRAWLS` | `true` | Bilgisayar kapalıyken kaçırılan taramaları açılışta telafi et |
 | `AUTO_CRAWL_ON_EMPTY` | `true` | İndeks boşsa açılışta tam tarama |
-| `ADMIN_TOKEN` | `degistir-beni` | **Mutlaka değiştirin**; yönetim paneli ve `/api/admin` uç noktaları |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | `admin` / — | Yönetim paneli girişi; **şifreyi siz belirleyin** (boşsa şifreyle giriş kapalıdır) |
+| `ADMIN_SESSION_HOURS` | `12` | Panel oturumunun geçerlilik süresi (saat) |
+| `ADMIN_TOKEN` | `degistir-beni` | **Mutlaka değiştirin**; betiklerin `/api/admin` erişimi ve panel oturumlarının imzası |
 | `RATE_LIMIT_PER_MINUTE` | `20` | IP başına dakikada soru sınırı |
 | `LAN_ACCESS` | `false` | `true` ise uygulama yerel ağa açılır (telefondan erişim); `telefon-erisimi.ps1` ayarlar |
 | `DATA_DIR` / `HF_HOME` | `data` / `data/hf_cache` | Veri ve model önbelleği dizinleri |
@@ -337,6 +339,7 @@ taramaya kalmıştır (bkz. [Nazik tarama](#nazik-tarama-etik-ve-kişisel-veri))
 | `GET /api/stats` | Belge/chunk sayıları, son tarama, son 24 saatteki değişiklikler, zamanlayıcı, servis durumu |
 | `GET /api/changes` | `change_log` kayıtları (güncellemelerde değişiklik özetiyle) |
 | `POST /api/feedback` | `{"message_id", "rating": 1 \| -1, "yorum"}` |
+| `POST /api/auth/login` | Yönetici girişi: `{"kullanici_adi", "sifre"}` → süreli oturum anahtarı (`/api/admin` uçlarında Bearer olarak kullanılır) |
 | `POST /api/admin/crawl` | Elle tarama: `{"katman": "1" \| "2" \| "3" \| "4" \| "all", "force": false}` (Bearer ADMIN_TOKEN) |
 | `GET /api/admin/crawl/status` | Çalışan taramanın ilerlemesi + son çalıştırmalar |
 | `POST /api/admin/simulate-change` | Bir belgede içerik değişikliği simüle eder: `{"document_id", "action": "apply" \| "revert", "metin"}`; `metin` boşsa test paragrafı, `"eski => yeni"` ise ifade değişikliği, diğer metinler (ör. yeni madde) ekleme |
@@ -473,6 +476,19 @@ içindeki talimatları (prompt injection) uygulamamayı şart koşar.
 
 ## Değerlendirme sonuçları
 
+**Final değerlendirmesi (19 Aralık 2026; 408 belge, 2.862 chunk; ayrıntılar `backend/eval/results/`):**
+
+| | Hit@1 | Hit@5 | MRR@10 | Doğru reddetme | Gereksiz reddetme |
+|---|---|---|---|---|---|
+| Ana sistem | 0.643 | **0.929** | 0.761 | **%100** (8/8) | **%0** (0/42) |
+| Madde bazlı + hibrit + reranker (kaynak önceliği olmadan) | 0.667 | 0.929 | 0.778 | | |
+| Sabit boyutlu + hibrit + reranker | 0.452 | 0.738 | 0.556 | | |
+
+Gemini cevaplarında (yerel ölçütler, `eval/answer_metrics.py`): atıf içeren cevap %100, doğru belge ve maddeye atıf
+%90,5, ortalama cevap süresi 2,3 sn. RAGAS bu çalıştırmada yinelenemedi (Gemini ücretsiz katmanında günlük 20 istek
+sınırı). Test setinde q31, kaynak yönergenin 15/12/2026 tarihli yeni sürümüne göre güncellendi. Aşağıdaki sonuçlar ara
+rapor dönemine aittir (`backend/eval/results/ara_rapor_2026-10-08/`).
+
 Test seti: 42 cevaplanabilir soru + 8 belgelerde cevabı olmayan soru (`backend/eval/test_set.json`).
 Retrieval metrikleri LLM'den bağımsızdır (aynı sorgu ön işlemesi, ilk 10 sonuç). İndeks: 329 belge, 2.429 chunk.
 
@@ -578,7 +594,7 @@ istatistikleri, hesaplayıcı kurallarının yönetmelikten ayrıştırılması 
 birleştirme, Türkçe karakterden bağımsız ve sıralı arama, uç noktalar), değişiklik özetleri (madde bazlı fark, LLM
 özeti ve yeniden deneme, simülasyonun uçtan uca çalışması), saldırılara karşı koruma (18 saldırı, 10 masum soru,
 sızıntı, geçmiş ve yönetim raporu), sohbet paylaşma (gerçek kayıtlardan kopya, aynı bağlantının yeniden kullanımı,
-süre dolumu), QR kodu ve sürüm tutarlılığı. Toplam 215 test.
+süre dolumu), QR kodu ve sürüm tutarlılığı. Toplam 222 test.
 
 ## Proje yapısı
 

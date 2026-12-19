@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-07T22:59:49.683917Z",
+  "generated_at": "2026-12-19T20:42:34.902330Z",
   "test_set": {
     "toplam": 50,
     "cevaplanabilir": 42,
@@ -8,23 +8,23 @@
   "settings": {
     "embedding_model": "intfloat/multilingual-e5-large",
     "reranker_model": "BAAI/bge-reranker-v2-m3",
-    "llm": "ollama:qwen3.5:4b",
+    "llm": "gemini:gemini-3.5-flash",
     "no_answer_threshold": 0.08,
     "chunk_size_tokens": 800,
     "article_max_tokens": 480
   },
   "main": {
     "config": "Ana sistem (madde bazlı + hibrit + reranker)",
-    "hit@1": 0.7143,
-    "hit@5": 0.9762,
-    "mrr@10": 0.8214,
+    "hit@1": 0.6429,
+    "hit@5": 0.9286,
+    "mrr@10": 0.7606,
     "n": 42
   },
   "refusal": {
     "dogru_reddetme_orani": 1.0,
     "yanlis_reddetme_orani": 0.0,
     "cevapsiz_soru": 8,
-    "min_cevaplanabilir_skor": 0.5517,
+    "min_cevaplanabilir_skor": 0.743,
     "max_cevapsiz_skor": 0.007,
     "esik": 0.08,
     "llm_dogru_reddetme_orani": 1.0,
@@ -34,53 +34,53 @@
     "a_parcalama": [
       {
         "config": "fixed+hybrid_rerank",
-        "hit@1": 0.5,
-        "hit@5": 0.7857,
-        "mrr@10": 0.6149,
+        "hit@1": 0.4524,
+        "hit@5": 0.7381,
+        "mrr@10": 0.556,
         "n": 42,
-        "chunks": 1187,
+        "chunks": 1482,
         "label": "Sabit boyutlu (800/120 token)"
       },
       {
         "config": "legal+hybrid_rerank",
-        "hit@1": 0.7143,
-        "hit@5": 0.9524,
-        "mrr@10": 0.8155,
+        "hit@1": 0.6667,
+        "hit@5": 0.9286,
+        "mrr@10": 0.7778,
         "n": 42,
-        "chunks": 2419,
+        "chunks": 2852,
         "label": "Madde bazlı (mevzuata duyarlı)"
       }
     ],
     "b_arama": [
       {
         "config": "legal+vector",
-        "hit@1": 0.4286,
-        "hit@5": 0.7857,
-        "mrr@10": 0.5824,
+        "hit@1": 0.4048,
+        "hit@5": 0.7619,
+        "mrr@10": 0.5534,
         "n": 42,
         "label": "Yalnızca vektör"
       },
       {
         "config": "legal+bm25",
-        "hit@1": 0.3571,
-        "hit@5": 0.7381,
-        "mrr@10": 0.5196,
+        "hit@1": 0.2619,
+        "hit@5": 0.6905,
+        "mrr@10": 0.4532,
         "n": 42,
         "label": "Yalnızca BM25"
       },
       {
         "config": "legal+hybrid",
         "hit@1": 0.3333,
-        "hit@5": 0.7857,
-        "mrr@10": 0.5501,
+        "hit@5": 0.7619,
+        "mrr@10": 0.5138,
         "n": 42,
         "label": "Hibrit (vektör + BM25, RRF)"
       },
       {
         "config": "legal+hybrid_rerank",
-        "hit@1": 0.7143,
-        "hit@5": 0.9524,
-        "mrr@10": 0.8155,
+        "hit@1": 0.6667,
+        "hit@5": 0.9286,
+        "mrr@10": 0.7778,
         "n": 42,
         "label": "Hibrit + reranker"
       }
@@ -88,33 +88,33 @@
     "c_embedding": [
       {
         "config": "legal+vector",
-        "hit@1": 0.4286,
-        "hit@5": 0.7857,
-        "mrr@10": 0.5824,
+        "hit@1": 0.4048,
+        "hit@5": 0.7619,
+        "mrr@10": 0.5534,
         "n": 42,
         "label": "multilingual-e5-large · vektör"
       },
       {
         "config": "bge-m3+vector",
         "hit@1": 0.3571,
-        "hit@5": 0.8095,
-        "mrr@10": 0.5496,
+        "hit@5": 0.7857,
+        "mrr@10": 0.5334,
         "n": 42,
         "label": "bge-m3 · vektör"
       },
       {
         "config": "legal+hybrid_rerank",
-        "hit@1": 0.7143,
-        "hit@5": 0.9524,
-        "mrr@10": 0.8155,
+        "hit@1": 0.6667,
+        "hit@5": 0.9286,
+        "mrr@10": 0.7778,
         "n": 42,
         "label": "multilingual-e5-large · hibrit+reranker"
       },
       {
         "config": "bge-m3+hybrid_rerank",
-        "hit@1": 0.7143,
-        "hit@5": 0.9286,
-        "mrr@10": 0.8075,
+        "hit@1": 0.6667,
+        "hit@5": 0.9048,
+        "mrr@10": 0.7679,
         "n": 42,
         "label": "bge-m3 · hibrit+reranker"
       }
@@ -122,29 +122,23 @@
   },
   "answers": {
     "n": 50,
-    "provider": "ollama:qwen3.5:4b",
+    "provider": "gemini:gemini-3.5-flash",
     "cevaplanabilir": 42,
-    "llm_ile": 42,
-    "ortalama_sure_sn": 10.69
+    "llm_ile": 1,
+    "ortalama_sure_sn": 2.3
   },
-  "ragas": {
-    "faithfulness": {
-      "mean": 0.7792,
-      "n": 42
-    },
-    "answer_relevancy": {
-      "mean": 0.8408,
-      "n": 42
-    },
-    "context_precision": {
-      "mean": 0.8413,
-      "n": 42
-    },
-    "context_recall": {
-      "mean": 0.9643,
-      "n": 42
-    },
-    "judge_llm": "ollama:qwen3.5:4b",
-    "n": 42
-  }
+  "cevap_metrikleri": {
+    "n": 42,
+    "atif_orani": 1.0,
+    "dogru_kaynak_orani": 0.9048,
+    "anlamsal_benzerlik": 0.9344,
+    "ortalama_sure_sn": 2.3,
+    "yanlis_kaynak": [
+      "q10",
+      "q15",
+      "q32",
+      "q41"
+    ]
+  },
+  "ragas_notu": "RAGAS bu çalıştırmada yinelenemedi: Gemini ücretsiz katmanında varsayılan model için günlük istek sınırı (20) doldu. Ara rapor RAGAS sonuçları ara_rapor_2026-10-08/ klasöründedir; cevap kalitesi eval/answer_metrics.py ile yerel olarak ölçülmüştür."
 }
