@@ -210,7 +210,7 @@ export function DocumentPage() {
       <div className="sticky top-14 z-20 -mx-3 mt-3 border-b border-slate-200 bg-slate-50/95 px-3 py-2 backdrop-blur sm:-mx-6 sm:px-6 dark:border-arel-800 dark:bg-arel-950/95">
         <div className="flex items-center gap-2">
           <label className="relative min-w-0 flex-1 sm:max-w-md">
-            <Search size={15} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={15} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               value={query}
               onChange={(e) => updateQuery(e.target.value)}
@@ -289,10 +289,10 @@ export function DocumentPage() {
                 <table className="w-full text-left text-[13px]">
                   <tbody className="divide-y divide-slate-100 dark:divide-arel-800">
                     {doc.events.map((event) => (
-                      <tr key={`${event.title}-${event.start}`} className={clsx(event.days_to_end < 0 && 'text-slate-400 dark:text-slate-500')}>
+                      <tr key={`${event.title}-${event.start}`} className={clsx(event.days_to_end < 0 && 'text-slate-500 dark:text-slate-500')}>
                         <td className="px-4 py-1.5">
                           <Highlight segments={highlight(event.title, terms)} />
-                          {event.semester && <span className="block text-[11px] text-slate-400">{event.semester}</span>}
+                          {event.semester && <span className="block text-[11px] text-slate-500">{event.semester}</span>}
                         </td>
                         <td className="whitespace-nowrap px-4 py-1.5 text-right" style={{ fontVariantNumeric: 'tabular-nums' }}>
                           {event.label}
@@ -326,7 +326,7 @@ export function DocumentPage() {
                         )}
                       </h3>
                       {change && <ChangeBadge change={change} />}
-                      <div className="ml-auto flex items-center gap-0.5 opacity-80 transition group-hover:opacity-100">
+                      <div className="ml-auto flex items-center gap-0.5">
                         {change?.kind === 'modified' && change.changes.length > 0 && (
                           <button
                             type="button"

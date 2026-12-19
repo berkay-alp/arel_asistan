@@ -26,13 +26,13 @@ export function StatusNote({ item }: { item: Pick<ChangeSummaryItem, 'status' | 
         </span>
       )}
       {item.status === 'hazir' ? (
-        <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-slate-400">
+        <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-slate-600">
           <Sparkles size={11} /> yapay zekâ özeti
         </span>
       ) : item.status === 'bekliyor' ? (
-        <span className="text-[10.5px] text-slate-400">özet hazırlanıyor…</span>
+        <span className="text-[10.5px] text-slate-500">özet hazırlanıyor…</span>
       ) : (
-        <span className="text-[10.5px] text-slate-400">otomatik özet</span>
+        <span className="text-[10.5px] text-slate-500">otomatik özet</span>
       )}
     </span>
   )
@@ -50,7 +50,7 @@ export function ChangeSummaryCard({ item, compact = false }: { item: ChangeSumma
           <Link to={link} className="text-[13px] font-semibold leading-snug text-slate-800 hover:text-arel-700 dark:text-slate-100 dark:hover:text-gold-200">
             {item.short_title}
           </Link>
-          <span className="text-[11.5px] text-slate-500 dark:text-slate-400" title={formatDateTime(item.created_at)}>
+          <span className="text-[11.5px] text-slate-600 dark:text-slate-400" title={formatDateTime(item.created_at)}>
             {relativeTime(item.created_at)}
           </span>
           <StatusNote item={item} />

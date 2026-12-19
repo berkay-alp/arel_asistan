@@ -62,7 +62,7 @@ export function RuleQuote({ source, onOpen, children }: {
           <p className="mt-1 italic text-slate-500 dark:text-slate-400">“{source.quote}”</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <RuleSource source={source} onOpen={onOpen} />
-            <span className="text-[11px] text-slate-400">{source.short_title}</span>
+            <span className="text-[11px] text-slate-500">{source.short_title}</span>
           </div>
         </>
       )}

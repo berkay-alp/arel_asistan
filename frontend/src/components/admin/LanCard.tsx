@@ -22,7 +22,7 @@ export function LanCard({ info }: { info: LanInfo | null }) {
             {info.urls.map((url) => (
               <p key={url} className="mt-1 break-all font-semibold text-arel-700 dark:text-gold-200">{url}</p>
             ))}
-            <p className="mt-2 text-[11.5px] text-slate-400">
+            <p className="mt-2 text-[11.5px] text-slate-500">
               Bazı kampüs ağları cihazların birbirini görmesini engeller; o durumda telefonun mobil erişim noktasına
               bağlanın.
             </p>

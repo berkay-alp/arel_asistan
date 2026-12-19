@@ -103,7 +103,7 @@ export function LibraryPage() {
           arayın.
         </p>
         <label className="relative mt-4 w-full max-w-2xl">
-          <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
             value={query}
             onChange={(e) => {
@@ -131,7 +131,7 @@ export function LibraryPage() {
                     : 'border-slate-200 bg-white text-slate-600 hover:border-gold-400 dark:border-arel-700 dark:bg-arel-900/60 dark:text-slate-300',
                 )}
               >
-                {label} <span className="font-normal opacity-75">{count}</span>
+                {label} <span className="font-normal">{count}</span>
               </button>
             ),
           )}

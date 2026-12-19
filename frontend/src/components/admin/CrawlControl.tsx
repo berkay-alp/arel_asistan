@@ -84,7 +84,7 @@ export function CrawlControl({ token, progress, onStarted }: Props) {
           <div className="mb-1.5 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
             <span className="font-semibold">
               {progress.running ? `Aşama: ${progress.stage}` : `Son tarama ${progress.stage}`}
-              {progress.groups.length > 0 && <span className="font-normal text-slate-400"> · {progress.groups.join(', ')}</span>}
+              {progress.groups.length > 0 && <span className="font-normal text-slate-500"> · {progress.groups.join(', ')}</span>}
             </span>
             <span>
               {progress.processed}/{progress.total} · %{Math.round(percent)}
@@ -100,12 +100,12 @@ export function CrawlControl({ token, progress, onStarted }: Props) {
             />
           </div>
           {progress.running && progress.current_url && (
-            <p className="mt-1.5 truncate text-[11px] text-slate-400" title={progress.current_url}>
+            <p className="mt-1.5 truncate text-[11px] text-slate-500" title={progress.current_url}>
               {decodeURIComponent(progress.current_url)}
             </p>
           )}
           {!progress.running && progress.finished_at && (
-            <p className="mt-1.5 text-[11px] text-slate-400">Bitti: {relativeTime(progress.finished_at)}</p>
+            <p className="mt-1.5 text-[11px] text-slate-500">Bitti: {relativeTime(progress.finished_at)}</p>
           )}
           <div className="mt-2 flex flex-wrap gap-1.5">
             {Object.entries(progress.counts)

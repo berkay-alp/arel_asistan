@@ -135,7 +135,7 @@ export function ChatInput({ busy, onSend, onStop }: Props) {
               'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition',
               text.trim()
                 ? 'bg-arel-700 text-white hover:bg-arel-600 dark:bg-gold-500 dark:text-arel-950 dark:hover:bg-gold-400'
-                : 'bg-slate-100 text-slate-400 dark:bg-arel-800 dark:text-slate-500',
+                : 'bg-slate-100 text-slate-500 dark:bg-arel-800 dark:text-slate-500',
             )}
             aria-label="Gönder"
             title="Gönder"

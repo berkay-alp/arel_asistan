@@ -98,19 +98,22 @@ export function ChatPage() {
                     <button
                       type="button"
                       onClick={() => setShareOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 shadow-sm transition hover:border-gold-400 hover:text-arel-700 dark:border-arel-700 dark:bg-arel-900 dark:text-slate-300"
+                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition hover:border-gold-400 hover:text-arel-700 sm:py-1 dark:border-arel-700 dark:bg-arel-900 dark:text-slate-300"
                       title="Bu sohbeti bağlantı veya QR kodla paylaş"
+                      aria-label="Paylaş"
                     >
-                      <Share2 size={13} /> Paylaş
+                      {/* Dar ekranda yalnızca simge: program seçimiyle aynı satıra sığsın */}
+                      <Share2 size={13} /> <span className="hidden sm:inline">Paylaş</span>
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={newChat}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 shadow-sm transition hover:border-gold-400 hover:text-arel-700 dark:border-arel-700 dark:bg-arel-900 dark:text-slate-300"
+                    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition hover:border-gold-400 hover:text-arel-700 sm:py-1 dark:border-arel-700 dark:bg-arel-900 dark:text-slate-300"
                     title="Yeni sohbet"
+                    aria-label="Yeni sohbet"
                   >
-                    <RotateCcw size={13} /> Yeni sohbet
+                    <RotateCcw size={13} /> <span className="hidden sm:inline">Yeni sohbet</span>
                   </button>
                 </div>
               )}

@@ -13,7 +13,7 @@ export function SourceList({ groups, onOpen }: Props) {
   if (!groups.length) return null
   return (
     <div className="mt-3 border-t border-slate-100 pt-2.5 dark:border-arel-800">
-      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
         Kaynaklar
       </p>
       <ol className="flex flex-col gap-1">
@@ -35,7 +35,7 @@ export function SourceList({ groups, onOpen }: Props) {
                   {group.title}
                 </button>
                 {articleSources.length > 0 ? (
-                  <span className="text-slate-400 dark:text-slate-500">
+                  <span className="text-slate-500 dark:text-slate-500">
                     {' · '}
                     {articleSources.map((source, i) => (
                       <span key={source.chunk_id}>
@@ -52,7 +52,7 @@ export function SourceList({ groups, onOpen }: Props) {
                     ))}
                   </span>
                 ) : (
-                  group.date && <span className="text-slate-400 dark:text-slate-500"> · {group.date}</span>
+                  group.date && <span className="text-slate-500 dark:text-slate-500"> · {group.date}</span>
                 )}
               </div>
               {group.url && (

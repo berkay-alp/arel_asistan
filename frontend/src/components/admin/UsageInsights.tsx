@@ -182,7 +182,7 @@ function Tile({ label, value, hint }: { label: string; value: string; hint?: str
     <div className="rounded-xl border border-slate-200 px-3 py-2.5 dark:border-arel-800">
       <p className="text-[11.5px] text-slate-500 dark:text-slate-400">{label}</p>
       <p className="mt-0.5 text-2xl font-semibold text-slate-900 dark:text-white">{value}</p>
-      {hint && <p className="text-[11px] text-slate-400">{hint}</p>}
+      {hint && <p className="text-[11px] text-slate-500">{hint}</p>}
     </div>
   )
 }
@@ -258,7 +258,7 @@ export function UsageInsights({ data, days, onDaysChange }: Props) {
 
         <section className="lg:col-span-2">
           <h3 className="mb-2 text-sm font-bold text-slate-800 dark:text-slate-100">En çok sorulan konular</h3>
-          {data && data.topics.length === 0 && <p className="text-xs text-slate-400">Bu dönemde soru yok.</p>}
+          {data && data.topics.length === 0 && <p className="text-xs text-slate-500">Bu dönemde soru yok.</p>}
           <ul className="flex flex-col gap-1.5">
             {data?.topics.slice(0, 9).map((topic) => (
               <li key={topic.topic} className="grid grid-cols-[minmax(0,9.5rem)_1fr] items-center gap-2 text-xs">

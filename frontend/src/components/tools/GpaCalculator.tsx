@@ -121,7 +121,7 @@ export function GpaCalculator({ grades, rules, onOpenSource }: Props) {
               <button
                 type="button"
                 onClick={() => setRows((list) => (list.length > 1 ? list.filter((r) => r.id !== row.id) : [emptyRow()]))}
-                className="inline-flex items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-900/30"
+                className="inline-flex items-center justify-center rounded-lg text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-900/30"
                 aria-label={`Ders ${i + 1}'i sil`}
                 title="Dersi sil"
               >

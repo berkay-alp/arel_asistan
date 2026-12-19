@@ -37,12 +37,12 @@ export function ConversationSidebar({ conversations, activeId, open, onClose, on
           <X size={18} />
         </button>
       </div>
-      <p className="px-4 pb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+      <p className="px-4 pb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
         Önceki sohbetler
       </p>
       <nav className="thin-scroll flex-1 overflow-y-auto px-2 pb-3" aria-label="Önceki sohbetler">
         {conversations.length === 0 ? (
-          <p className="px-2 py-3 text-xs text-slate-400">Henüz sohbet yok. Sorduğunuz sorular burada listelenir.</p>
+          <p className="px-2 py-3 text-xs text-slate-500">Henüz sohbet yok. Sorduğunuz sorular burada listelenir.</p>
         ) : (
           <ul className="flex flex-col gap-0.5">
             {conversations.map((conversation) => (
@@ -61,10 +61,10 @@ export function ConversationSidebar({ conversations, activeId, open, onClose, on
                   )}
                   aria-current={conversation.id === activeId ? 'true' : undefined}
                 >
-                  <MessageSquareText size={15} className="mt-0.5 shrink-0 text-slate-400" />
+                  <MessageSquareText size={15} className="mt-0.5 shrink-0 text-slate-500" />
                   <span className="min-w-0">
                     <span className="block truncate text-[13px] font-medium">{conversation.title}</span>
-                    <span className="block text-[11px] text-slate-400">
+                    <span className="block text-[11px] text-slate-600 dark:text-slate-400">
                       {relativeTime(new Date(conversation.updatedAt).toISOString())}
                     </span>
                   </span>
@@ -72,7 +72,7 @@ export function ConversationSidebar({ conversations, activeId, open, onClose, on
                 <button
                   type="button"
                   onClick={() => onDelete(conversation.id)}
-                  className="absolute right-1.5 top-2 rounded-md p-1 text-slate-400 opacity-0 transition hover:bg-rose-50 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-rose-900/30"
+                  className="absolute right-1.5 top-2 rounded-md p-1 text-slate-500 opacity-0 transition hover:bg-rose-50 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-rose-900/30"
                   aria-label={`"${conversation.title}" sohbetini sil`}
                   title="Sohbeti sil"
                 >
@@ -83,7 +83,7 @@ export function ConversationSidebar({ conversations, activeId, open, onClose, on
           </ul>
         )}
       </nav>
-      <p className="border-t border-slate-200 px-4 py-2 text-[10.5px] leading-snug text-slate-400 dark:border-arel-800">
+      <p className="border-t border-slate-200 px-4 py-2 text-[10.5px] leading-snug text-slate-500 dark:border-arel-800">
         Sohbet geçmişi yalnızca bu tarayıcıda saklanır.
       </p>
     </div>

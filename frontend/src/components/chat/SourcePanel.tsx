@@ -58,7 +58,7 @@ export function SourcePanel({ source, onClose, hideScore = false }: Props) {
           <pre className="whitespace-pre-wrap break-words font-sans text-[14px] leading-relaxed text-slate-700 dark:text-slate-200">
             {source.text}
           </pre>
-          {!hideScore && <p className="mt-4 text-[11px] text-slate-400">İlgililik skoru: {source.score.toFixed(3)}</p>}
+          {!hideScore && <p className="mt-4 text-[11px] text-slate-500">İlgililik skoru: {source.score.toFixed(3)}</p>}
         </div>
         {(source.url || libraryLink) && (
           <div className="flex flex-col gap-2 border-t border-slate-200 p-4 sm:flex-row dark:border-arel-800">

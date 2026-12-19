@@ -187,7 +187,7 @@ export function MessageBubble({ message, question, sessionId, isLast, busy, onOp
                 </button>
               )}
               {provider && (
-                <span className="ml-1 text-[11px] text-slate-400">
+                <span className="ml-1 text-[11px] text-slate-500">
                   {providerLabel(provider)}
                   {message.done?.cached ? ' · önbellek' : ''}
                   {message.done?.latency_ms ? ` · ${(message.done.latency_ms / 1000).toFixed(1)} sn` : ''}

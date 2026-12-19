@@ -32,7 +32,7 @@ export function FeedbackButtons({ messageId, sessionId }: Props) {
 
   return (
     <div className="mt-2 flex flex-col gap-2">
-      <div className="flex items-center gap-1 text-slate-400">
+      <div className="flex items-center gap-1 text-slate-500">
         <span className="mr-1 text-[11px]">Bu cevap yardımcı oldu mu?</span>
         <button
           type="button"

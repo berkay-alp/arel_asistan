@@ -60,7 +60,7 @@ export function UnansweredList({ data }: { data: UnansweredData | null }) {
             </table>
           </div>
         )}
-        <p className="mt-2 text-[11.5px] text-slate-400">
+        <p className="mt-2 text-[11.5px] text-slate-500">
           Sık sorulup cevapsız kalan konular, sisteme eklenmesi gereken belgeleri veya Öğrenci İşleri'nin hazırlayabileceği
           yeni duyuruları işaret eder.
         </p>
@@ -84,7 +84,7 @@ export function UnansweredList({ data }: { data: UnansweredData | null }) {
                   </p>
                 )}
                 <p className="mt-1 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{plain(item.answer)}</p>
-                <p className="mt-1 text-[11px] text-slate-400">{formatDateTime(item.created_at)}</p>
+                <p className="mt-1 text-[11px] text-slate-500">{formatDateTime(item.created_at)}</p>
               </li>
             ))}
           </ul>
@@ -106,7 +106,7 @@ export function UnansweredList({ data }: { data: UnansweredData | null }) {
                   <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
                     {item.category_label}
                   </span>
-                  <span className="text-[11px] text-slate-400" title={formatDateTime(item.created_at)}>
+                  <span className="text-[11px] text-slate-500" title={formatDateTime(item.created_at)}>
                     {relativeTime(item.created_at)}
                   </span>
                 </div>
@@ -115,7 +115,7 @@ export function UnansweredList({ data }: { data: UnansweredData | null }) {
             ))}
           </ul>
         )}
-        <p className="mt-2 text-[11.5px] text-slate-400">
+        <p className="mt-2 text-[11.5px] text-slate-500">
           Bu istekler yapay zekâya iletilmeden reddedildi; "Talimat sızıntısı" olanlarda modelin cevabı öğrenciye
           ulaşmadan güvenli bir metinle değiştirildi.
         </p>

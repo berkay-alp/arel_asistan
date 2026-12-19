@@ -161,7 +161,7 @@ export function HomeScreen({ program, onProgramChange, onAsk }: Props) {
                   href={home.upcoming.url ?? undefined}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-[11.5px] text-slate-400 hover:text-arel-600 dark:hover:text-gold-300"
+                  className="mt-2 inline-flex items-center gap-1 text-[11.5px] text-slate-500 hover:text-arel-600 dark:hover:text-gold-300"
                 >
                   Kaynak: {home.upcoming.calendar} <ExternalLink size={11} />
                 </a>

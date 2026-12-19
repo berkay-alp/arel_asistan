@@ -28,7 +28,7 @@ export function ChangeTimeline({ items }: { items: ChangeItem[] }) {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{style.label}</span>
               {item.source_type && <TypeBadge type={item.source_type} />}
-              <span className="text-[11px] text-slate-400" title={formatDateTime(item.created_at)}>
+              <span className="text-[11px] text-slate-500" title={formatDateTime(item.created_at)}>
                 {relativeTime(item.created_at)}
               </span>
             </div>
