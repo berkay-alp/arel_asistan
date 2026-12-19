@@ -30,9 +30,11 @@ import { RunsTable } from '../components/admin/RunsTable'
 import { SchedulerCard, ServicesCard } from '../components/admin/SystemCard'
 import { UnansweredList } from '../components/admin/UnansweredList'
 import { UsageInsights } from '../components/admin/UsageInsights'
-import { StatusBadge, typeLabel } from '../components/TypeBadge'
+import { StatusBadge } from '../components/TypeBadge'
+import { typeLabel } from '../lib/docTypes'
 
-const TOKEN_KEY = 'arel-asistan-admin-token'
+// Kullanıcı adı + şifre ile alınan süreli oturum anahtarı (eski ADMIN_TOKEN kaydı kullanılmaz)
+const TOKEN_KEY = 'arel-asistan-admin-session'
 type Tab = 'usage' | 'unanswered' | 'changes' | 'documents' | 'feedback' | 'eval' | 'runs'
 
 function readToken(): string | null {

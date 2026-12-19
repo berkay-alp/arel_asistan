@@ -30,6 +30,11 @@ class FeedbackRequest(BaseModel):
     yorum: str | None = Field(default=None, max_length=2000)
 
 
+class LoginRequest(BaseModel):
+    kullanici_adi: str = Field(..., min_length=1, max_length=100)
+    sifre: str = Field(..., min_length=1, max_length=200)
+
+
 class CrawlRequest(BaseModel):
     katman: str = Field(default="all", description="1, 2, 3, 4, all veya grup adları (mevzuat,takvim,...)")
     force: bool = Field(default=False, description="lastmod/304 kısayollarını atla (içerik hash'i yine kontrol edilir)")

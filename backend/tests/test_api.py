@@ -146,6 +146,42 @@ def test_geri_bildirim_kaydedilir(client):
     assert listing["items"][0]["question"] == "Çift anadal başvuru koşulları"
 
 
+def test_yonetici_girisi_kullanici_adi_ve_sifre(client, test_settings):
+    assert client.post("/api/auth/login", json={"kullanici_adi": "beko", "sifre": "yanlis"}).status_code == 401
+    assert client.post("/api/auth/login", json={"kullanici_adi": "baska", "sifre": "test-sifre"}).status_code == 401
+    response = client.post("/api/auth/login", json={"kullanici_adi": "beko", "sifre": "test-sifre"})
+    assert response.status_code == 200
+    token = response.json()["token"]
+    assert token != test_settings.admin_token
+    assert client.get("/api/admin/verify", headers={"Authorization": f"Bearer {token}"}).status_code == 200
+    # İmzası bozulmuş anahtar reddedilir
+    assert client.get("/api/admin/verify", headers={"Authorization": f"Bearer {token[:-2]}xx"}).status_code == 401
+
+
+def test_sifre_tanimli_degilse_giris_kapali(test_settings):
+    from app.api import deps
+
+    settings = test_settings.model_copy(update={"admin_password": ""})
+    assert not deps.check_admin_credentials(settings, "beko", "")
+    assert not deps.check_admin_credentials(settings, "beko", "herhangi")
+
+
+def test_yonetici_oturumu_suresi_dolar(test_settings, monkeypatch):
+    from app.api import deps
+
+    token, _ = deps.create_admin_session(test_settings)
+    assert deps.verify_admin_session(test_settings, token)
+    real_time = deps.time.time
+    monkeypatch.setattr(deps.time, "time", lambda: real_time() + test_settings.admin_session_hours * 3600 + 5)
+    assert not deps.verify_admin_session(test_settings, token)
+
+
+def test_giris_denemeleri_sinirlanir(client):
+    codes = [client.post("/api/auth/login", json={"kullanici_adi": "beko", "sifre": "x"}).status_code
+             for _ in range(11)]
+    assert codes[:10] == [401] * 10 and codes[10] == 429
+
+
 def test_yonetim_uclari_token_ister(client, container, monkeypatch):
     assert client.post("/api/admin/crawl", json={"katman": "1"}).status_code == 401
     assert client.get("/api/admin/crawl/status", headers={"Authorization": "Bearer yanlis"}).status_code == 401

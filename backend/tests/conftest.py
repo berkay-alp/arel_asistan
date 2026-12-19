@@ -35,6 +35,8 @@ def test_settings(tmp_path: Path) -> Settings:
         scheduler_enabled=False,
         auto_crawl_on_empty=False,
         admin_token="test-token",
+        admin_username="beko",
+        admin_password="test-sifre",
         requests_per_second=1000.0,
         crawl_pause_every=0,
         max_retries=0,

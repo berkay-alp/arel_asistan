@@ -1,6 +1,6 @@
-"""Yönetim uç noktaları (ADMIN_TOKEN ile korunur).
+"""Yönetim uç noktaları (panel oturum anahtarı veya betikler için ADMIN_TOKEN ile korunur).
 
-    GET  /api/admin/verify            token doğrulama (panel girişi)
+    GET  /api/admin/verify            oturum anahtarı doğrulama
     POST /api/admin/crawl             elle tarama başlatır (katman parametresi)
     GET  /api/admin/crawl/status      çalışan taramanın ilerlemesi + son çalıştırmalar
     GET  /api/admin/feedback          geri bildirimler (özellikle 👎)

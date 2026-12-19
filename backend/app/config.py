@@ -150,6 +150,13 @@ class Settings(BaseSettings):
     auto_crawl_on_empty: bool = True
 
     # ------------------------------------------------------------------ API
+    # Yönetim paneli girişi: kullanıcı adı + şifre. Başarılı girişte süreli, imzalı bir oturum anahtarı verilir.
+    # Şifre kodda tutulmaz: .env içindeki ADMIN_PASSWORD ile verilir; boşsa panele şifreyle giriş kapalıdır.
+    admin_username: str = "admin"
+    admin_password: str = ""
+    admin_session_hours: float = 12.0
+    # Betikler/komut satırı için (Makefile, tasks.ps1): `Authorization: Bearer <ADMIN_TOKEN>`;
+    # ayrıca oturum anahtarlarını imzalamakta kullanılır.
     admin_token: str = "degistir-beni"
     cors_origins: list[str] = [
         "http://localhost:5173",

@@ -185,6 +185,11 @@ export const api = {
   evalFileUrl: (name: string) => `${BASE}/api/eval/files/${encodeURIComponent(name)}`,
 
   // yönetim (token gerekir)
+  login: (username: string, password: string) =>
+    request<{ token: string; expires_at: number; kullanici_adi: string }>('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ kullanici_adi: username, sifre: password }),
+    }),
   verify: (token: string) => request<{ ok: boolean }>('/api/admin/verify', {}, token),
   crawl: (token: string, katman: string, force = false) =>
     request<{ started: boolean; groups: string[] }>(
