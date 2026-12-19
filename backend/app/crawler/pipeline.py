@@ -72,6 +72,11 @@ BM25_SAVE_EVERY = 25
 # (keşif sayfası beklenmedik biçimde değişmiş/engellenmiş olabilir; yönetici incelemeli).
 MAX_REMOVAL_RATIO = 0.3
 
+# Süreç tarama sırasında kapandığında (bilgisayar kapatıldı / yeniden başlatıldı) kayıt "running" kalır;
+# bir sonraki açılışta veya taramada bu durumla kapatılır.
+INTERRUPTED = "interrupted"
+INTERRUPTED_MESSAGE = "Tarama yarıda kaldı: sunucu tarama sırasında kapandı (bilgisayar kapatıldı veya yeniden başlatıldı)."
+
 
 class CrawlAlreadyRunning(RuntimeError):
     """Başka bir tarama çalışırken yeni tarama istendi."""
@@ -208,6 +213,37 @@ class CrawlManager:
             except Exception:  # pragma: no cover
                 logger.exception("tarama sonrası işlem başarısız")
 
+    @staticmethod
+    def _close_stale_runs() -> int:
+        """Süreç tarama sırasında kapandığı için "running" kalmış kayıtları "interrupted" olarak kapatır.
+
+        Yalnızca tarama dosya kilidi tutulurken çağrılır: o anda hiçbir süreç tarama yapamayacağından
+        "running" durumundaki her kayıt yarıda kalmış bir taramaya aittir.
+        """
+        with session_scope() as db:
+            rows = db.scalars(select(CrawlRun).where(CrawlRun.status == "running")).all()
+            for row in rows:
+                row.status = INTERRUPTED
+                row.error = INTERRUPTED_MESSAGE
+        if rows:
+            logger.info("yarıda kalan tarama kayıtları kapatıldı", extra={"count": len(rows)})
+        return len(rows)
+
+    def close_interrupted_runs(self) -> int:
+        """Açılışta çağrılır: tarama yapılmıyorsa yarıda kalan kayıtları kapatır (kilit doluysa dokunmaz)."""
+        if self.is_running:
+            return 0
+        self.settings.ensure_dirs()
+        file_lock = FileLock(str(self.settings.lock_path), timeout=0)
+        try:
+            file_lock.acquire()
+        except Timeout:
+            return 0  # başka bir süreç (ör. komut satırı) tarama yapıyor
+        try:
+            return self._close_stale_runs()
+        finally:
+            file_lock.release()
+
     async def wait(self) -> None:
         if self._task is not None:
             await asyncio.shield(self._task)
@@ -231,6 +267,7 @@ class CrawlManager:
             except Timeout as exc:
                 raise CrawlAlreadyRunning("Başka bir süreç tarama yapıyor (kilit dosyası dolu)") from exc
             try:
+                self._close_stale_runs()
                 return await self._run_locked(groups, trigger, force, only_urls, offline)
             finally:
                 file_lock.release()

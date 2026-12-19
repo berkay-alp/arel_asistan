@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+import { typeLabel } from '../lib/docTypes'
 
 // Belge türü rozetleri: her tür kendi rengiyle (Yönetmelik lacivert, Yönerge altın, Duyuru yeşil...).
 const STYLES: Record<string, string> = {
@@ -10,21 +11,6 @@ const STYLES: Record<string, string> = {
   sayfa: 'bg-zinc-100 text-zinc-700 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-600',
   duyuru: 'bg-emerald-100 text-emerald-700 ring-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-200 dark:ring-emerald-700',
   akademik_takvim: 'bg-violet-100 text-violet-700 ring-violet-200 dark:bg-violet-900/40 dark:text-violet-200 dark:ring-violet-700',
-}
-
-const LABELS: Record<string, string> = {
-  yonetmelik: 'Yönetmelik',
-  yonerge: 'Yönerge',
-  prosedur: 'Prosedür',
-  ilke: 'İlke',
-  el_kitabi: 'El Kitabı',
-  sayfa: 'Sayfa',
-  duyuru: 'Duyuru',
-  akademik_takvim: 'Akademik Takvim',
-}
-
-export function typeLabel(type: string | null | undefined): string {
-  return (type && LABELS[type]) || type || 'Belge'
 }
 
 export function TypeBadge({ type, className }: { type: string | null | undefined; className?: string }) {
@@ -48,6 +34,7 @@ const STATUS_STYLES: Record<string, string> = {
   completed: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200',
   running: 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-200',
   failed: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200',
+  interrupted: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200',
 }
 const STATUS_LABELS: Record<string, string> = {
   aktif: 'Aktif',
@@ -56,6 +43,7 @@ const STATUS_LABELS: Record<string, string> = {
   completed: 'Tamamlandı',
   running: 'Çalışıyor',
   failed: 'Başarısız',
+  interrupted: 'Yarıda kaldı',
 }
 
 export function StatusBadge({ status }: { status: string }) {

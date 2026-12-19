@@ -15,8 +15,8 @@ import asyncio
 import pytest
 from sqlalchemy import select
 
-from app.crawler.pipeline import CrawlAlreadyRunning
-from app.db.models import ChangeLog, Chunk, Document, SimulatedChange
+from app.crawler.pipeline import INTERRUPTED, CrawlAlreadyRunning
+from app.db.models import ChangeLog, Chunk, CrawlRun, Document, SimulatedChange
 from app.db.session import session_scope
 from tests.helpers import (
     MEVZUAT_IFRAME,
@@ -190,3 +190,39 @@ def test_ayni_anda_iki_tarama_baslatilamaz(container):
                 await manager.run(["mevzuat"])
 
     asyncio.run(scenario())
+
+
+def _yarida_kalan_kayit() -> int:
+    with session_scope() as db:
+        run = CrawlRun(groups=["duyuru"], trigger="test", status="running")
+        db.add(run)
+        db.flush()
+        return run.id
+
+
+def test_yarida_kalan_tarama_kaydi_acilista_kapatilir(container):
+    run_id = _yarida_kalan_kayit()
+    assert container.crawl_manager.close_interrupted_runs() == 1
+    with session_scope() as db:
+        run = db.get(CrawlRun, run_id)
+        assert run.status == INTERRUPTED and "yarıda kaldı" in run.error
+    assert container.crawl_manager.close_interrupted_runs() == 0  # ikinci kez dokunulmaz
+
+
+def test_yarida_kalan_tarama_kaydi_yeni_taramada_kapatilir(container):
+    run_id = _yarida_kalan_kayit()
+    result = crawl(container)
+    with session_scope() as db:
+        assert db.get(CrawlRun, run_id).status == INTERRUPTED
+        assert db.get(CrawlRun, result["run_id"]).status == "completed"
+
+
+def test_kilit_doluyken_yarida_kalan_kayda_dokunulmaz(container):
+    from filelock import FileLock
+
+    run_id = _yarida_kalan_kayit()
+    container.settings.ensure_dirs()
+    with FileLock(str(container.settings.lock_path)):  # başka bir süreç tarama yapıyor
+        assert container.crawl_manager.close_interrupted_runs() == 0
+    with session_scope() as db:
+        assert db.get(CrawlRun, run_id).status == "running"

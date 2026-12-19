@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { ExternalLink, FlaskConical, Search, Undo2 } from 'lucide-react'
 import type { DocumentItem } from '../../api/types'
 import { relativeTime, formatDateTime } from '../../lib/format'
-import { StatusBadge, TypeBadge, typeLabel } from '../TypeBadge'
+import { typeLabel } from '../../lib/docTypes'
+import { StatusBadge, TypeBadge } from '../TypeBadge'
 
 interface Props {
   items: DocumentItem[]
@@ -35,7 +36,7 @@ export function DocumentsTable({ items, onSimulate, simulateDisabled }: Props) {
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <div className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-slate-300 px-2.5 dark:border-arel-700">
-          <Search size={15} className="text-slate-400" />
+          <Search size={15} className="text-slate-500" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}

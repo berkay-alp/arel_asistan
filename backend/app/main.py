@@ -25,7 +25,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 
 from app import __version__
-from app.api import admin, chat, feedback, home, library, share, sources, tools
+from app.api import admin, auth, chat, feedback, home, library, share, sources, tools
 from app.config import Settings, get_settings
 from app.crawler.discovery import ALL_GROUPS
 from app.db.models import Chunk, DocStatus, Document
@@ -42,6 +42,10 @@ async def _startup_tasks(app: FastAPI) -> None:
     """Modelleri yükler, indeksi hizalar ve gerekiyorsa ilk taramayı başlatır."""
     container: ServiceContainer = app.state.container
     settings: Settings = app.state.settings
+    try:  # önceki çalışmada yarıda kalan tarama kayıtları panelde "çalışıyor" görünmesin
+        container.crawl_manager.close_interrupted_runs()
+    except Exception as exc:  # pragma: no cover
+        logger.warning("yarıda kalan tarama kayıtları kapatılamadı", extra={"error": str(exc)[:200]})
     try:
         await asyncio.to_thread(container.warmup)
     except Exception:
@@ -139,6 +143,7 @@ def create_app(settings: Settings | None = None, container: ServiceContainer | N
     app.state.settings = settings
     app.state.container = container or ServiceContainer(settings)
     app.state.chat_limiter = SlidingWindowRateLimiter(settings.rate_limit_per_minute, 60.0)
+    app.state.login_limiter = SlidingWindowRateLimiter(10, 60.0)
 
     app.add_middleware(
         CORSMiddleware,
@@ -172,6 +177,7 @@ def create_app(settings: Settings | None = None, container: ServiceContainer | N
     app.include_router(chat.router)
     app.include_router(sources.router)
     app.include_router(feedback.router)
+    app.include_router(auth.router)
     app.include_router(admin.router)
     app.include_router(home.router)
     app.include_router(tools.router)
